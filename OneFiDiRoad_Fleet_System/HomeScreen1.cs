@@ -162,6 +162,9 @@ namespace OneFiDiRoad_Fleet_System
                 .Sum(t => (decimal)t.TotalCostJMD);
             LB_Cost.Text = total.ToString();
 
+            // Update the labels with the counts of total amount of cars due for service
+            LB_VehicleServiceAmount.Text = ForService.Count(s => s.NextServiceDate >= DateTime.Now).ToString();
+
 
         }
 

@@ -92,6 +92,42 @@ namespace OneFiDiRoad_Fleet_System
             }
         }
 
-       
+        public static void StyleDataGridView(DataGridView dgv)
+        {
+            dgv.BackgroundColor = Color.FromArgb(43, 45, 49);
+            dgv.BorderStyle = BorderStyle.None;
+
+            dgv.DefaultCellStyle.BackColor = Color.FromArgb(49, 51, 56);
+            dgv.DefaultCellStyle.ForeColor = Color.White;
+
+            dgv.DefaultCellStyle.SelectionBackColor =
+                Color.FromArgb(88, 101, 242);
+
+            dgv.DefaultCellStyle.SelectionForeColor = Color.White;
+
+            dgv.ColumnHeadersDefaultCellStyle.BackColor =
+                Color.FromArgb(32, 34, 37);
+
+            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+
+            dgv.EnableHeadersVisualStyles = false;
+
+            dgv.RowHeadersVisible = false;
+
+            dgv.ColumnHeadersBorderStyle =
+                DataGridViewHeaderBorderStyle.None;
+
+            dgv.CellBorderStyle =
+                DataGridViewCellBorderStyle.SingleHorizontal;
+
+            dgv.AlternatingRowsDefaultCellStyle.BackColor =
+                Color.FromArgb(54, 57, 63);
+
+            dgv.GridColor = Color.FromArgb(70, 70, 70);
+
+            dgv.AutoSizeColumnsMode =
+                DataGridViewAutoSizeColumnsMode.Fill;
+        }
+
     }
 }
