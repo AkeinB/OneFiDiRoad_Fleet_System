@@ -45,13 +45,13 @@
             this.PL_MainContent = new System.Windows.Forms.Panel();
             this.PL_UserBar = new System.Windows.Forms.Panel();
             this.LB_DisplayUserRoles = new System.Windows.Forms.Label();
-            this.PB_DisplayRoleImage = new System.Windows.Forms.PictureBox();
+            this.PB_DisplayUserIcon = new System.Windows.Forms.PictureBox();
             this.LB_DisplayUserName = new System.Windows.Forms.Label();
             this.tableLayoutPanel1.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PB_Logo)).BeginInit();
             this.PL_UserBar.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PB_DisplayRoleImage)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.PB_DisplayUserIcon)).BeginInit();
             this.SuspendLayout();
             // 
             // tableLayoutPanel1
@@ -241,6 +241,7 @@
             // 
             // PL_MainContent
             // 
+            this.PL_MainContent.AutoScroll = true;
             this.PL_MainContent.BackColor = System.Drawing.SystemColors.ActiveBorder;
             this.PL_MainContent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.PL_MainContent.Location = new System.Drawing.Point(228, 0);
@@ -251,7 +252,7 @@
             // PL_UserBar
             // 
             this.PL_UserBar.Controls.Add(this.LB_DisplayUserRoles);
-            this.PL_UserBar.Controls.Add(this.PB_DisplayRoleImage);
+            this.PL_UserBar.Controls.Add(this.PB_DisplayUserIcon);
             this.PL_UserBar.Controls.Add(this.LB_DisplayUserName);
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(228, 0);
@@ -269,13 +270,14 @@
             this.LB_DisplayUserRoles.TabIndex = 5;
             this.LB_DisplayUserRoles.Text = "Display User Role";
             // 
-            // PB_DisplayRoleImage
+            // PB_DisplayUserIcon
             // 
-            this.PB_DisplayRoleImage.Location = new System.Drawing.Point(20, 12);
-            this.PB_DisplayRoleImage.Name = "PB_DisplayRoleImage";
-            this.PB_DisplayRoleImage.Size = new System.Drawing.Size(138, 75);
-            this.PB_DisplayRoleImage.TabIndex = 3;
-            this.PB_DisplayRoleImage.TabStop = false;
+            this.PB_DisplayUserIcon.Image = global::OneFiDiRoad_Fleet_System.Properties.Resources.User_Icon;
+            this.PB_DisplayUserIcon.Location = new System.Drawing.Point(20, 12);
+            this.PB_DisplayUserIcon.Name = "PB_DisplayUserIcon";
+            this.PB_DisplayUserIcon.Size = new System.Drawing.Size(138, 75);
+            this.PB_DisplayUserIcon.TabIndex = 3;
+            this.PB_DisplayUserIcon.TabStop = false;
             // 
             // LB_DisplayUserName
             // 
@@ -307,7 +309,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.PB_Logo)).EndInit();
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PB_DisplayRoleImage)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.PB_DisplayUserIcon)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -330,7 +332,7 @@
         private System.Windows.Forms.Label LB_Reports;
         private System.Windows.Forms.Label LB_DisplayUserRoles;
         private System.Windows.Forms.Label LB_DisplayUserName;
-        private System.Windows.Forms.PictureBox PB_DisplayRoleImage;
+        private System.Windows.Forms.PictureBox PB_DisplayUserIcon;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label LB_ManageUsers;
     }

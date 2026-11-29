@@ -113,9 +113,16 @@ namespace OneFiDiRoad_Fleet_System
             LB_DisplayUserName.Text = _userinfo.FirstName + " " + _userinfo.LastName;
             LB_DisplayUserRoles.Text = _userinfo.Role;
 
+
             if (_userinfo.Role == "Staff")
             {
                 LB_ManageUsers.Visible = false;
+                
+            }
+
+            if (_userinfo.Role == "Manager")
+            {
+               LB_ManageUsers.Visible = false;
             }
 
             // Set the background color of the Home label to indicate it's the active screen

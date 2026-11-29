@@ -401,10 +401,9 @@
       <DependentUpon>OneFiDiRoad_Fleet_SystemDB.edmx</DependentUpon>
       <LastGenOutput>OneFiDiRoad_Fleet_SystemDB.cs</LastGenOutput>
     </Content>
+    <None Include="Resources\User-Icon.png" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Resources\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <SsdtUnitTestVersion>3.1</SsdtUnitTestVersion>
