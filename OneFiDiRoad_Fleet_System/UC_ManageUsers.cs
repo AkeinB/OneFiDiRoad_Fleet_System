@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static OneFiDiRoad_Fleet_System.Theme;
 
 namespace OneFiDiRoad_Fleet_System
 {
@@ -19,15 +20,15 @@ namespace OneFiDiRoad_Fleet_System
             OneFiDidRoad = new ONE_FI_DI_ROAD_DBEntities();
 
             Theme.ApplyTheme(this);
-            this.BackColor = Theme.ColorTheme.SecondaryBackground2;
+            this.BackColor = ColorTheme.SecondaryBackground2;
+            PL_MainPanel.BackColor = ColorTheme.SecondaryBackground2;
         }
 
         private void UC_ManageUsers_Load(object sender, EventArgs e)
         {
             try
             {
-                GV_UserList.BorderStyle = BorderStyle.None;
-                GV_UserList.BackgroundColor = Theme.ColorTheme.SecondaryBackground2;
+               
                 PopulateGrid();
                 Theme.StyleDataGridView(GV_UserList);
             }

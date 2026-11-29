@@ -211,6 +211,7 @@
             this.GV_UserList.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.GV_UserList.Location = new System.Drawing.Point(454, 149);
             this.GV_UserList.Name = "GV_UserList";
+            this.GV_UserList.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.GV_UserList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.GV_UserList.Size = new System.Drawing.Size(706, 389);
             this.GV_UserList.TabIndex = 23;

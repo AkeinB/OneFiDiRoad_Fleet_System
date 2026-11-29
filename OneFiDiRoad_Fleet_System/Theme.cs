@@ -127,6 +127,8 @@ namespace OneFiDiRoad_Fleet_System
 
             dgv.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
+            dgv.AllowUserToResizeColumns = false;
+            dgv.AllowUserToResizeRows = false;
         }
 
     }
