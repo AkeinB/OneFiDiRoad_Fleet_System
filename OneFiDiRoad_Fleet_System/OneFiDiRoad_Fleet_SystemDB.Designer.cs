@@ -1,4 +1,4 @@
-﻿// T4 code generation is enabled for model 'C:\Users\kemo5\OneDrive - Vocational Training Development Institute\Desktop\VTDI\year 3.1\Special Project\Project\Code\OneFiDiRoad_Fleet_System\OneFiDiRoad_Fleet_System\OneFiDiRoad_Fleet_SystemDB.edmx'. 
+﻿// T4 code generation is enabled for model 'C:\Users\cheva\source\repos\OneFiDiRoad_Fleet_System\OneFiDiRoad_Fleet_System\OneFiDiRoad_Fleet_SystemDB.edmx'. 
 // To enable legacy code generation, change the value of the 'Code Generation Strategy' designer
 // property to 'Legacy ObjectContext'. This property is available in the Properties Window when the model
 // is open in the designer.
