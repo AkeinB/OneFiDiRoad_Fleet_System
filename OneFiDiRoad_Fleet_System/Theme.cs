@@ -39,6 +39,7 @@ namespace OneFiDiRoad_Fleet_System
             public static Color Border = Color.FromArgb(63, 66, 72);
         }
 
+        // this class applies the theme
         public static void ApplyTheme(Control parent)
         {
             foreach (Control control in parent.Controls)
@@ -63,6 +64,30 @@ namespace OneFiDiRoad_Fleet_System
                     textbox.BackColor = ColorTheme.TertiaryBackground;
                     textbox.ForeColor = ColorTheme.TextPrimary;
                     textbox.BorderStyle = BorderStyle.FixedSingle;
+                }
+
+                // ComboBoxes
+                if (control is ComboBox combo)
+                {
+                    combo.BackColor = ColorTheme.TertiaryBackground;
+                    combo.ForeColor = ColorTheme.TextPrimary;
+
+                    combo.FlatStyle = FlatStyle.Flat;
+
+                    // Optional
+                    combo.DropDownStyle = ComboBoxStyle.DropDownList;
+                }
+
+                // DateTimePickers
+                if (control is DateTimePicker dtp)
+                {
+                    dtp.CalendarMonthBackground = ColorTheme.TertiaryBackground;
+                    dtp.CalendarForeColor = ColorTheme.TextPrimary;
+
+                    dtp.BackColor = ColorTheme.TertiaryBackground;
+                    dtp.ForeColor = ColorTheme.TextPrimary;
+
+                    dtp.Format = DateTimePickerFormat.Short;
                 }
 
                 // Buttons
@@ -92,43 +117,53 @@ namespace OneFiDiRoad_Fleet_System
             }
         }
 
-        public static void StyleDataGridView(DataGridView dgv)
+        // Defines the Look and sets rules for the Data Grid Viewer
+        public static void StyleDataGridView(DataGridView  dgv)
         {
-            dgv.BackgroundColor = Color.FromArgb(43, 45, 49);
-            dgv.BorderStyle = BorderStyle.None;
+             dgv.BackgroundColor = Color.FromArgb(43, 45, 49);
+             dgv.BorderStyle = BorderStyle.None;
 
-            dgv.DefaultCellStyle.BackColor = Color.FromArgb(49, 51, 56);
-            dgv.DefaultCellStyle.ForeColor = Color.White;
+             dgv.DefaultCellStyle.BackColor = Color.FromArgb(49, 51, 56);
+             dgv.DefaultCellStyle.ForeColor = Color.White;
 
-            dgv.DefaultCellStyle.SelectionBackColor =
+             dgv.DefaultCellStyle.SelectionBackColor =
                 Color.FromArgb(88, 101, 242);
 
-            dgv.DefaultCellStyle.SelectionForeColor = Color.White;
+             dgv.DefaultCellStyle.SelectionForeColor = Color.White;
 
-            dgv.ColumnHeadersDefaultCellStyle.BackColor =
+             dgv.ColumnHeadersDefaultCellStyle.BackColor =
                 Color.FromArgb(32, 34, 37);
 
-            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+             dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
 
-            dgv.EnableHeadersVisualStyles = false;
+             dgv.EnableHeadersVisualStyles = false;
 
-            dgv.RowHeadersVisible = false;
+             dgv.RowHeadersVisible = false;
 
-            dgv.ColumnHeadersBorderStyle =
+             dgv.ColumnHeadersBorderStyle =
                 DataGridViewHeaderBorderStyle.None;
 
-            dgv.CellBorderStyle =
+             dgv.CellBorderStyle =
                 DataGridViewCellBorderStyle.SingleHorizontal;
 
-            dgv.AlternatingRowsDefaultCellStyle.BackColor =
+             dgv.AlternatingRowsDefaultCellStyle.BackColor =
                 Color.FromArgb(54, 57, 63);
 
-            dgv.GridColor = Color.FromArgb(70, 70, 70);
+             dgv.GridColor = Color.FromArgb(70, 70, 70);
 
-            dgv.AutoSizeColumnsMode =
+             dgv.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
-            dgv.AllowUserToResizeColumns = false;
-            dgv.AllowUserToResizeRows = false;
+             dgv.AllowUserToResizeColumns = false;
+             dgv.AllowUserToResizeRows = false;
+             dgv.ReadOnly = true;
+             dgv.AllowUserToAddRows = false;
+             dgv.AllowUserToDeleteRows = false;
+             dgv.AllowUserToResizeRows = false;
+             dgv.SelectionMode =
+               DataGridViewSelectionMode.FullRowSelect;
+            dgv.MultiSelect = false;
+
+
         }
 
     }

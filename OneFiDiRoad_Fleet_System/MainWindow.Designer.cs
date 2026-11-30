@@ -257,7 +257,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(228, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(1299, 100);
+            this.PL_UserBar.Size = new System.Drawing.Size(1299, 131);
             this.PL_UserBar.TabIndex = 2;
             // 
             // LB_DisplayUserRoles

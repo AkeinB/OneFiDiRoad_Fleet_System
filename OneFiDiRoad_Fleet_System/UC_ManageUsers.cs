@@ -13,11 +13,11 @@ namespace OneFiDiRoad_Fleet_System
 {
     public partial class UC_ManageUsers : UserControl
     {
-        private readonly ONE_FI_DI_ROAD_DBEntities OneFiDidRoad;
+        private readonly ONE_FI_DI_ROAD_DBEntities OneFiDiRoad;
         public UC_ManageUsers()
         {
             InitializeComponent();
-            OneFiDidRoad = new ONE_FI_DI_ROAD_DBEntities();
+            OneFiDiRoad = new ONE_FI_DI_ROAD_DBEntities();
 
             Theme.ApplyTheme(this);
             this.BackColor = ColorTheme.SecondaryBackground2;
@@ -45,7 +45,7 @@ namespace OneFiDiRoad_Fleet_System
 
         public void PopulateGrid()
         {
-            var user = OneFiDidRoad.Users.Select(u => new
+            var user = OneFiDiRoad.Users.Select(u => new
             {
                 u.UserID,
                 u.UserName,
