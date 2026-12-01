@@ -16,5 +16,10 @@ namespace OneFiDiRoad_Fleet_System
         {
             InitializeComponent();
         }
+
+        private void UC_Trips_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

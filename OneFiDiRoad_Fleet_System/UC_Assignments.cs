@@ -23,5 +23,10 @@ namespace OneFiDiRoad_Fleet_System
         {
             
         }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
