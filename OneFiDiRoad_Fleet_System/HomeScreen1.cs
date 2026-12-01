@@ -143,27 +143,35 @@ namespace OneFiDiRoad_Fleet_System
             var FuelCost = OneFiDiRoad.Fuels;
             var ForService = OneFiDiRoad.ServiceSchedules;
             ApplyThemeTableLayoutPanel();
-            
 
-            // Update the labels with the counts of total and available vehicles
-            LB_TotalVehicleAmount.Text = vehicles.Count().ToString();
-            LB_AvailableVehicleAmount.Text = vehicles.Count(v => v.Status == "Active").ToString();
+            try
+            {
+                // Update the labels with the counts of total and available vehicles
+                LB_TotalVehicleAmount.Text = vehicles.Count().ToString();
+                LB_AvailableVehicleAmount.Text = vehicles.Count(v => v.Status == "Active").ToString();
 
-            // Update the labels with the counts of total and available drivers
-            LB_TotalDriversAmount.Text = drivers.Count().ToString();
-            LB_AvailableDriversAmount.Text = drivers.Count(d => d.Status == "Active").ToString();
+                // Update the labels with the counts of total and available drivers
+                LB_TotalDriversAmount.Text = drivers.Count().ToString();
+                LB_AvailableDriversAmount.Text = drivers.Count(d => d.Status == "Active").ToString();
 
-            // Update the labels with the counts of total trips and the current month
-            LB_MonthAmount.Text = trips.Count().ToString();
-            LB_Month.Text = DateTime.Now.ToString("MMMM yyyy");
+                // Update the labels with the counts of total trips and the current month
+                LB_MonthAmount.Text = trips.Count().ToString();
+                LB_Month.Text = DateTime.Now.ToString("MMMM yyyy");
 
-            // Update the labels with the Sum of total cost this month
-            decimal total = FuelCost.Where(m => m.FuelDate.Year == DateTime.Now.Year && m.FuelDate.Month == DateTime.Now.Month)
-                .Sum(t => (decimal)t.TotalCostJMD);
-            LB_Cost.Text = total.ToString();
+                // Update the labels with the Sum of total cost this month
+                decimal total = FuelCost.Where(m => m.FuelDate.Year == DateTime.Now.Year && m.FuelDate.Month == DateTime.Now.Month)
+                    .Sum(t => (decimal)t.TotalCostJMD);
+                LB_Cost.Text = total.ToString();
 
-            // Update the labels with the counts of total amount of cars due for service
-            LB_VehicleServiceAmount.Text = ForService.Count(s => s.NextServiceDate >= DateTime.Now).ToString();
+                // Update the labels with the counts of total amount of cars due for service
+                LB_VehicleServiceAmount.Text = ForService.Count(s => s.NextServiceDate >= DateTime.Now).ToString();
+            }
+            catch (Exception)
+            {
+
+                MessageBox.Show("Umpa lumpa run dat again misa wonka!");
+            }
+           
 
 
         }
