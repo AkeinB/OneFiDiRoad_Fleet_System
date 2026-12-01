@@ -16,5 +16,10 @@ namespace OneFiDiRoad_Fleet_System
         {
             InitializeComponent();
         }
+
+        private void LB_FuelStation_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

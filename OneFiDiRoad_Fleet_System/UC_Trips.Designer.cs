@@ -42,17 +42,17 @@
             this.LB_Destination = new System.Windows.Forms.Label();
             this.LB_Purpose = new System.Windows.Forms.Label();
             this.LB_TripDate = new System.Windows.Forms.Label();
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
-            this.comboBox2 = new System.Windows.Forms.ComboBox();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.textBox2 = new System.Windows.Forms.TextBox();
+            this.CB_Vehicle = new System.Windows.Forms.ComboBox();
+            this.DTP_TripDate = new System.Windows.Forms.DateTimePicker();
+            this.CB_Driver = new System.Windows.Forms.ComboBox();
+            this.TB_Destination = new System.Windows.Forms.TextBox();
+            this.TB_Purpose = new System.Windows.Forms.TextBox();
             this.panel5 = new System.Windows.Forms.Panel();
             this.LB_OdometerInformation = new System.Windows.Forms.Label();
             this.LB_StartOdometer = new System.Windows.Forms.Label();
-            this.numericUpDown1 = new System.Windows.Forms.NumericUpDown();
+            this.NUD_StartOdometerKm = new System.Windows.Forms.NumericUpDown();
             this.LB_Distance = new System.Windows.Forms.Label();
-            this.numericUpDown2 = new System.Windows.Forms.NumericUpDown();
+            this.NUD_EndOdometerKm = new System.Windows.Forms.NumericUpDown();
             this.LB_EndOdometer = new System.Windows.Forms.Label();
             this.BTN_UpdateAssignment = new System.Windows.Forms.Button();
             this.BTN_Clear = new System.Windows.Forms.Button();
@@ -62,15 +62,16 @@
             this.LB_Records = new System.Windows.Forms.Label();
             this.LB_Showing2samplerecords = new System.Windows.Forms.Label();
             this.LB_Search = new System.Windows.Forms.Label();
-            this.DGV_Drivers = new System.Windows.Forms.DataGridView();
+            this.DGV_Trips = new System.Windows.Forms.DataGridView();
             this.TB_Search = new System.Windows.Forms.TextBox();
+            this.TB_DistanceKm = new System.Windows.Forms.TextBox();
             this.PL_UserBar.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.NUD_StartOdometerKm)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.NUD_EndOdometerKm)).BeginInit();
             this.panel6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.DGV_Drivers)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DGV_Trips)).BeginInit();
             this.SuspendLayout();
             // 
             // PL_UserBar
@@ -134,11 +135,11 @@
             // 
             // panel4
             // 
-            this.panel4.Controls.Add(this.textBox2);
-            this.panel4.Controls.Add(this.textBox1);
-            this.panel4.Controls.Add(this.comboBox2);
-            this.panel4.Controls.Add(this.dateTimePicker1);
-            this.panel4.Controls.Add(this.comboBox1);
+            this.panel4.Controls.Add(this.TB_Purpose);
+            this.panel4.Controls.Add(this.TB_Destination);
+            this.panel4.Controls.Add(this.CB_Driver);
+            this.panel4.Controls.Add(this.DTP_TripDate);
+            this.panel4.Controls.Add(this.CB_Vehicle);
             this.panel4.Controls.Add(this.LB_TripDate);
             this.panel4.Controls.Add(this.LB_Purpose);
             this.panel4.Controls.Add(this.LB_Destination);
@@ -204,52 +205,53 @@
             this.LB_TripDate.TabIndex = 5;
             this.LB_TripDate.Text = "Trip Date";
             // 
-            // comboBox1
+            // CB_Vehicle
             // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(23, 63);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(305, 21);
-            this.comboBox1.TabIndex = 6;
+            this.CB_Vehicle.FormattingEnabled = true;
+            this.CB_Vehicle.Location = new System.Drawing.Point(23, 63);
+            this.CB_Vehicle.Name = "CB_Vehicle";
+            this.CB_Vehicle.Size = new System.Drawing.Size(305, 21);
+            this.CB_Vehicle.TabIndex = 6;
             // 
-            // dateTimePicker1
+            // DTP_TripDate
             // 
-            this.dateTimePicker1.Location = new System.Drawing.Point(23, 131);
-            this.dateTimePicker1.Name = "dateTimePicker1";
-            this.dateTimePicker1.Size = new System.Drawing.Size(305, 20);
-            this.dateTimePicker1.TabIndex = 7;
+            this.DTP_TripDate.Location = new System.Drawing.Point(23, 131);
+            this.DTP_TripDate.Name = "DTP_TripDate";
+            this.DTP_TripDate.Size = new System.Drawing.Size(305, 20);
+            this.DTP_TripDate.TabIndex = 7;
             // 
-            // comboBox2
+            // CB_Driver
             // 
-            this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Location = new System.Drawing.Point(466, 63);
-            this.comboBox2.Name = "comboBox2";
-            this.comboBox2.Size = new System.Drawing.Size(305, 21);
-            this.comboBox2.TabIndex = 8;
+            this.CB_Driver.FormattingEnabled = true;
+            this.CB_Driver.Location = new System.Drawing.Point(466, 63);
+            this.CB_Driver.Name = "CB_Driver";
+            this.CB_Driver.Size = new System.Drawing.Size(305, 21);
+            this.CB_Driver.TabIndex = 8;
             // 
-            // textBox1
+            // TB_Destination
             // 
-            this.textBox1.Location = new System.Drawing.Point(466, 131);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(305, 20);
-            this.textBox1.TabIndex = 9;
+            this.TB_Destination.Location = new System.Drawing.Point(466, 131);
+            this.TB_Destination.Name = "TB_Destination";
+            this.TB_Destination.Size = new System.Drawing.Size(305, 20);
+            this.TB_Destination.TabIndex = 9;
             // 
-            // textBox2
+            // TB_Purpose
             // 
-            this.textBox2.Location = new System.Drawing.Point(23, 198);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(748, 20);
-            this.textBox2.TabIndex = 10;
+            this.TB_Purpose.Location = new System.Drawing.Point(23, 198);
+            this.TB_Purpose.Name = "TB_Purpose";
+            this.TB_Purpose.Size = new System.Drawing.Size(748, 20);
+            this.TB_Purpose.TabIndex = 10;
             // 
             // panel5
             // 
+            this.panel5.Controls.Add(this.TB_DistanceKm);
             this.panel5.Controls.Add(this.LB_EndOdometer);
-            this.panel5.Controls.Add(this.numericUpDown2);
+            this.panel5.Controls.Add(this.NUD_EndOdometerKm);
             this.panel5.Controls.Add(this.LB_Distance);
-            this.panel5.Controls.Add(this.numericUpDown1);
+            this.panel5.Controls.Add(this.NUD_StartOdometerKm);
             this.panel5.Controls.Add(this.LB_StartOdometer);
             this.panel5.Controls.Add(this.LB_OdometerInformation);
-            this.panel5.Location = new System.Drawing.Point(205, 569);
+            this.panel5.Location = new System.Drawing.Point(205, 554);
             this.panel5.Name = "panel5";
             this.panel5.Size = new System.Drawing.Size(928, 142);
             this.panel5.TabIndex = 13;
@@ -272,12 +274,12 @@
             this.LB_StartOdometer.TabIndex = 12;
             this.LB_StartOdometer.Text = "Start Odometer (km)";
             // 
-            // numericUpDown1
+            // NUD_StartOdometerKm
             // 
-            this.numericUpDown1.Location = new System.Drawing.Point(25, 62);
-            this.numericUpDown1.Name = "numericUpDown1";
-            this.numericUpDown1.Size = new System.Drawing.Size(303, 20);
-            this.numericUpDown1.TabIndex = 13;
+            this.NUD_StartOdometerKm.Location = new System.Drawing.Point(25, 62);
+            this.NUD_StartOdometerKm.Name = "NUD_StartOdometerKm";
+            this.NUD_StartOdometerKm.Size = new System.Drawing.Size(303, 20);
+            this.NUD_StartOdometerKm.TabIndex = 13;
             // 
             // LB_Distance
             // 
@@ -288,12 +290,12 @@
             this.LB_Distance.TabIndex = 14;
             this.LB_Distance.Text = "Distance (km)";
             // 
-            // numericUpDown2
+            // NUD_EndOdometerKm
             // 
-            this.numericUpDown2.Location = new System.Drawing.Point(466, 62);
-            this.numericUpDown2.Name = "numericUpDown2";
-            this.numericUpDown2.Size = new System.Drawing.Size(305, 20);
-            this.numericUpDown2.TabIndex = 15;
+            this.NUD_EndOdometerKm.Location = new System.Drawing.Point(466, 62);
+            this.NUD_EndOdometerKm.Name = "NUD_EndOdometerKm";
+            this.NUD_EndOdometerKm.Size = new System.Drawing.Size(305, 20);
+            this.NUD_EndOdometerKm.TabIndex = 15;
             // 
             // LB_EndOdometer
             // 
@@ -312,7 +314,7 @@
             this.BTN_UpdateAssignment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_UpdateAssignment.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_UpdateAssignment.ForeColor = System.Drawing.Color.White;
-            this.BTN_UpdateAssignment.Location = new System.Drawing.Point(671, 729);
+            this.BTN_UpdateAssignment.Location = new System.Drawing.Point(671, 702);
             this.BTN_UpdateAssignment.Name = "BTN_UpdateAssignment";
             this.BTN_UpdateAssignment.Size = new System.Drawing.Size(305, 23);
             this.BTN_UpdateAssignment.TabIndex = 31;
@@ -327,7 +329,7 @@
             this.BTN_Clear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_Clear.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_Clear.ForeColor = System.Drawing.Color.White;
-            this.BTN_Clear.Location = new System.Drawing.Point(228, 770);
+            this.BTN_Clear.Location = new System.Drawing.Point(228, 743);
             this.BTN_Clear.Name = "BTN_Clear";
             this.BTN_Clear.Size = new System.Drawing.Size(305, 23);
             this.BTN_Clear.TabIndex = 29;
@@ -341,7 +343,7 @@
             this.BTN_Refresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_Refresh.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_Refresh.ForeColor = System.Drawing.Color.White;
-            this.BTN_Refresh.Location = new System.Drawing.Point(671, 770);
+            this.BTN_Refresh.Location = new System.Drawing.Point(671, 743);
             this.BTN_Refresh.Name = "BTN_Refresh";
             this.BTN_Refresh.Size = new System.Drawing.Size(305, 23);
             this.BTN_Refresh.TabIndex = 28;
@@ -356,7 +358,7 @@
             this.BTN_RecordTrip.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_RecordTrip.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_RecordTrip.ForeColor = System.Drawing.Color.White;
-            this.BTN_RecordTrip.Location = new System.Drawing.Point(228, 729);
+            this.BTN_RecordTrip.Location = new System.Drawing.Point(228, 702);
             this.BTN_RecordTrip.Name = "BTN_RecordTrip";
             this.BTN_RecordTrip.Size = new System.Drawing.Size(305, 23);
             this.BTN_RecordTrip.TabIndex = 27;
@@ -368,9 +370,9 @@
             this.panel6.Controls.Add(this.LB_Records);
             this.panel6.Controls.Add(this.LB_Showing2samplerecords);
             this.panel6.Controls.Add(this.LB_Search);
-            this.panel6.Controls.Add(this.DGV_Drivers);
+            this.panel6.Controls.Add(this.DGV_Trips);
             this.panel6.Controls.Add(this.TB_Search);
-            this.panel6.Location = new System.Drawing.Point(205, 799);
+            this.panel6.Location = new System.Drawing.Point(205, 772);
             this.panel6.Name = "panel6";
             this.panel6.Size = new System.Drawing.Size(866, 153);
             this.panel6.TabIndex = 32;
@@ -402,23 +404,23 @@
             this.LB_Search.TabIndex = 2;
             this.LB_Search.Text = "Search";
             // 
-            // DGV_Drivers
+            // DGV_Trips
             // 
-            this.DGV_Drivers.AllowUserToAddRows = false;
-            this.DGV_Drivers.AllowUserToDeleteRows = false;
-            this.DGV_Drivers.AllowUserToResizeRows = false;
-            this.DGV_Drivers.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.DisplayedCells;
-            this.DGV_Drivers.BackgroundColor = System.Drawing.Color.White;
-            this.DGV_Drivers.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.DGV_Drivers.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.DGV_Drivers.Location = new System.Drawing.Point(18, 32);
-            this.DGV_Drivers.MultiSelect = false;
-            this.DGV_Drivers.Name = "DGV_Drivers";
-            this.DGV_Drivers.ReadOnly = true;
-            this.DGV_Drivers.RowHeadersVisible = false;
-            this.DGV_Drivers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DGV_Drivers.Size = new System.Drawing.Size(835, 101);
-            this.DGV_Drivers.TabIndex = 1;
+            this.DGV_Trips.AllowUserToAddRows = false;
+            this.DGV_Trips.AllowUserToDeleteRows = false;
+            this.DGV_Trips.AllowUserToResizeRows = false;
+            this.DGV_Trips.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.DisplayedCells;
+            this.DGV_Trips.BackgroundColor = System.Drawing.Color.White;
+            this.DGV_Trips.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.DGV_Trips.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.DGV_Trips.Location = new System.Drawing.Point(18, 32);
+            this.DGV_Trips.MultiSelect = false;
+            this.DGV_Trips.Name = "DGV_Trips";
+            this.DGV_Trips.ReadOnly = true;
+            this.DGV_Trips.RowHeadersVisible = false;
+            this.DGV_Trips.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.DGV_Trips.Size = new System.Drawing.Size(835, 101);
+            this.DGV_Trips.TabIndex = 1;
             // 
             // TB_Search
             // 
@@ -426,6 +428,13 @@
             this.TB_Search.Name = "TB_Search";
             this.TB_Search.Size = new System.Drawing.Size(59, 20);
             this.TB_Search.TabIndex = 0;
+            // 
+            // TB_DistanceKm
+            // 
+            this.TB_DistanceKm.Location = new System.Drawing.Point(25, 118);
+            this.TB_DistanceKm.Name = "TB_DistanceKm";
+            this.TB_DistanceKm.Size = new System.Drawing.Size(303, 20);
+            this.TB_DistanceKm.TabIndex = 17;
             // 
             // UC_Trips
             // 
@@ -453,11 +462,11 @@
             this.panel4.PerformLayout();
             this.panel5.ResumeLayout(false);
             this.panel5.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown2)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.NUD_StartOdometerKm)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.NUD_EndOdometerKm)).EndInit();
             this.panel6.ResumeLayout(false);
             this.panel6.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.DGV_Drivers)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DGV_Trips)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -474,23 +483,23 @@
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Label LB_TripInformation;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.ComboBox comboBox2;
-        private System.Windows.Forms.DateTimePicker dateTimePicker1;
-        private System.Windows.Forms.ComboBox comboBox1;
+        private System.Windows.Forms.TextBox TB_Destination;
+        private System.Windows.Forms.ComboBox CB_Driver;
+        private System.Windows.Forms.DateTimePicker DTP_TripDate;
+        private System.Windows.Forms.ComboBox CB_Vehicle;
         private System.Windows.Forms.Label LB_TripDate;
         private System.Windows.Forms.Label LB_Purpose;
         private System.Windows.Forms.Label LB_Destination;
         private System.Windows.Forms.Label LB_Driver;
         private System.Windows.Forms.Label LB_Vehicle;
-        private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.TextBox TB_Purpose;
         private System.Windows.Forms.Panel panel5;
         private System.Windows.Forms.Label LB_Distance;
-        private System.Windows.Forms.NumericUpDown numericUpDown1;
+        private System.Windows.Forms.NumericUpDown NUD_StartOdometerKm;
         private System.Windows.Forms.Label LB_StartOdometer;
         private System.Windows.Forms.Label LB_OdometerInformation;
         private System.Windows.Forms.Label LB_EndOdometer;
-        private System.Windows.Forms.NumericUpDown numericUpDown2;
+        private System.Windows.Forms.NumericUpDown NUD_EndOdometerKm;
         private System.Windows.Forms.Button BTN_UpdateAssignment;
         private System.Windows.Forms.Button BTN_Clear;
         private System.Windows.Forms.Button BTN_Refresh;
@@ -499,7 +508,8 @@
         private System.Windows.Forms.Label LB_Records;
         private System.Windows.Forms.Label LB_Showing2samplerecords;
         private System.Windows.Forms.Label LB_Search;
-        private System.Windows.Forms.DataGridView DGV_Drivers;
+        private System.Windows.Forms.DataGridView DGV_Trips;
         private System.Windows.Forms.TextBox TB_Search;
+        private System.Windows.Forms.TextBox TB_DistanceKm;
     }
 }
