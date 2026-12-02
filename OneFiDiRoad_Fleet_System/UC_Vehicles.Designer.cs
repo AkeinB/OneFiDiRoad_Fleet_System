@@ -80,7 +80,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(0, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(1280, 140);
+            this.PL_UserBar.Size = new System.Drawing.Size(1036, 118);
             this.PL_UserBar.TabIndex = 8;
             this.PL_UserBar.Visible = false;
             // 
@@ -100,9 +100,9 @@
             this.panel3.Controls.Add(this.BTN_Refresh);
             this.panel3.Controls.Add(this.TB_Search);
             this.panel3.Controls.Add(this.DGV_Vehicles);
-            this.panel3.Location = new System.Drawing.Point(19, 751);
+            this.panel3.Location = new System.Drawing.Point(19, 734);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(1248, 389);
+            this.panel3.Size = new System.Drawing.Size(992, 389);
             this.panel3.TabIndex = 11;
             // 
             // LB_VehicleCount
@@ -150,7 +150,7 @@
             this.DGV_Vehicles.Name = "DGV_Vehicles";
             this.DGV_Vehicles.ReadOnly = true;
             this.DGV_Vehicles.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DGV_Vehicles.Size = new System.Drawing.Size(1194, 284);
+            this.DGV_Vehicles.Size = new System.Drawing.Size(920, 284);
             this.DGV_Vehicles.TabIndex = 0;
             this.DGV_Vehicles.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGV_Vehicles_CellClick);
             // 
@@ -183,15 +183,15 @@
             this.panel2.Controls.Add(this.label2);
             this.panel2.Controls.Add(this.label1);
             this.panel2.Controls.Add(this.TB_VINNumber);
-            this.panel2.Location = new System.Drawing.Point(19, 245);
+            this.panel2.Location = new System.Drawing.Point(19, 216);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1248, 485);
+            this.panel2.Size = new System.Drawing.Size(992, 485);
             this.panel2.TabIndex = 10;
             // 
             // CB_VehicleCategory
             // 
             this.CB_VehicleCategory.FormattingEnabled = true;
-            this.CB_VehicleCategory.Location = new System.Drawing.Point(643, 284);
+            this.CB_VehicleCategory.Location = new System.Drawing.Point(531, 284);
             this.CB_VehicleCategory.Name = "CB_VehicleCategory";
             this.CB_VehicleCategory.Size = new System.Drawing.Size(368, 21);
             this.CB_VehicleCategory.TabIndex = 43;
@@ -199,7 +199,7 @@
             // DTP_InsuranceExpiryDate
             // 
             this.DTP_InsuranceExpiryDate.CalendarMonthBackground = System.Drawing.SystemColors.Control;
-            this.DTP_InsuranceExpiryDate.Location = new System.Drawing.Point(643, 221);
+            this.DTP_InsuranceExpiryDate.Location = new System.Drawing.Point(531, 221);
             this.DTP_InsuranceExpiryDate.Name = "DTP_InsuranceExpiryDate";
             this.DTP_InsuranceExpiryDate.ShowCheckBox = true;
             this.DTP_InsuranceExpiryDate.Size = new System.Drawing.Size(368, 20);
@@ -214,7 +214,7 @@
             this.BTN_ReactivateVehicle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_ReactivateVehicle.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_ReactivateVehicle.ForeColor = System.Drawing.Color.White;
-            this.BTN_ReactivateVehicle.Location = new System.Drawing.Point(838, 411);
+            this.BTN_ReactivateVehicle.Location = new System.Drawing.Point(726, 411);
             this.BTN_ReactivateVehicle.Name = "BTN_ReactivateVehicle";
             this.BTN_ReactivateVehicle.Size = new System.Drawing.Size(171, 23);
             this.BTN_ReactivateVehicle.TabIndex = 41;
@@ -224,7 +224,7 @@
             // 
             // TB_Model
             // 
-            this.TB_Model.Location = new System.Drawing.Point(643, 105);
+            this.TB_Model.Location = new System.Drawing.Point(531, 105);
             this.TB_Model.MaxLength = 50;
             this.TB_Model.Name = "TB_Model";
             this.TB_Model.Size = new System.Drawing.Size(366, 20);
@@ -254,7 +254,7 @@
             this.BTN_Clear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_Clear.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_Clear.ForeColor = System.Drawing.Color.White;
-            this.BTN_Clear.Location = new System.Drawing.Point(643, 411);
+            this.BTN_Clear.Location = new System.Drawing.Point(531, 411);
             this.BTN_Clear.Name = "BTN_Clear";
             this.BTN_Clear.Size = new System.Drawing.Size(173, 23);
             this.BTN_Clear.TabIndex = 37;
@@ -270,7 +270,7 @@
             this.BTN_UpdateVehicle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_UpdateVehicle.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_UpdateVehicle.ForeColor = System.Drawing.Color.White;
-            this.BTN_UpdateVehicle.Location = new System.Drawing.Point(379, 411);
+            this.BTN_UpdateVehicle.Location = new System.Drawing.Point(267, 411);
             this.BTN_UpdateVehicle.Name = "BTN_UpdateVehicle";
             this.BTN_UpdateVehicle.Size = new System.Drawing.Size(173, 23);
             this.BTN_UpdateVehicle.TabIndex = 36;
@@ -286,7 +286,7 @@
             this.BTN_AddVehicle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_AddVehicle.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_AddVehicle.ForeColor = System.Drawing.Color.White;
-            this.BTN_AddVehicle.Location = new System.Drawing.Point(188, 411);
+            this.BTN_AddVehicle.Location = new System.Drawing.Point(76, 411);
             this.BTN_AddVehicle.Name = "BTN_AddVehicle";
             this.BTN_AddVehicle.Size = new System.Drawing.Size(174, 23);
             this.BTN_AddVehicle.TabIndex = 35;
@@ -299,7 +299,7 @@
             this.CB_Status.BackColor = System.Drawing.SystemColors.Control;
             this.CB_Status.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.CB_Status.FormattingEnabled = true;
-            this.CB_Status.Location = new System.Drawing.Point(188, 351);
+            this.CB_Status.Location = new System.Drawing.Point(76, 351);
             this.CB_Status.Name = "CB_Status";
             this.CB_Status.Size = new System.Drawing.Size(364, 21);
             this.CB_Status.TabIndex = 34;
@@ -308,7 +308,7 @@
             // 
             this.NUD_OpeningOdometerKm.BackColor = System.Drawing.SystemColors.Control;
             this.NUD_OpeningOdometerKm.DecimalPlaces = 2;
-            this.NUD_OpeningOdometerKm.Location = new System.Drawing.Point(188, 284);
+            this.NUD_OpeningOdometerKm.Location = new System.Drawing.Point(76, 284);
             this.NUD_OpeningOdometerKm.Maximum = new decimal(new int[] {
             -727379969,
             232,
@@ -323,7 +323,7 @@
             this.CB_FuelType.BackColor = System.Drawing.SystemColors.Control;
             this.CB_FuelType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.CB_FuelType.FormattingEnabled = true;
-            this.CB_FuelType.Location = new System.Drawing.Point(643, 161);
+            this.CB_FuelType.Location = new System.Drawing.Point(531, 161);
             this.CB_FuelType.Name = "CB_FuelType";
             this.CB_FuelType.Size = new System.Drawing.Size(366, 21);
             this.CB_FuelType.TabIndex = 31;
@@ -331,7 +331,7 @@
             // NUD_Year
             // 
             this.NUD_Year.BackColor = System.Drawing.SystemColors.Control;
-            this.NUD_Year.Location = new System.Drawing.Point(186, 162);
+            this.NUD_Year.Location = new System.Drawing.Point(74, 162);
             this.NUD_Year.Maximum = new decimal(new int[] {
             2100,
             0,
@@ -353,7 +353,7 @@
             // 
             // TB_InsurancePolicyNumber
             // 
-            this.TB_InsurancePolicyNumber.Location = new System.Drawing.Point(188, 225);
+            this.TB_InsurancePolicyNumber.Location = new System.Drawing.Point(76, 225);
             this.TB_InsurancePolicyNumber.MaxLength = 50;
             this.TB_InsurancePolicyNumber.Name = "TB_InsurancePolicyNumber";
             this.TB_InsurancePolicyNumber.Size = new System.Drawing.Size(364, 20);
@@ -362,7 +362,7 @@
             // label15
             // 
             this.label15.AutoSize = true;
-            this.label15.Location = new System.Drawing.Point(640, 145);
+            this.label15.Location = new System.Drawing.Point(528, 145);
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(54, 13);
             this.label15.TabIndex = 18;
@@ -371,7 +371,7 @@
             // LB_InsurancePolicyNumber
             // 
             this.LB_InsurancePolicyNumber.AutoSize = true;
-            this.LB_InsurancePolicyNumber.Location = new System.Drawing.Point(185, 205);
+            this.LB_InsurancePolicyNumber.Location = new System.Drawing.Point(73, 205);
             this.LB_InsurancePolicyNumber.Name = "LB_InsurancePolicyNumber";
             this.LB_InsurancePolicyNumber.Size = new System.Drawing.Size(125, 13);
             this.LB_InsurancePolicyNumber.TabIndex = 17;
@@ -380,7 +380,7 @@
             // TB_InsuranceExpiryDate
             // 
             this.TB_InsuranceExpiryDate.AutoSize = true;
-            this.TB_InsuranceExpiryDate.Location = new System.Drawing.Point(640, 205);
+            this.TB_InsuranceExpiryDate.Location = new System.Drawing.Point(528, 205);
             this.TB_InsuranceExpiryDate.Name = "TB_InsuranceExpiryDate";
             this.TB_InsuranceExpiryDate.Size = new System.Drawing.Size(111, 13);
             this.TB_InsuranceExpiryDate.TabIndex = 16;
@@ -389,7 +389,7 @@
             // label12
             // 
             this.label12.AutoSize = true;
-            this.label12.Location = new System.Drawing.Point(183, 89);
+            this.label12.Location = new System.Drawing.Point(71, 89);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(34, 13);
             this.label12.TabIndex = 15;
@@ -398,7 +398,7 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(185, 334);
+            this.label7.Location = new System.Drawing.Point(73, 334);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(37, 13);
             this.label7.TabIndex = 10;
@@ -407,7 +407,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(640, 266);
+            this.label6.Location = new System.Drawing.Point(528, 266);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(90, 13);
             this.label6.TabIndex = 9;
@@ -416,7 +416,7 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(185, 268);
+            this.label5.Location = new System.Drawing.Point(73, 268);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(96, 13);
             this.label5.TabIndex = 8;
@@ -425,7 +425,7 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(183, 145);
+            this.label4.Location = new System.Drawing.Point(71, 145);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(29, 13);
             this.label4.TabIndex = 7;
@@ -433,7 +433,7 @@
             // 
             // TB_Make
             // 
-            this.TB_Make.Location = new System.Drawing.Point(186, 105);
+            this.TB_Make.Location = new System.Drawing.Point(74, 105);
             this.TB_Make.MaxLength = 50;
             this.TB_Make.Name = "TB_Make";
             this.TB_Make.Size = new System.Drawing.Size(366, 20);
@@ -442,7 +442,7 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(640, 89);
+            this.label3.Location = new System.Drawing.Point(528, 89);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(36, 13);
             this.label3.TabIndex = 5;
@@ -450,7 +450,7 @@
             // 
             // TB_RegistrationNumber
             // 
-            this.TB_RegistrationNumber.Location = new System.Drawing.Point(643, 46);
+            this.TB_RegistrationNumber.Location = new System.Drawing.Point(531, 46);
             this.TB_RegistrationNumber.MaxLength = 20;
             this.TB_RegistrationNumber.Name = "TB_RegistrationNumber";
             this.TB_RegistrationNumber.Size = new System.Drawing.Size(366, 20);
@@ -459,7 +459,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(640, 30);
+            this.label2.Location = new System.Drawing.Point(528, 30);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(106, 13);
             this.label2.TabIndex = 3;
@@ -468,7 +468,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(183, 30);
+            this.label1.Location = new System.Drawing.Point(71, 30);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(65, 13);
             this.label1.TabIndex = 2;
@@ -476,7 +476,7 @@
             // 
             // TB_VINNumber
             // 
-            this.TB_VINNumber.Location = new System.Drawing.Point(186, 46);
+            this.TB_VINNumber.Location = new System.Drawing.Point(74, 46);
             this.TB_VINNumber.MaxLength = 50;
             this.TB_VINNumber.Name = "TB_VINNumber";
             this.TB_VINNumber.Size = new System.Drawing.Size(366, 20);
@@ -485,9 +485,9 @@
             // panel1
             // 
             this.panel1.Controls.Add(this.label_VehicleManagement);
-            this.panel1.Location = new System.Drawing.Point(19, 165);
+            this.panel1.Location = new System.Drawing.Point(19, 141);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1248, 54);
+            this.panel1.Size = new System.Drawing.Size(992, 54);
             this.panel1.TabIndex = 9;
             // 
             // label_VehicleManagement
@@ -509,7 +509,7 @@
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_Vehicles";
-            this.Size = new System.Drawing.Size(1280, 2000);
+            this.Size = new System.Drawing.Size(1036, 1168);
             this.Load += new System.EventHandler(this.UC_Vehicles_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();

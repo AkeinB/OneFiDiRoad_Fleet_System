@@ -159,8 +159,9 @@ namespace OneFiDiRoad_Fleet_System
                 LB_Month.Text = DateTime.Now.ToString("MMMM yyyy");
 
                 // Update the labels with the Sum of total cost this month
-                decimal total = FuelCost.Where(m => m.FuelDate.Year == DateTime.Now.Year && m.FuelDate.Month == DateTime.Now.Month)
-                    .Sum(t => (decimal)t.TotalCostJMD);
+                var now = DateTime.Now;
+                decimal total = FuelCost.Where(m => m.FuelDate.Year == now.Year && m.FuelDate.Month == now.Month)
+                    .Select(t => (decimal?)t.TotalCostJMD).Sum() ?? 0m;
                 LB_Cost.Text = total.ToString();
 
                 // Update the labels with the counts of total amount of cars due for service

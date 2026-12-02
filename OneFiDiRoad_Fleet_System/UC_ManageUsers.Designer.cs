@@ -64,7 +64,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(0, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(1280, 140);
+            this.PL_UserBar.Size = new System.Drawing.Size(1036, 140);
             this.PL_UserBar.TabIndex = 8;
             this.PL_UserBar.Visible = false;
             // 
@@ -86,7 +86,7 @@
             this.PL_MainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.PL_MainPanel.Location = new System.Drawing.Point(0, 140);
             this.PL_MainPanel.Name = "PL_MainPanel";
-            this.PL_MainPanel.Size = new System.Drawing.Size(1280, 1860);
+            this.PL_MainPanel.Size = new System.Drawing.Size(1036, 1860);
             this.PL_MainPanel.TabIndex = 9;
             // 
             // PL_AddUser
@@ -102,7 +102,7 @@
             this.PL_AddUser.Controls.Add(this.label2);
             this.PL_AddUser.Location = new System.Drawing.Point(17, 900);
             this.PL_AddUser.Name = "PL_AddUser";
-            this.PL_AddUser.Size = new System.Drawing.Size(1244, 333);
+            this.PL_AddUser.Size = new System.Drawing.Size(990, 333);
             this.PL_AddUser.TabIndex = 23;
             // 
             // label9
@@ -191,7 +191,7 @@
             this.panel2.Controls.Add(this.tableLayoutPanel1);
             this.panel2.Location = new System.Drawing.Point(17, 23);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1244, 558);
+            this.panel2.Size = new System.Drawing.Size(1003, 558);
             this.panel2.TabIndex = 22;
             // 
             // label3
@@ -209,11 +209,11 @@
             this.GV_UserList.BackgroundColor = System.Drawing.SystemColors.Control;
             this.GV_UserList.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
             this.GV_UserList.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.GV_UserList.Location = new System.Drawing.Point(454, 149);
+            this.GV_UserList.Location = new System.Drawing.Point(433, 106);
             this.GV_UserList.Name = "GV_UserList";
             this.GV_UserList.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.GV_UserList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.GV_UserList.Size = new System.Drawing.Size(706, 389);
+            this.GV_UserList.Size = new System.Drawing.Size(507, 389);
             this.GV_UserList.TabIndex = 23;
             // 
             // tableLayoutPanel1
@@ -225,7 +225,7 @@
             this.tableLayoutPanel1.Controls.Add(this.label6, 0, 2);
             this.tableLayoutPanel1.Controls.Add(this.label7, 0, 3);
             this.tableLayoutPanel1.Controls.Add(this.label8, 0, 4);
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(111, 149);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(43, 148);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 5;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 20F));
@@ -288,7 +288,7 @@
             this.Controls.Add(this.PL_MainPanel);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_ManageUsers";
-            this.Size = new System.Drawing.Size(1280, 2000);
+            this.Size = new System.Drawing.Size(1036, 2000);
             this.Load += new System.EventHandler(this.UC_ManageUsers_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
