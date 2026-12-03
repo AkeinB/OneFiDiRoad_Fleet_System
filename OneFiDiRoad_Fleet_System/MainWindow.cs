@@ -69,8 +69,8 @@ namespace OneFiDiRoad_Fleet_System
             //
             //LB_Assingments.MouseEnter += (s, e) => Utils.AnimateLabelStart(LB_Assingments);
             //LB_Assingments.MouseLeave += (s, e) => Utils.AnimateLabelStop(LB_Assingments);
-            LB_Assingments.MouseEnter += (s, e) => Utils.HighlightLabel(LB_Assingments);
-            LB_Assingments.MouseLeave += (s, e) => Utils.RestoreLabel(LB_Assingments);
+            LB_Assignments.MouseEnter += (s, e) => Utils.HighlightLabel(LB_Assignments);
+            LB_Assignments.MouseLeave += (s, e) => Utils.RestoreLabel(LB_Assignments);
 
             //
             //LB_Trips.MouseEnter += (s, e) => Utils.AnimateLabelStart(LB_Trips);
@@ -113,6 +113,9 @@ namespace OneFiDiRoad_Fleet_System
             LB_DisplayUserName.Text = _userinfo.FirstName + " " + _userinfo.LastName;
             LB_DisplayUserRoles.Text = _userinfo.Role;
 
+            LB_Reports.Visible = false;
+            TLP_Navigation.RowStyles[11].SizeType = SizeType.Absolute;
+            TLP_Navigation.RowStyles[11].Height = 0;
 
             if (_userinfo.Role == "Staff")
             {
@@ -186,7 +189,7 @@ namespace OneFiDiRoad_Fleet_System
 
         private void LB_Assingments_Click(object sender, EventArgs e)
         {
-            ShowScreen(new UC_Assignments(), LB_Assingments);
+            ShowScreen(new UC_Assignments(), LB_Assignments);
             
         }
 
