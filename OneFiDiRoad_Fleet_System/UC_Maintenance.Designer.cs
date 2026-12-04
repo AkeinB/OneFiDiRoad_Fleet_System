@@ -84,7 +84,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(0, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(1036, 140);
+            this.PL_UserBar.Size = new System.Drawing.Size(1010, 140);
             this.PL_UserBar.TabIndex = 8;
             this.PL_UserBar.Visible = false;
             // 
@@ -259,7 +259,7 @@
             this.PL_ServiceDetails.Controls.Add(this.LB_ServiceDetails);
             this.PL_ServiceDetails.Location = new System.Drawing.Point(23, 804);
             this.PL_ServiceDetails.Name = "PL_ServiceDetails";
-            this.PL_ServiceDetails.Size = new System.Drawing.Size(992, 389);
+            this.PL_ServiceDetails.Size = new System.Drawing.Size(926, 389);
             this.PL_ServiceDetails.TabIndex = 11;
             // 
             // DGV_Maintenance
@@ -267,7 +267,7 @@
             this.DGV_Maintenance.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.DGV_Maintenance.Location = new System.Drawing.Point(34, 54);
             this.DGV_Maintenance.Name = "DGV_Maintenance";
-            this.DGV_Maintenance.Size = new System.Drawing.Size(920, 284);
+            this.DGV_Maintenance.Size = new System.Drawing.Size(861, 284);
             this.DGV_Maintenance.TabIndex = 8;
             this.DGV_Maintenance.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGV_Maintenance_CellClick);
             // 
@@ -458,7 +458,7 @@
             this.Controls.Add(this.PL_MaintenanceInfo);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_Maintenance";
-            this.Size = new System.Drawing.Size(1036, 1215);
+            this.Size = new System.Drawing.Size(1010, 1215);
             this.Load += new System.EventHandler(this.UC_Maintenance_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
