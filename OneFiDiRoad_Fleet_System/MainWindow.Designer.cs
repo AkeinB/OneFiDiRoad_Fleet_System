@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+            this.TLP_Navigation = new System.Windows.Forms.TableLayoutPanel();
             this.LB_ManageUsers = new System.Windows.Forms.Label();
             this.LB_Home = new System.Windows.Forms.Label();
             this.LB_Vehicles = new System.Windows.Forms.Label();
@@ -47,48 +47,48 @@
             this.LB_DisplayUserRoles = new System.Windows.Forms.Label();
             this.PB_DisplayUserIcon = new System.Windows.Forms.PictureBox();
             this.LB_DisplayUserName = new System.Windows.Forms.Label();
-            this.tableLayoutPanel1.SuspendLayout();
+            this.TLP_Navigation.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PB_Logo)).BeginInit();
             this.PL_UserBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PB_DisplayUserIcon)).BeginInit();
             this.SuspendLayout();
             // 
-            // tableLayoutPanel1
+            // TLP_Navigation
             // 
-            this.tableLayoutPanel1.ColumnCount = 1;
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel1.Controls.Add(this.LB_ManageUsers, 0, 11);
-            this.tableLayoutPanel1.Controls.Add(this.LB_Home, 0, 1);
-            this.tableLayoutPanel1.Controls.Add(this.LB_Vehicles, 0, 2);
-            this.tableLayoutPanel1.Controls.Add(this.LB_Drivers, 0, 3);
-            this.tableLayoutPanel1.Controls.Add(this.LB_Assignments, 0, 4);
-            this.tableLayoutPanel1.Controls.Add(this.LB_Trips, 0, 5);
-            this.tableLayoutPanel1.Controls.Add(this.LB_Fuel, 0, 6);
-            this.tableLayoutPanel1.Controls.Add(this.LB_Maintenance, 0, 7);
-            this.tableLayoutPanel1.Controls.Add(this.LB_ServiceSchedule, 0, 8);
-            this.tableLayoutPanel1.Controls.Add(this.LB_Incidents, 0, 9);
-            this.tableLayoutPanel1.Controls.Add(this.LB_Reports, 0, 10);
-            this.tableLayoutPanel1.Controls.Add(this.panel1, 0, 0);
-            this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Left;
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
-            this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 13;
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 161F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.094427F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090516F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090909F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 190F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(228, 681);
-            this.tableLayoutPanel1.TabIndex = 0;
+            this.TLP_Navigation.ColumnCount = 1;
+            this.TLP_Navigation.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.TLP_Navigation.Controls.Add(this.LB_ManageUsers, 0, 11);
+            this.TLP_Navigation.Controls.Add(this.LB_Home, 0, 1);
+            this.TLP_Navigation.Controls.Add(this.LB_Vehicles, 0, 2);
+            this.TLP_Navigation.Controls.Add(this.LB_Drivers, 0, 3);
+            this.TLP_Navigation.Controls.Add(this.LB_Assignments, 0, 4);
+            this.TLP_Navigation.Controls.Add(this.LB_Trips, 0, 5);
+            this.TLP_Navigation.Controls.Add(this.LB_Fuel, 0, 6);
+            this.TLP_Navigation.Controls.Add(this.LB_Maintenance, 0, 7);
+            this.TLP_Navigation.Controls.Add(this.LB_ServiceSchedule, 0, 8);
+            this.TLP_Navigation.Controls.Add(this.LB_Incidents, 0, 9);
+            this.TLP_Navigation.Controls.Add(this.LB_Reports, 0, 10);
+            this.TLP_Navigation.Controls.Add(this.panel1, 0, 0);
+            this.TLP_Navigation.Dock = System.Windows.Forms.DockStyle.Left;
+            this.TLP_Navigation.Location = new System.Drawing.Point(0, 0);
+            this.TLP_Navigation.Name = "TLP_Navigation";
+            this.TLP_Navigation.RowCount = 13;
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 161F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.094427F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090516F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090909F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 190F));
+            this.TLP_Navigation.Size = new System.Drawing.Size(228, 681);
+            this.TLP_Navigation.TabIndex = 0;
             // 
             // LB_ManageUsers
             // 
@@ -297,13 +297,13 @@
             this.ClientSize = new System.Drawing.Size(1264, 681);
             this.Controls.Add(this.PL_UserBar);
             this.Controls.Add(this.PL_MainContent);
-            this.Controls.Add(this.tableLayoutPanel1);
+            this.Controls.Add(this.TLP_Navigation);
             this.Name = "MainWindow";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "One FI DI Road Fleet System";
             this.Load += new System.EventHandler(this.MainWindow_Load);
-            this.tableLayoutPanel1.ResumeLayout(false);
-            this.tableLayoutPanel1.PerformLayout();
+            this.TLP_Navigation.ResumeLayout(false);
+            this.TLP_Navigation.PerformLayout();
             this.panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.PB_Logo)).EndInit();
             this.PL_UserBar.ResumeLayout(false);
@@ -315,7 +315,7 @@
 
         #endregion
 
-        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
+        private System.Windows.Forms.TableLayoutPanel TLP_Navigation;
         private System.Windows.Forms.Panel PL_MainContent;
         private System.Windows.Forms.Panel PL_UserBar;
         private System.Windows.Forms.PictureBox PB_Logo;

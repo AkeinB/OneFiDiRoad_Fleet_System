@@ -113,6 +113,9 @@ namespace OneFiDiRoad_Fleet_System
             LB_DisplayUserName.Text = _userinfo.FirstName + " " + _userinfo.LastName;
             LB_DisplayUserRoles.Text = _userinfo.Role;
 
+            LB_Reports.Visible = false;
+            TLP_Navigation.RowStyles[11].SizeType = SizeType.Absolute;
+            TLP_Navigation.RowStyles[11].Height = 0;
 
             if (_userinfo.Role == "Staff")
             {
