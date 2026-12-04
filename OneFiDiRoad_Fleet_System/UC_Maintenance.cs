@@ -16,5 +16,16 @@ namespace OneFiDiRoad_Fleet_System
         {
             InitializeComponent();
         }
+
+        private void BT_VehiclesServiced_Click(object sender, EventArgs e)
+        {
+            MainWindow main = (MainWindow)this.FindForm();
+
+            main.Controls.Clear();
+
+            UC_Vehicles vehicles = new UC_Vehicles();
+            vehicles.Dock = DockStyle.Fill;
+
+         }
     }
 }

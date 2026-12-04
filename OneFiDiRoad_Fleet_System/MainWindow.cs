@@ -69,8 +69,8 @@ namespace OneFiDiRoad_Fleet_System
             //
             //LB_Assingments.MouseEnter += (s, e) => Utils.AnimateLabelStart(LB_Assingments);
             //LB_Assingments.MouseLeave += (s, e) => Utils.AnimateLabelStop(LB_Assingments);
-            LB_Assingments.MouseEnter += (s, e) => Utils.HighlightLabel(LB_Assingments);
-            LB_Assingments.MouseLeave += (s, e) => Utils.RestoreLabel(LB_Assingments);
+            LB_Assignments.MouseEnter += (s, e) => Utils.HighlightLabel(LB_Assignments);
+            LB_Assignments.MouseLeave += (s, e) => Utils.RestoreLabel(LB_Assignments);
 
             //
             //LB_Trips.MouseEnter += (s, e) => Utils.AnimateLabelStart(LB_Trips);
@@ -186,7 +186,7 @@ namespace OneFiDiRoad_Fleet_System
 
         private void LB_Assingments_Click(object sender, EventArgs e)
         {
-            ShowScreen(new UC_Assignments(), LB_Assingments);
+            ShowScreen(new UC_Assignments(), LB_Assignments);
             
         }
 
@@ -216,7 +216,7 @@ namespace OneFiDiRoad_Fleet_System
 
         private void LB_Incidents_Click(object sender, EventArgs e)
         {
-            ShowScreen(new UC_IncidentManagement(), LB_Incidents);
+            ShowScreen(new DUD_DamageCost(), LB_Incidents);
             
         }
 

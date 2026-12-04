@@ -33,7 +33,7 @@
             this.LB_Home = new System.Windows.Forms.Label();
             this.LB_Vehicles = new System.Windows.Forms.Label();
             this.LB_Drivers = new System.Windows.Forms.Label();
-            this.LB_Assingments = new System.Windows.Forms.Label();
+            this.LB_Assignments = new System.Windows.Forms.Label();
             this.LB_Trips = new System.Windows.Forms.Label();
             this.LB_Fuel = new System.Windows.Forms.Label();
             this.LB_Maintenance = new System.Windows.Forms.Label();
@@ -62,7 +62,7 @@
             this.tableLayoutPanel1.Controls.Add(this.LB_Home, 0, 1);
             this.tableLayoutPanel1.Controls.Add(this.LB_Vehicles, 0, 2);
             this.tableLayoutPanel1.Controls.Add(this.LB_Drivers, 0, 3);
-            this.tableLayoutPanel1.Controls.Add(this.LB_Assingments, 0, 4);
+            this.tableLayoutPanel1.Controls.Add(this.LB_Assignments, 0, 4);
             this.tableLayoutPanel1.Controls.Add(this.LB_Trips, 0, 5);
             this.tableLayoutPanel1.Controls.Add(this.LB_Fuel, 0, 6);
             this.tableLayoutPanel1.Controls.Add(this.LB_Maintenance, 0, 7);
@@ -139,17 +139,17 @@
             this.LB_Drivers.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.LB_Drivers.Click += new System.EventHandler(this.LB_Drivers_Click);
             // 
-            // LB_Assingments
+            // LB_Assignments
             // 
-            this.LB_Assingments.AutoSize = true;
-            this.LB_Assingments.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LB_Assingments.Location = new System.Drawing.Point(3, 249);
-            this.LB_Assingments.Name = "LB_Assingments";
-            this.LB_Assingments.Size = new System.Drawing.Size(222, 29);
-            this.LB_Assingments.TabIndex = 4;
-            this.LB_Assingments.Text = "Assignements";
-            this.LB_Assingments.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.LB_Assingments.Click += new System.EventHandler(this.LB_Assingments_Click);
+            this.LB_Assignments.AutoSize = true;
+            this.LB_Assignments.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.LB_Assignments.Location = new System.Drawing.Point(3, 249);
+            this.LB_Assignments.Name = "LB_Assignments";
+            this.LB_Assignments.Size = new System.Drawing.Size(222, 29);
+            this.LB_Assignments.TabIndex = 4;
+            this.LB_Assignments.Text = "Assignments";
+            this.LB_Assignments.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.LB_Assignments.Click += new System.EventHandler(this.LB_Assingments_Click);
             // 
             // LB_Trips
             // 
@@ -322,7 +322,7 @@
         private System.Windows.Forms.Label LB_Home;
         private System.Windows.Forms.Label LB_Vehicles;
         private System.Windows.Forms.Label LB_Drivers;
-        private System.Windows.Forms.Label LB_Assingments;
+        private System.Windows.Forms.Label LB_Assignments;
         private System.Windows.Forms.Label LB_Trips;
         private System.Windows.Forms.Label LB_Fuel;
         private System.Windows.Forms.Label LB_Maintenance;

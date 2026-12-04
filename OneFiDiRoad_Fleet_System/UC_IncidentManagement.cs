@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace OneFiDiRoad_Fleet_System
 {
-    public partial class UC_IncidentManagement : UserControl
+    public partial class DUD_DamageCost : UserControl
     {
-        public UC_IncidentManagement()
+        public DUD_DamageCost()
         {
             InitializeComponent();
         }
