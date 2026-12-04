@@ -73,7 +73,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(0, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(881, 140);
+            this.PL_UserBar.Size = new System.Drawing.Size(1036, 140);
             this.PL_UserBar.TabIndex = 8;
             this.PL_UserBar.Visible = false;
             // 
@@ -89,7 +89,7 @@
             // 
             // BT_ClearSchedule
             // 
-            this.BT_ClearSchedule.Location = new System.Drawing.Point(594, 301);
+            this.BT_ClearSchedule.Location = new System.Drawing.Point(734, 305);
             this.BT_ClearSchedule.Name = "BT_ClearSchedule";
             this.BT_ClearSchedule.Size = new System.Drawing.Size(273, 34);
             this.BT_ClearSchedule.TabIndex = 20;
@@ -98,7 +98,7 @@
             // 
             // BT_RecordService
             // 
-            this.BT_RecordService.Location = new System.Drawing.Point(171, 345);
+            this.BT_RecordService.Location = new System.Drawing.Point(311, 349);
             this.BT_RecordService.Name = "BT_RecordService";
             this.BT_RecordService.Size = new System.Drawing.Size(273, 34);
             this.BT_RecordService.TabIndex = 19;
@@ -107,7 +107,7 @@
             // 
             // BT_UpdateSchedule
             // 
-            this.BT_UpdateSchedule.Location = new System.Drawing.Point(315, 301);
+            this.BT_UpdateSchedule.Location = new System.Drawing.Point(455, 305);
             this.BT_UpdateSchedule.Name = "BT_UpdateSchedule";
             this.BT_UpdateSchedule.Size = new System.Drawing.Size(273, 38);
             this.BT_UpdateSchedule.TabIndex = 18;
@@ -116,7 +116,7 @@
             // 
             // BT_AddSchedule
             // 
-            this.BT_AddSchedule.Location = new System.Drawing.Point(36, 301);
+            this.BT_AddSchedule.Location = new System.Drawing.Point(176, 305);
             this.BT_AddSchedule.Name = "BT_AddSchedule";
             this.BT_AddSchedule.Size = new System.Drawing.Size(273, 38);
             this.BT_AddSchedule.TabIndex = 17;
@@ -127,7 +127,7 @@
             // 
             this.PL_ServiceDetails.Controls.Add(this.dataGridView1);
             this.PL_ServiceDetails.Controls.Add(this.LB_ServiceDetails);
-            this.PL_ServiceDetails.Location = new System.Drawing.Point(47, 613);
+            this.PL_ServiceDetails.Location = new System.Drawing.Point(191, 613);
             this.PL_ServiceDetails.Name = "PL_ServiceDetails";
             this.PL_ServiceDetails.Size = new System.Drawing.Size(785, 261);
             this.PL_ServiceDetails.TabIndex = 16;
@@ -143,7 +143,7 @@
             // 
             // BT_RefreshSchedule
             // 
-            this.BT_RefreshSchedule.Location = new System.Drawing.Point(450, 345);
+            this.BT_RefreshSchedule.Location = new System.Drawing.Point(590, 349);
             this.BT_RefreshSchedule.Name = "BT_RefreshSchedule";
             this.BT_RefreshSchedule.Size = new System.Drawing.Size(273, 34);
             this.BT_RefreshSchedule.TabIndex = 21;
@@ -173,7 +173,7 @@
             this.PL_TrackMaintenance.Controls.Add(this.PL_ScheduledServices);
             this.PL_TrackMaintenance.Controls.Add(this.PL_Overdue);
             this.PL_TrackMaintenance.Controls.Add(this.PL_DueForService);
-            this.PL_TrackMaintenance.Location = new System.Drawing.Point(47, 193);
+            this.PL_TrackMaintenance.Location = new System.Drawing.Point(191, 193);
             this.PL_TrackMaintenance.Name = "PL_TrackMaintenance";
             this.PL_TrackMaintenance.Size = new System.Drawing.Size(785, 89);
             this.PL_TrackMaintenance.TabIndex = 22;
@@ -189,7 +189,7 @@
             this.PL_MaintenanceInfo.Controls.Add(this.LB_NextServiceDate);
             this.PL_MaintenanceInfo.Controls.Add(this.DTP_NextServiceDate);
             this.PL_MaintenanceInfo.Controls.Add(this.LB_ScheduleInformation);
-            this.PL_MaintenanceInfo.Location = new System.Drawing.Point(47, 404);
+            this.PL_MaintenanceInfo.Location = new System.Drawing.Point(191, 410);
             this.PL_MaintenanceInfo.Name = "PL_MaintenanceInfo";
             this.PL_MaintenanceInfo.Size = new System.Drawing.Size(785, 171);
             this.PL_MaintenanceInfo.TabIndex = 25;
@@ -274,9 +274,9 @@
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(36, 42);
+            this.dataGridView1.Location = new System.Drawing.Point(59, 30);
             this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(711, 197);
+            this.dataGridView1.Size = new System.Drawing.Size(665, 197);
             this.dataGridView1.TabIndex = 14;
             // 
             // PL_DueForService
@@ -346,7 +346,7 @@
             this.Controls.Add(this.PL_ServiceDetails);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_ServiceShedule";
-            this.Size = new System.Drawing.Size(881, 951);
+            this.Size = new System.Drawing.Size(1036, 951);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
             this.PL_ServiceDetails.ResumeLayout(false);
