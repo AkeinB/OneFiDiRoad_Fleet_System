@@ -64,6 +64,8 @@
             this.PL_ServiceRecords = new System.Windows.Forms.Panel();
             this.LB_ServiceRecordsAmount = new System.Windows.Forms.Label();
             this.LB_ServiceRecords = new System.Windows.Forms.Label();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
             this.PL_UserBar.SuspendLayout();
             this.PL_MaintenanceInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.NUD_Cost)).BeginInit();
@@ -73,6 +75,7 @@
             this.PL_TotalCost.SuspendLayout();
             this.PL_VehiclesServiced.SuspendLayout();
             this.PL_ServiceRecords.SuspendLayout();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // PL_UserBar
@@ -324,7 +327,7 @@
             // LB_MaintenanceManagement
             // 
             this.LB_MaintenanceManagement.AutoSize = true;
-            this.LB_MaintenanceManagement.Location = new System.Drawing.Point(48, 150);
+            this.LB_MaintenanceManagement.Location = new System.Drawing.Point(22, 12);
             this.LB_MaintenanceManagement.Name = "LB_MaintenanceManagement";
             this.LB_MaintenanceManagement.Size = new System.Drawing.Size(137, 13);
             this.LB_MaintenanceManagement.TabIndex = 16;
@@ -333,7 +336,7 @@
             // LB_Track
             // 
             this.LB_Track.AutoSize = true;
-            this.LB_Track.Location = new System.Drawing.Point(65, 179);
+            this.LB_Track.Location = new System.Drawing.Point(53, 41);
             this.LB_Track.Name = "LB_Track";
             this.LB_Track.Size = new System.Drawing.Size(270, 13);
             this.LB_Track.TabIndex = 17;
@@ -341,6 +344,7 @@
             // 
             // PL_TotalCost
             // 
+            this.PL_TotalCost.Controls.Add(this.label1);
             this.PL_TotalCost.Controls.Add(this.LB_TotalCostAmount);
             this.PL_TotalCost.Controls.Add(this.LB_TotalCost);
             this.PL_TotalCost.Location = new System.Drawing.Point(578, 237);
@@ -351,7 +355,7 @@
             // LB_TotalCostAmount
             // 
             this.LB_TotalCostAmount.AutoSize = true;
-            this.LB_TotalCostAmount.Location = new System.Drawing.Point(15, 27);
+            this.LB_TotalCostAmount.Location = new System.Drawing.Point(56, 27);
             this.LB_TotalCostAmount.Name = "LB_TotalCostAmount";
             this.LB_TotalCostAmount.Size = new System.Drawing.Size(13, 13);
             this.LB_TotalCostAmount.TabIndex = 2;
@@ -420,15 +424,32 @@
             this.LB_ServiceRecords.TabIndex = 0;
             this.LB_ServiceRecords.Text = "Service Records";
             // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.LB_MaintenanceManagement);
+            this.panel1.Controls.Add(this.LB_Track);
+            this.panel1.Location = new System.Drawing.Point(23, 146);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(992, 70);
+            this.panel1.TabIndex = 23;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(15, 27);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(38, 13);
+            this.label1.TabIndex = 3;
+            this.label1.Text = "$JMD:";
+            // 
             // UC_Maintenance
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.panel1);
             this.Controls.Add(this.PL_TotalCost);
             this.Controls.Add(this.PL_VehiclesServiced);
             this.Controls.Add(this.PL_ServiceRecords);
-            this.Controls.Add(this.LB_Track);
-            this.Controls.Add(this.LB_MaintenanceManagement);
             this.Controls.Add(this.BTN_RefreshMaintenance);
             this.Controls.Add(this.BTN_ClearRecord);
             this.Controls.Add(this.BTN_UpdateRecord);
@@ -454,8 +475,9 @@
             this.PL_VehiclesServiced.PerformLayout();
             this.PL_ServiceRecords.ResumeLayout(false);
             this.PL_ServiceRecords.PerformLayout();
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
@@ -497,5 +519,7 @@
         private System.Windows.Forms.TextBox TB_Description;
         private System.Windows.Forms.Label LB_Description;
         private System.Windows.Forms.TextBox TB_RegistrationNumber;
+        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Label label1;
     }
 }

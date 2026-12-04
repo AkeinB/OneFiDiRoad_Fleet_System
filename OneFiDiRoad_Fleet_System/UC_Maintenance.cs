@@ -45,7 +45,52 @@ namespace OneFiDiRoad_Fleet_System
         // =================================================================================================================================
         private void BTN_AddMaintenance_Click(object sender, EventArgs e)
         {
+            try
+            {
+                if (string.IsNullOrWhiteSpace(TB_RegistrationNumber.Text.Trim()) ||
+                    string.IsNullOrWhiteSpace(TB_ServiceType.Text.Trim()) ||
+                    string.IsNullOrWhiteSpace(TB_ServiceProvider.Text.Trim()) ||
+                    string.IsNullOrWhiteSpace(TB_Description.Text.Trim()) ||
+                    NUD_Cost.Value == 0 ||
+                    NUD_Odometer.Value == 0)
+                {
+                    MessageBox.Show("Please fill in all required fields.", 
+                        "Required Fields", MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
+                    return;
+                }
+                // Check if the vehicle exists in the database
+                var vehicleID = OneFiDiRoad.Vehicles
+                    .Where(v => v.RegistrationNumber == TB_RegistrationNumber.Text.Trim())
+                    .Select(v => v.VehicleID)
+                    .FirstOrDefault();
+
+                // Validate required fields
+                Maintenance maintenance = new Maintenance
+                {
+                    VehicleID = vehicleID,
+                    ServiceType = TB_ServiceType.Text.Trim(),
+                    ServiceProvider = TB_ServiceProvider.Text.Trim(),
+                    Description = TB_Description.Text.Trim(),
+                    CostJMD = NUD_Cost.Value,
+                    OdometerKm = NUD_Odometer.Value,
+                    ServiceDate = DTP_ServiceDate.Value
+                };
+                OneFiDiRoad.Maintenances.Add(maintenance);
+                OneFiDiRoad.SaveChanges();
+
+                PopulateDataGrid();
+                ClearMaintenanceFields();
+            }
+            catch (Exception)
+            {
+
+                MessageBox.Show("An error occurred while adding " +
+                    "the maintenance record.", "Error", 
+                    MessageBoxButtons.OK, 
+                    MessageBoxIcon.Error);
+            }
+            
         }
 
         private void BTN_ClearRecord_Click(object sender, EventArgs e)
