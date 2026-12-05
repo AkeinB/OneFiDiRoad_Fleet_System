@@ -33,7 +33,7 @@ namespace OneFiDiRoad_Fleet_System
             this.ResizeRedraw = true;
 
 
-            // allows theVehicle's group box and its child controls to be clickable and navigate to the Vehicles screen when clicked
+            // allows theVehicle's group box and its child controls to be clickable and navigate to the appropriate screen when clicked
             RegisterCardClick(
                 GB_Vehicles,
                 () => _mainWindow.ShowScreen(new UC_Vehicles(), _mainWindow.VehiclesLabel));
@@ -48,7 +48,7 @@ namespace OneFiDiRoad_Fleet_System
 
             RegisterCardClick(
                 GB_VehiclesDueForService,
-                () => _mainWindow.ShowScreen(new UC_Vehicles(), _mainWindow.ServiceScheduleLabel));
+                () => _mainWindow.ShowScreen(new UC_ServiceShedule(), _mainWindow.ServiceScheduleLabel));
 
             RegisterCardClick(
                 GB_FuelCostThisMonth,
