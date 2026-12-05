@@ -16,8 +16,7 @@ namespace OneFiDiRoad_Fleet_System
     {
         private readonly ONE_FI_DI_ROAD_DBEntities OneFiDiRoad;
 
-        private int selectedVehicleID = 0;
-        private int selectedDriverID;
+        private int selectedDriverID = 0;
 
         private void UC_Drivers_Load(object sender, EventArgs e)
         {
@@ -81,12 +80,12 @@ namespace OneFiDiRoad_Fleet_System
                 TB_FirstName.Focus();
             }
         }
-
         public void PopulateDataGrid()
         {
             try
             {
                 var drivers = OneFiDiRoad.Drivers
+                    .AsNoTracking()
                     .OrderByDescending(d => d.DriverID)
                     .Select(d => new
                     {
@@ -108,44 +107,6 @@ namespace OneFiDiRoad_Fleet_System
 
                 DGV_Drivers.DataSource = drivers;
 
-                DGV_Drivers.Columns["DriverID"].Visible = false;
-
-                DGV_Drivers.Columns["FirstName"]
-                    .HeaderText = "First Name";
-
-                DGV_Drivers.Columns["LastName"]
-                    .HeaderText = "Last Name";
-
-                DGV_Drivers.Columns["PhoneNumber"]
-                    .HeaderText = "Phone Number";
-
-                DGV_Drivers.Columns["Email"]
-                    .HeaderText = "Email Address";
-
-                DGV_Drivers.Columns["DateOfBirth"]
-                    .HeaderText = "Date of Birth";
-
-                DGV_Drivers.Columns["DateHired"]
-                    .HeaderText = "Date Hired";
-
-                DGV_Drivers.Columns["LicenceNumber"]
-                    .HeaderText = "Licence Number";
-
-                DGV_Drivers.Columns["LicenceClass"]
-                    .HeaderText = "Licence Class";
-
-                DGV_Drivers.Columns["LicenceExpiryDate"]
-                    .HeaderText = "Licence Expiry Date";
-
-                DGV_Drivers.Columns["EmergencyContact"]
-                    .HeaderText = "Emergency Contact";
-
-                DGV_Drivers.Columns["EmergencyPhone"]
-                    .HeaderText = "Emergency Phone";
-
-                DGV_Drivers.Columns["Status"]
-                    .HeaderText = "Driver Status";
-
                 FormatDriverGrid();
 
                 DGV_Drivers.ClearSelection();
@@ -156,13 +117,13 @@ namespace OneFiDiRoad_Fleet_System
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Error loading drivers: " + ex.Message,
+                    "Error loading drivers: " +
+                    ex.GetBaseException().Message,
                     "Database Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
         }
-
 
         private void UpdateButtonStates()
         {
@@ -207,6 +168,8 @@ namespace OneFiDiRoad_Fleet_System
             BTN_Clear.Enabled = true;
 
             BTN_Refresh.Enabled = true;
+
+            CB_Status.Enabled = !driverSelected;
         }
 
         private void FormatDriverGrid()
@@ -696,12 +659,6 @@ namespace OneFiDiRoad_Fleet_System
 
             return true;
         }
-
-        private void label8_Click(object sender, EventArgs e)
-        {
-
-        }
-
 
         //================================================================
         // BUTTONS
@@ -1302,10 +1259,15 @@ namespace OneFiDiRoad_Fleet_System
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Information);
 
-            // Reload driver records
-            PopulateDataGrid();
+            if (!string.IsNullOrEmpty(TB_Search.Text))
+            {
+                TB_Search.Clear();
+            }
+            else
+            {
+                PopulateDataGrid();
+            }
 
-            // Reset input controls
             ClearDriverFields();
         }
         private void BTN_Clear_Click(object sender, EventArgs e)
