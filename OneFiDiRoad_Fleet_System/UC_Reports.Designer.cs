@@ -59,7 +59,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(0, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(1036, 140);
+            this.PL_UserBar.Size = new System.Drawing.Size(1010, 140);
             this.PL_UserBar.TabIndex = 8;
             this.PL_UserBar.Visible = false;
             // 
@@ -101,9 +101,9 @@
             // 
             // panel3
             // 
-            this.panel3.Location = new System.Drawing.Point(27, 183);
+            this.panel3.Location = new System.Drawing.Point(36, 146);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(989, 63);
+            this.panel3.Size = new System.Drawing.Size(940, 70);
             this.panel3.TabIndex = 10;
             // 
             // PL_ContentPanle1
@@ -119,7 +119,7 @@
             this.PL_ContentPanle1.Controls.Add(this.DTP_DateTo);
             this.PL_ContentPanle1.Controls.Add(this.DTP_DateFrom);
             this.PL_ContentPanle1.Controls.Add(this.CB_ReportType);
-            this.PL_ContentPanle1.Location = new System.Drawing.Point(27, 274);
+            this.PL_ContentPanle1.Location = new System.Drawing.Point(36, 236);
             this.PL_ContentPanle1.Name = "PL_ContentPanle1";
             this.PL_ContentPanle1.Size = new System.Drawing.Size(942, 250);
             this.PL_ContentPanle1.TabIndex = 9;
@@ -221,7 +221,7 @@
             // 
             this.PL_ContentPanle3.Location = new System.Drawing.Point(27, 549);
             this.PL_ContentPanle3.Name = "PL_ContentPanle3";
-            this.PL_ContentPanle3.Size = new System.Drawing.Size(956, 513);
+            this.PL_ContentPanle3.Size = new System.Drawing.Size(940, 513);
             this.PL_ContentPanle3.TabIndex = 12;
             // 
             // UC_Reports
@@ -234,7 +234,7 @@
             this.Controls.Add(this.PL_ContentPanle1);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_Reports";
-            this.Size = new System.Drawing.Size(1036, 1600);
+            this.Size = new System.Drawing.Size(1010, 1600);
             this.Load += new System.EventHandler(this.UC_Reports_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();

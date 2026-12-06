@@ -72,6 +72,7 @@
             this.TB_LastName = new System.Windows.Forms.TextBox();
             this.TB_FirstName = new System.Windows.Forms.TextBox();
             this.LB_PersonalInformation = new System.Windows.Forms.Label();
+            this.PL_DriversHead = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.LB_DriversManagement = new System.Windows.Forms.Label();
             this.PL_UserBar.SuspendLayout();
@@ -80,6 +81,7 @@
             this.panel3.SuspendLayout();
             this.panel2.SuspendLayout();
             this.panel1.SuspendLayout();
+            this.PL_DriversHead.SuspendLayout();
             this.SuspendLayout();
             // 
             // PL_UserBar
@@ -88,7 +90,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(0, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(1036, 118);
+            this.PL_UserBar.Size = new System.Drawing.Size(1010, 118);
             this.PL_UserBar.TabIndex = 8;
             this.PL_UserBar.Visible = false;
             // 
@@ -109,15 +111,15 @@
             this.panel4.Controls.Add(this.LB_Search);
             this.panel4.Controls.Add(this.DGV_Drivers);
             this.panel4.Controls.Add(this.TB_Search);
-            this.panel4.Location = new System.Drawing.Point(73, 768);
+            this.panel4.Location = new System.Drawing.Point(39, 1015);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(865, 252);
+            this.panel4.Size = new System.Drawing.Size(940, 252);
             this.panel4.TabIndex = 32;
             // 
             // LB_DriverRecords
             // 
             this.LB_DriverRecords.AutoSize = true;
-            this.LB_DriverRecords.Location = new System.Drawing.Point(31, 14);
+            this.LB_DriverRecords.Location = new System.Drawing.Point(27, 10);
             this.LB_DriverRecords.Name = "LB_DriverRecords";
             this.LB_DriverRecords.Size = new System.Drawing.Size(78, 13);
             this.LB_DriverRecords.TabIndex = 4;
@@ -179,9 +181,9 @@
             this.BTN_UpdateDriver.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_UpdateDriver.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_UpdateDriver.ForeColor = System.Drawing.Color.White;
-            this.BTN_UpdateDriver.Location = new System.Drawing.Point(368, 699);
+            this.BTN_UpdateDriver.Location = new System.Drawing.Point(376, 882);
             this.BTN_UpdateDriver.Name = "BTN_UpdateDriver";
-            this.BTN_UpdateDriver.Size = new System.Drawing.Size(271, 23);
+            this.BTN_UpdateDriver.Size = new System.Drawing.Size(273, 38);
             this.BTN_UpdateDriver.TabIndex = 31;
             this.BTN_UpdateDriver.Text = "Update Driver";
             this.BTN_UpdateDriver.UseVisualStyleBackColor = false;
@@ -195,9 +197,9 @@
             this.BTN_DeactivateDriver.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_DeactivateDriver.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_DeactivateDriver.ForeColor = System.Drawing.Color.White;
-            this.BTN_DeactivateDriver.Location = new System.Drawing.Point(645, 699);
+            this.BTN_DeactivateDriver.Location = new System.Drawing.Point(706, 882);
             this.BTN_DeactivateDriver.Name = "BTN_DeactivateDriver";
-            this.BTN_DeactivateDriver.Size = new System.Drawing.Size(272, 23);
+            this.BTN_DeactivateDriver.Size = new System.Drawing.Size(273, 38);
             this.BTN_DeactivateDriver.TabIndex = 30;
             this.BTN_DeactivateDriver.Text = "Deactivate Driver";
             this.BTN_DeactivateDriver.UseVisualStyleBackColor = false;
@@ -211,9 +213,9 @@
             this.BTN_Clear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_Clear.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_Clear.ForeColor = System.Drawing.Color.White;
-            this.BTN_Clear.Location = new System.Drawing.Point(368, 739);
+            this.BTN_Clear.Location = new System.Drawing.Point(376, 941);
             this.BTN_Clear.Name = "BTN_Clear";
-            this.BTN_Clear.Size = new System.Drawing.Size(271, 23);
+            this.BTN_Clear.Size = new System.Drawing.Size(273, 38);
             this.BTN_Clear.TabIndex = 29;
             this.BTN_Clear.Text = "Clear";
             this.BTN_Clear.UseVisualStyleBackColor = false;
@@ -227,9 +229,9 @@
             this.BTN_ReactivateDriver.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_ReactivateDriver.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_ReactivateDriver.ForeColor = System.Drawing.Color.White;
-            this.BTN_ReactivateDriver.Location = new System.Drawing.Point(90, 739);
+            this.BTN_ReactivateDriver.Location = new System.Drawing.Point(39, 941);
             this.BTN_ReactivateDriver.Name = "BTN_ReactivateDriver";
-            this.BTN_ReactivateDriver.Size = new System.Drawing.Size(272, 23);
+            this.BTN_ReactivateDriver.Size = new System.Drawing.Size(273, 38);
             this.BTN_ReactivateDriver.TabIndex = 28;
             this.BTN_ReactivateDriver.Text = "Reactivate Driver";
             this.BTN_ReactivateDriver.UseVisualStyleBackColor = false;
@@ -242,9 +244,9 @@
             this.BTN_Refresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_Refresh.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_Refresh.ForeColor = System.Drawing.Color.White;
-            this.BTN_Refresh.Location = new System.Drawing.Point(645, 739);
+            this.BTN_Refresh.Location = new System.Drawing.Point(706, 941);
             this.BTN_Refresh.Name = "BTN_Refresh";
-            this.BTN_Refresh.Size = new System.Drawing.Size(272, 23);
+            this.BTN_Refresh.Size = new System.Drawing.Size(273, 38);
             this.BTN_Refresh.TabIndex = 27;
             this.BTN_Refresh.Text = "Refresh";
             this.BTN_Refresh.UseVisualStyleBackColor = false;
@@ -258,9 +260,9 @@
             this.BTN_AddDriver.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_AddDriver.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_AddDriver.ForeColor = System.Drawing.Color.White;
-            this.BTN_AddDriver.Location = new System.Drawing.Point(91, 699);
+            this.BTN_AddDriver.Location = new System.Drawing.Point(39, 882);
             this.BTN_AddDriver.Name = "BTN_AddDriver";
-            this.BTN_AddDriver.Size = new System.Drawing.Size(271, 23);
+            this.BTN_AddDriver.Size = new System.Drawing.Size(273, 38);
             this.BTN_AddDriver.TabIndex = 26;
             this.BTN_AddDriver.Text = "+  Add Driver";
             this.BTN_AddDriver.UseVisualStyleBackColor = false;
@@ -273,23 +275,23 @@
             this.panel3.Controls.Add(this.LB_EmergencyPhone);
             this.panel3.Controls.Add(this.LB_EmergencyContact);
             this.panel3.Controls.Add(this.LB_EmergencyContactInformation);
-            this.panel3.Location = new System.Drawing.Point(72, 600);
+            this.panel3.Location = new System.Drawing.Point(39, 734);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(866, 93);
+            this.panel3.Size = new System.Drawing.Size(940, 120);
             this.panel3.TabIndex = 25;
             // 
             // TB_EmergencyPhone
             // 
             this.TB_EmergencyPhone.Location = new System.Drawing.Point(471, 64);
             this.TB_EmergencyPhone.Name = "TB_EmergencyPhone";
-            this.TB_EmergencyPhone.Size = new System.Drawing.Size(357, 20);
+            this.TB_EmergencyPhone.Size = new System.Drawing.Size(340, 20);
             this.TB_EmergencyPhone.TabIndex = 27;
             // 
             // TB_EmergencyContact
             // 
             this.TB_EmergencyContact.Location = new System.Drawing.Point(18, 64);
             this.TB_EmergencyContact.Name = "TB_EmergencyContact";
-            this.TB_EmergencyContact.Size = new System.Drawing.Size(371, 20);
+            this.TB_EmergencyContact.Size = new System.Drawing.Size(340, 20);
             this.TB_EmergencyContact.TabIndex = 26;
             // 
             // LB_EmergencyPhone
@@ -313,7 +315,7 @@
             // LB_EmergencyContactInformation
             // 
             this.LB_EmergencyContactInformation.AutoSize = true;
-            this.LB_EmergencyContactInformation.Location = new System.Drawing.Point(52, 15);
+            this.LB_EmergencyContactInformation.Location = new System.Drawing.Point(27, 10);
             this.LB_EmergencyContactInformation.Name = "LB_EmergencyContactInformation";
             this.LB_EmergencyContactInformation.Size = new System.Drawing.Size(155, 13);
             this.LB_EmergencyContactInformation.TabIndex = 24;
@@ -330,9 +332,9 @@
             this.panel2.Controls.Add(this.CB_Status);
             this.panel2.Controls.Add(this.CB_LicenceClass);
             this.panel2.Controls.Add(this.LB_DriversLicenceInformation);
-            this.panel2.Location = new System.Drawing.Point(72, 430);
+            this.panel2.Location = new System.Drawing.Point(39, 502);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(866, 152);
+            this.panel2.Size = new System.Drawing.Size(940, 195);
             this.panel2.TabIndex = 24;
             // 
             // LB_Status
@@ -375,7 +377,7 @@
             // 
             this.TB_LicenceNumber.Location = new System.Drawing.Point(17, 66);
             this.TB_LicenceNumber.Name = "TB_LicenceNumber";
-            this.TB_LicenceNumber.Size = new System.Drawing.Size(372, 20);
+            this.TB_LicenceNumber.Size = new System.Drawing.Size(340, 20);
             this.TB_LicenceNumber.TabIndex = 19;
             // 
             // DTP_LicenceExpiryDate
@@ -384,7 +386,7 @@
             this.DTP_LicenceExpiryDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.DTP_LicenceExpiryDate.Location = new System.Drawing.Point(16, 126);
             this.DTP_LicenceExpiryDate.Name = "DTP_LicenceExpiryDate";
-            this.DTP_LicenceExpiryDate.Size = new System.Drawing.Size(373, 20);
+            this.DTP_LicenceExpiryDate.Size = new System.Drawing.Size(340, 20);
             this.DTP_LicenceExpiryDate.TabIndex = 18;
             // 
             // CB_Status
@@ -392,7 +394,7 @@
             this.CB_Status.FormattingEnabled = true;
             this.CB_Status.Location = new System.Drawing.Point(471, 125);
             this.CB_Status.Name = "CB_Status";
-            this.CB_Status.Size = new System.Drawing.Size(370, 21);
+            this.CB_Status.Size = new System.Drawing.Size(340, 21);
             this.CB_Status.TabIndex = 16;
             // 
             // CB_LicenceClass
@@ -400,13 +402,13 @@
             this.CB_LicenceClass.FormattingEnabled = true;
             this.CB_LicenceClass.Location = new System.Drawing.Point(471, 65);
             this.CB_LicenceClass.Name = "CB_LicenceClass";
-            this.CB_LicenceClass.Size = new System.Drawing.Size(369, 21);
+            this.CB_LicenceClass.Size = new System.Drawing.Size(340, 21);
             this.CB_LicenceClass.TabIndex = 15;
             // 
             // LB_DriversLicenceInformation
             // 
             this.LB_DriversLicenceInformation.AutoSize = true;
-            this.LB_DriversLicenceInformation.Location = new System.Drawing.Point(51, 15);
+            this.LB_DriversLicenceInformation.Location = new System.Drawing.Point(27, 10);
             this.LB_DriversLicenceInformation.Name = "LB_DriversLicenceInformation";
             this.LB_DriversLicenceInformation.Size = new System.Drawing.Size(136, 13);
             this.LB_DriversLicenceInformation.TabIndex = 14;
@@ -427,9 +429,9 @@
             this.panel1.Controls.Add(this.TB_LastName);
             this.panel1.Controls.Add(this.TB_FirstName);
             this.panel1.Controls.Add(this.LB_PersonalInformation);
-            this.panel1.Location = new System.Drawing.Point(72, 208);
+            this.panel1.Location = new System.Drawing.Point(39, 216);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(866, 207);
+            this.panel1.Size = new System.Drawing.Size(940, 250);
             this.panel1.TabIndex = 23;
             // 
             // label4
@@ -457,7 +459,7 @@
             this.DTP_DateHired.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.DTP_DateHired.Location = new System.Drawing.Point(471, 184);
             this.DTP_DateHired.Name = "DTP_DateHired";
-            this.DTP_DateHired.Size = new System.Drawing.Size(369, 20);
+            this.DTP_DateHired.Size = new System.Drawing.Size(340, 20);
             this.DTP_DateHired.TabIndex = 5;
             // 
             // DTP_DateOfBirth
@@ -466,14 +468,14 @@
             this.DTP_DateOfBirth.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.DTP_DateOfBirth.Location = new System.Drawing.Point(18, 184);
             this.DTP_DateOfBirth.Name = "DTP_DateOfBirth";
-            this.DTP_DateOfBirth.Size = new System.Drawing.Size(371, 20);
+            this.DTP_DateOfBirth.Size = new System.Drawing.Size(340, 20);
             this.DTP_DateOfBirth.TabIndex = 9;
             // 
             // TB_Email
             // 
             this.TB_Email.Location = new System.Drawing.Point(471, 129);
             this.TB_Email.Name = "TB_Email";
-            this.TB_Email.Size = new System.Drawing.Size(370, 20);
+            this.TB_Email.Size = new System.Drawing.Size(340, 20);
             this.TB_Email.TabIndex = 8;
             // 
             // LB_FirstName
@@ -516,54 +518,64 @@
             // 
             this.TB_PhoneNumber.Location = new System.Drawing.Point(18, 129);
             this.TB_PhoneNumber.Name = "TB_PhoneNumber";
-            this.TB_PhoneNumber.Size = new System.Drawing.Size(371, 20);
+            this.TB_PhoneNumber.Size = new System.Drawing.Size(340, 20);
             this.TB_PhoneNumber.TabIndex = 3;
             // 
             // TB_LastName
             // 
             this.TB_LastName.Location = new System.Drawing.Point(471, 65);
             this.TB_LastName.Name = "TB_LastName";
-            this.TB_LastName.Size = new System.Drawing.Size(370, 20);
+            this.TB_LastName.Size = new System.Drawing.Size(340, 20);
             this.TB_LastName.TabIndex = 2;
             // 
             // TB_FirstName
             // 
             this.TB_FirstName.Location = new System.Drawing.Point(18, 65);
             this.TB_FirstName.Name = "TB_FirstName";
-            this.TB_FirstName.Size = new System.Drawing.Size(371, 20);
+            this.TB_FirstName.Size = new System.Drawing.Size(340, 20);
             this.TB_FirstName.TabIndex = 1;
             // 
             // LB_PersonalInformation
             // 
             this.LB_PersonalInformation.AutoSize = true;
-            this.LB_PersonalInformation.Location = new System.Drawing.Point(53, 16);
+            this.LB_PersonalInformation.Location = new System.Drawing.Point(27, 10);
             this.LB_PersonalInformation.Name = "LB_PersonalInformation";
             this.LB_PersonalInformation.Size = new System.Drawing.Size(103, 13);
             this.LB_PersonalInformation.TabIndex = 0;
             this.LB_PersonalInformation.Text = "Personal Information";
             // 
+            // PL_DriversHead
+            // 
+            this.PL_DriversHead.Controls.Add(this.label1);
+            this.PL_DriversHead.Controls.Add(this.LB_DriversManagement);
+            this.PL_DriversHead.Location = new System.Drawing.Point(39, 124);
+            this.PL_DriversHead.Name = "PL_DriversHead";
+            this.PL_DriversHead.Size = new System.Drawing.Size(940, 70);
+            this.PL_DriversHead.TabIndex = 33;
+            // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(70, 180);
+            this.label1.Location = new System.Drawing.Point(55, 40);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(208, 13);
-            this.label1.TabIndex = 22;
+            this.label1.TabIndex = 24;
             this.label1.Text = "Register, manage and monitor fleet drivers.";
             // 
             // LB_DriversManagement
             // 
             this.LB_DriversManagement.AutoSize = true;
-            this.LB_DriversManagement.Location = new System.Drawing.Point(69, 160);
+            this.LB_DriversManagement.Location = new System.Drawing.Point(27, 10);
             this.LB_DriversManagement.Name = "LB_DriversManagement";
             this.LB_DriversManagement.Size = new System.Drawing.Size(105, 13);
-            this.LB_DriversManagement.TabIndex = 21;
+            this.LB_DriversManagement.TabIndex = 23;
             this.LB_DriversManagement.Text = "Drivers Management";
             // 
             // UC_Drivers
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.PL_DriversHead);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.BTN_UpdateDriver);
             this.Controls.Add(this.BTN_DeactivateDriver);
@@ -574,11 +586,9 @@
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.LB_DriversManagement);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_Drivers";
-            this.Size = new System.Drawing.Size(1036, 1110);
+            this.Size = new System.Drawing.Size(1010, 1300);
             this.Load += new System.EventHandler(this.UC_Drivers_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
@@ -591,8 +601,9 @@
             this.panel2.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            this.PL_DriversHead.ResumeLayout(false);
+            this.PL_DriversHead.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
@@ -641,8 +652,9 @@
         private System.Windows.Forms.TextBox TB_LastName;
         private System.Windows.Forms.TextBox TB_FirstName;
         private System.Windows.Forms.Label LB_PersonalInformation;
+        private System.Windows.Forms.Label LB_DriverRecords;
+        private System.Windows.Forms.Panel PL_DriversHead;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label LB_DriversManagement;
-        private System.Windows.Forms.Label LB_DriverRecords;
     }
 }

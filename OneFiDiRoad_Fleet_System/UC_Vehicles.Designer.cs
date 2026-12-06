@@ -35,7 +35,7 @@
             this.BTN_Refresh = new System.Windows.Forms.Button();
             this.TB_Search = new System.Windows.Forms.TextBox();
             this.DGV_Vehicles = new System.Windows.Forms.DataGridView();
-            this.panel2 = new System.Windows.Forms.Panel();
+            this.PL_VehicleDetails = new System.Windows.Forms.Panel();
             this.CB_VehicleCategory = new System.Windows.Forms.ComboBox();
             this.DTP_InsuranceExpiryDate = new System.Windows.Forms.DateTimePicker();
             this.BTN_ReactivateVehicle = new System.Windows.Forms.Button();
@@ -63,15 +63,16 @@
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.TB_VINNumber = new System.Windows.Forms.TextBox();
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.PL_VehicleHead = new System.Windows.Forms.Panel();
             this.label_VehicleManagement = new System.Windows.Forms.Label();
+            this.LB_VehicleDetails = new System.Windows.Forms.Label();
             this.PL_UserBar.SuspendLayout();
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DGV_Vehicles)).BeginInit();
-            this.panel2.SuspendLayout();
+            this.PL_VehicleDetails.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.NUD_OpeningOdometerKm)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.NUD_Year)).BeginInit();
-            this.panel1.SuspendLayout();
+            this.PL_VehicleHead.SuspendLayout();
             this.SuspendLayout();
             // 
             // PL_UserBar
@@ -80,7 +81,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(0, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(1036, 118);
+            this.PL_UserBar.Size = new System.Drawing.Size(1010, 118);
             this.PL_UserBar.TabIndex = 8;
             this.PL_UserBar.Visible = false;
             // 
@@ -100,9 +101,9 @@
             this.panel3.Controls.Add(this.BTN_Refresh);
             this.panel3.Controls.Add(this.TB_Search);
             this.panel3.Controls.Add(this.DGV_Vehicles);
-            this.panel3.Location = new System.Drawing.Point(19, 734);
+            this.panel3.Location = new System.Drawing.Point(31, 837);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(992, 389);
+            this.panel3.Size = new System.Drawing.Size(940, 389);
             this.panel3.TabIndex = 11;
             // 
             // LB_VehicleCount
@@ -122,7 +123,7 @@
             this.BTN_Refresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_Refresh.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_Refresh.ForeColor = System.Drawing.Color.White;
-            this.BTN_Refresh.Location = new System.Drawing.Point(868, 28);
+            this.BTN_Refresh.Location = new System.Drawing.Point(835, 28);
             this.BTN_Refresh.Name = "BTN_Refresh";
             this.BTN_Refresh.Size = new System.Drawing.Size(75, 23);
             this.BTN_Refresh.TabIndex = 2;
@@ -135,7 +136,7 @@
             this.TB_Search.Location = new System.Drawing.Point(23, 28);
             this.TB_Search.Name = "TB_Search";
             this.TB_Search.ShortcutsEnabled = false;
-            this.TB_Search.Size = new System.Drawing.Size(829, 20);
+            this.TB_Search.Size = new System.Drawing.Size(753, 20);
             this.TB_Search.TabIndex = 1;
             this.TB_Search.TextChanged += new System.EventHandler(this.TB_Search_TextChanged);
             // 
@@ -150,50 +151,51 @@
             this.DGV_Vehicles.Name = "DGV_Vehicles";
             this.DGV_Vehicles.ReadOnly = true;
             this.DGV_Vehicles.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DGV_Vehicles.Size = new System.Drawing.Size(920, 284);
+            this.DGV_Vehicles.Size = new System.Drawing.Size(887, 284);
             this.DGV_Vehicles.TabIndex = 0;
             this.DGV_Vehicles.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGV_Vehicles_CellClick);
             // 
-            // panel2
+            // PL_VehicleDetails
             // 
-            this.panel2.Controls.Add(this.CB_VehicleCategory);
-            this.panel2.Controls.Add(this.DTP_InsuranceExpiryDate);
-            this.panel2.Controls.Add(this.BTN_ReactivateVehicle);
-            this.panel2.Controls.Add(this.TB_Model);
-            this.panel2.Controls.Add(this.BTN_RetireVehicle);
-            this.panel2.Controls.Add(this.BTN_Clear);
-            this.panel2.Controls.Add(this.BTN_UpdateVehicle);
-            this.panel2.Controls.Add(this.BTN_AddVehicle);
-            this.panel2.Controls.Add(this.CB_Status);
-            this.panel2.Controls.Add(this.NUD_OpeningOdometerKm);
-            this.panel2.Controls.Add(this.CB_FuelType);
-            this.panel2.Controls.Add(this.NUD_Year);
-            this.panel2.Controls.Add(this.TB_InsurancePolicyNumber);
-            this.panel2.Controls.Add(this.label15);
-            this.panel2.Controls.Add(this.LB_InsurancePolicyNumber);
-            this.panel2.Controls.Add(this.TB_InsuranceExpiryDate);
-            this.panel2.Controls.Add(this.label12);
-            this.panel2.Controls.Add(this.label7);
-            this.panel2.Controls.Add(this.label6);
-            this.panel2.Controls.Add(this.label5);
-            this.panel2.Controls.Add(this.label4);
-            this.panel2.Controls.Add(this.TB_Make);
-            this.panel2.Controls.Add(this.label3);
-            this.panel2.Controls.Add(this.TB_RegistrationNumber);
-            this.panel2.Controls.Add(this.label2);
-            this.panel2.Controls.Add(this.label1);
-            this.panel2.Controls.Add(this.TB_VINNumber);
-            this.panel2.Location = new System.Drawing.Point(19, 216);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(992, 485);
-            this.panel2.TabIndex = 10;
+            this.PL_VehicleDetails.Controls.Add(this.LB_VehicleDetails);
+            this.PL_VehicleDetails.Controls.Add(this.CB_VehicleCategory);
+            this.PL_VehicleDetails.Controls.Add(this.DTP_InsuranceExpiryDate);
+            this.PL_VehicleDetails.Controls.Add(this.BTN_ReactivateVehicle);
+            this.PL_VehicleDetails.Controls.Add(this.TB_Model);
+            this.PL_VehicleDetails.Controls.Add(this.BTN_RetireVehicle);
+            this.PL_VehicleDetails.Controls.Add(this.BTN_Clear);
+            this.PL_VehicleDetails.Controls.Add(this.BTN_UpdateVehicle);
+            this.PL_VehicleDetails.Controls.Add(this.BTN_AddVehicle);
+            this.PL_VehicleDetails.Controls.Add(this.CB_Status);
+            this.PL_VehicleDetails.Controls.Add(this.NUD_OpeningOdometerKm);
+            this.PL_VehicleDetails.Controls.Add(this.CB_FuelType);
+            this.PL_VehicleDetails.Controls.Add(this.NUD_Year);
+            this.PL_VehicleDetails.Controls.Add(this.TB_InsurancePolicyNumber);
+            this.PL_VehicleDetails.Controls.Add(this.label15);
+            this.PL_VehicleDetails.Controls.Add(this.LB_InsurancePolicyNumber);
+            this.PL_VehicleDetails.Controls.Add(this.TB_InsuranceExpiryDate);
+            this.PL_VehicleDetails.Controls.Add(this.label12);
+            this.PL_VehicleDetails.Controls.Add(this.label7);
+            this.PL_VehicleDetails.Controls.Add(this.label6);
+            this.PL_VehicleDetails.Controls.Add(this.label5);
+            this.PL_VehicleDetails.Controls.Add(this.label4);
+            this.PL_VehicleDetails.Controls.Add(this.TB_Make);
+            this.PL_VehicleDetails.Controls.Add(this.label3);
+            this.PL_VehicleDetails.Controls.Add(this.TB_RegistrationNumber);
+            this.PL_VehicleDetails.Controls.Add(this.label2);
+            this.PL_VehicleDetails.Controls.Add(this.label1);
+            this.PL_VehicleDetails.Controls.Add(this.TB_VINNumber);
+            this.PL_VehicleDetails.Location = new System.Drawing.Point(31, 216);
+            this.PL_VehicleDetails.Name = "PL_VehicleDetails";
+            this.PL_VehicleDetails.Size = new System.Drawing.Size(940, 587);
+            this.PL_VehicleDetails.TabIndex = 10;
             // 
             // CB_VehicleCategory
             // 
             this.CB_VehicleCategory.FormattingEnabled = true;
             this.CB_VehicleCategory.Location = new System.Drawing.Point(531, 284);
             this.CB_VehicleCategory.Name = "CB_VehicleCategory";
-            this.CB_VehicleCategory.Size = new System.Drawing.Size(368, 21);
+            this.CB_VehicleCategory.Size = new System.Drawing.Size(340, 21);
             this.CB_VehicleCategory.TabIndex = 43;
             // 
             // DTP_InsuranceExpiryDate
@@ -202,7 +204,7 @@
             this.DTP_InsuranceExpiryDate.Location = new System.Drawing.Point(531, 221);
             this.DTP_InsuranceExpiryDate.Name = "DTP_InsuranceExpiryDate";
             this.DTP_InsuranceExpiryDate.ShowCheckBox = true;
-            this.DTP_InsuranceExpiryDate.Size = new System.Drawing.Size(368, 20);
+            this.DTP_InsuranceExpiryDate.Size = new System.Drawing.Size(340, 20);
             this.DTP_InsuranceExpiryDate.TabIndex = 42;
             // 
             // BTN_ReactivateVehicle
@@ -214,9 +216,9 @@
             this.BTN_ReactivateVehicle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_ReactivateVehicle.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_ReactivateVehicle.ForeColor = System.Drawing.Color.White;
-            this.BTN_ReactivateVehicle.Location = new System.Drawing.Point(726, 411);
+            this.BTN_ReactivateVehicle.Location = new System.Drawing.Point(531, 437);
             this.BTN_ReactivateVehicle.Name = "BTN_ReactivateVehicle";
-            this.BTN_ReactivateVehicle.Size = new System.Drawing.Size(171, 23);
+            this.BTN_ReactivateVehicle.Size = new System.Drawing.Size(273, 38);
             this.BTN_ReactivateVehicle.TabIndex = 41;
             this.BTN_ReactivateVehicle.Text = "Reactivate Vehicle";
             this.BTN_ReactivateVehicle.UseVisualStyleBackColor = false;
@@ -227,7 +229,7 @@
             this.TB_Model.Location = new System.Drawing.Point(531, 105);
             this.TB_Model.MaxLength = 50;
             this.TB_Model.Name = "TB_Model";
-            this.TB_Model.Size = new System.Drawing.Size(366, 20);
+            this.TB_Model.Size = new System.Drawing.Size(340, 20);
             this.TB_Model.TabIndex = 39;
             // 
             // BTN_RetireVehicle
@@ -254,9 +256,9 @@
             this.BTN_Clear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_Clear.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_Clear.ForeColor = System.Drawing.Color.White;
-            this.BTN_Clear.Location = new System.Drawing.Point(531, 411);
+            this.BTN_Clear.Location = new System.Drawing.Point(531, 505);
             this.BTN_Clear.Name = "BTN_Clear";
-            this.BTN_Clear.Size = new System.Drawing.Size(173, 23);
+            this.BTN_Clear.Size = new System.Drawing.Size(273, 38);
             this.BTN_Clear.TabIndex = 37;
             this.BTN_Clear.Text = "Clear";
             this.BTN_Clear.UseVisualStyleBackColor = false;
@@ -270,9 +272,9 @@
             this.BTN_UpdateVehicle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_UpdateVehicle.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_UpdateVehicle.ForeColor = System.Drawing.Color.White;
-            this.BTN_UpdateVehicle.Location = new System.Drawing.Point(267, 411);
+            this.BTN_UpdateVehicle.Location = new System.Drawing.Point(169, 505);
             this.BTN_UpdateVehicle.Name = "BTN_UpdateVehicle";
-            this.BTN_UpdateVehicle.Size = new System.Drawing.Size(173, 23);
+            this.BTN_UpdateVehicle.Size = new System.Drawing.Size(273, 38);
             this.BTN_UpdateVehicle.TabIndex = 36;
             this.BTN_UpdateVehicle.Text = "Update";
             this.BTN_UpdateVehicle.UseVisualStyleBackColor = false;
@@ -286,9 +288,9 @@
             this.BTN_AddVehicle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_AddVehicle.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_AddVehicle.ForeColor = System.Drawing.Color.White;
-            this.BTN_AddVehicle.Location = new System.Drawing.Point(76, 411);
+            this.BTN_AddVehicle.Location = new System.Drawing.Point(169, 437);
             this.BTN_AddVehicle.Name = "BTN_AddVehicle";
-            this.BTN_AddVehicle.Size = new System.Drawing.Size(174, 23);
+            this.BTN_AddVehicle.Size = new System.Drawing.Size(273, 38);
             this.BTN_AddVehicle.TabIndex = 35;
             this.BTN_AddVehicle.Text = "Add";
             this.BTN_AddVehicle.UseVisualStyleBackColor = false;
@@ -301,7 +303,7 @@
             this.CB_Status.FormattingEnabled = true;
             this.CB_Status.Location = new System.Drawing.Point(76, 351);
             this.CB_Status.Name = "CB_Status";
-            this.CB_Status.Size = new System.Drawing.Size(364, 21);
+            this.CB_Status.Size = new System.Drawing.Size(340, 21);
             this.CB_Status.TabIndex = 34;
             // 
             // NUD_OpeningOdometerKm
@@ -315,7 +317,7 @@
             0,
             131072});
             this.NUD_OpeningOdometerKm.Name = "NUD_OpeningOdometerKm";
-            this.NUD_OpeningOdometerKm.Size = new System.Drawing.Size(364, 20);
+            this.NUD_OpeningOdometerKm.Size = new System.Drawing.Size(340, 20);
             this.NUD_OpeningOdometerKm.TabIndex = 32;
             // 
             // CB_FuelType
@@ -325,7 +327,7 @@
             this.CB_FuelType.FormattingEnabled = true;
             this.CB_FuelType.Location = new System.Drawing.Point(531, 161);
             this.CB_FuelType.Name = "CB_FuelType";
-            this.CB_FuelType.Size = new System.Drawing.Size(366, 21);
+            this.CB_FuelType.Size = new System.Drawing.Size(340, 21);
             this.CB_FuelType.TabIndex = 31;
             // 
             // NUD_Year
@@ -343,7 +345,7 @@
             0,
             0});
             this.NUD_Year.Name = "NUD_Year";
-            this.NUD_Year.Size = new System.Drawing.Size(366, 20);
+            this.NUD_Year.Size = new System.Drawing.Size(340, 20);
             this.NUD_Year.TabIndex = 30;
             this.NUD_Year.Value = new decimal(new int[] {
             1886,
@@ -356,7 +358,7 @@
             this.TB_InsurancePolicyNumber.Location = new System.Drawing.Point(76, 225);
             this.TB_InsurancePolicyNumber.MaxLength = 50;
             this.TB_InsurancePolicyNumber.Name = "TB_InsurancePolicyNumber";
-            this.TB_InsurancePolicyNumber.Size = new System.Drawing.Size(364, 20);
+            this.TB_InsurancePolicyNumber.Size = new System.Drawing.Size(340, 20);
             this.TB_InsurancePolicyNumber.TabIndex = 27;
             // 
             // label15
@@ -436,7 +438,7 @@
             this.TB_Make.Location = new System.Drawing.Point(74, 105);
             this.TB_Make.MaxLength = 50;
             this.TB_Make.Name = "TB_Make";
-            this.TB_Make.Size = new System.Drawing.Size(366, 20);
+            this.TB_Make.Size = new System.Drawing.Size(340, 20);
             this.TB_Make.TabIndex = 6;
             // 
             // label3
@@ -453,7 +455,7 @@
             this.TB_RegistrationNumber.Location = new System.Drawing.Point(531, 46);
             this.TB_RegistrationNumber.MaxLength = 20;
             this.TB_RegistrationNumber.Name = "TB_RegistrationNumber";
-            this.TB_RegistrationNumber.Size = new System.Drawing.Size(366, 20);
+            this.TB_RegistrationNumber.Size = new System.Drawing.Size(340, 20);
             this.TB_RegistrationNumber.TabIndex = 4;
             // 
             // label2
@@ -479,49 +481,58 @@
             this.TB_VINNumber.Location = new System.Drawing.Point(74, 46);
             this.TB_VINNumber.MaxLength = 50;
             this.TB_VINNumber.Name = "TB_VINNumber";
-            this.TB_VINNumber.Size = new System.Drawing.Size(366, 20);
+            this.TB_VINNumber.Size = new System.Drawing.Size(340, 20);
             this.TB_VINNumber.TabIndex = 1;
             // 
-            // panel1
+            // PL_VehicleHead
             // 
-            this.panel1.Controls.Add(this.label_VehicleManagement);
-            this.panel1.Location = new System.Drawing.Point(19, 141);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(992, 54);
-            this.panel1.TabIndex = 9;
+            this.PL_VehicleHead.Controls.Add(this.label_VehicleManagement);
+            this.PL_VehicleHead.Location = new System.Drawing.Point(31, 124);
+            this.PL_VehicleHead.Name = "PL_VehicleHead";
+            this.PL_VehicleHead.Size = new System.Drawing.Size(940, 70);
+            this.PL_VehicleHead.TabIndex = 9;
             // 
             // label_VehicleManagement
             // 
             this.label_VehicleManagement.AutoEllipsis = true;
             this.label_VehicleManagement.AutoSize = true;
-            this.label_VehicleManagement.Location = new System.Drawing.Point(98, 19);
+            this.label_VehicleManagement.Location = new System.Drawing.Point(27, 10);
             this.label_VehicleManagement.Name = "label_VehicleManagement";
             this.label_VehicleManagement.Size = new System.Drawing.Size(107, 13);
             this.label_VehicleManagement.TabIndex = 0;
             this.label_VehicleManagement.Text = "Vehicle Management";
+            // 
+            // LB_VehicleDetails
+            // 
+            this.LB_VehicleDetails.AutoSize = true;
+            this.LB_VehicleDetails.Location = new System.Drawing.Point(27, 10);
+            this.LB_VehicleDetails.Name = "LB_VehicleDetails";
+            this.LB_VehicleDetails.Size = new System.Drawing.Size(77, 13);
+            this.LB_VehicleDetails.TabIndex = 44;
+            this.LB_VehicleDetails.Text = "Vehicle Details";
             // 
             // UC_Vehicles
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.panel3);
-            this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.PL_VehicleDetails);
+            this.Controls.Add(this.PL_VehicleHead);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_Vehicles";
-            this.Size = new System.Drawing.Size(1036, 1168);
+            this.Size = new System.Drawing.Size(1010, 1250);
             this.Load += new System.EventHandler(this.UC_Vehicles_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DGV_Vehicles)).EndInit();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
+            this.PL_VehicleDetails.ResumeLayout(false);
+            this.PL_VehicleDetails.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.NUD_OpeningOdometerKm)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.NUD_Year)).EndInit();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.PL_VehicleHead.ResumeLayout(false);
+            this.PL_VehicleHead.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -535,7 +546,7 @@
         private System.Windows.Forms.Button BTN_Refresh;
         private System.Windows.Forms.TextBox TB_Search;
         private System.Windows.Forms.DataGridView DGV_Vehicles;
-        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Panel PL_VehicleDetails;
         private System.Windows.Forms.Button BTN_ReactivateVehicle;
         private System.Windows.Forms.TextBox TB_Model;
         private System.Windows.Forms.Button BTN_RetireVehicle;
@@ -561,9 +572,10 @@
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox TB_VINNumber;
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel PL_VehicleHead;
         private System.Windows.Forms.Label label_VehicleManagement;
         private System.Windows.Forms.ComboBox CB_VehicleCategory;
         private System.Windows.Forms.DateTimePicker DTP_InsuranceExpiryDate;
+        private System.Windows.Forms.Label LB_VehicleDetails;
     }
 }
