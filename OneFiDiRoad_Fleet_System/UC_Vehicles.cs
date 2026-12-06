@@ -33,7 +33,7 @@ namespace OneFiDiRoad_Fleet_System
 
             
         }
-        //Form Loader yaaaaaaa
+        //Form Loader
         private void UC_Vehicles_Load(object sender, EventArgs e)
         {
             PopulateDataGrid();
@@ -45,6 +45,20 @@ namespace OneFiDiRoad_Fleet_System
         //BUTTONS
         private void BTN_AddVehicle_Click(object sender, EventArgs e)
         {
+            if (string.IsNullOrWhiteSpace(TB_VINNumber.Text) ||
+                string.IsNullOrWhiteSpace(TB_InsurancePolicyNumber.Text) ||
+                string.IsNullOrWhiteSpace(TB_RegistrationNumber.Text) ||
+                string.IsNullOrWhiteSpace(TB_Make.Text) ||
+                string.IsNullOrWhiteSpace(TB_Model.Text) ||
+                CB_Status.SelectedIndex == 0 ||
+                CB_FuelType.SelectedIndex == -1 ||
+                CB_VehicleCategory.SelectedIndex == -1 ||
+                NUD_OpeningOdometerKm.Value == 0)
+            {
+                MessageBox.Show("Please fill in all required fields.");
+                return;
+            }
+
             try
             {
                 Vehicle vehicle = new Vehicle
@@ -616,45 +630,45 @@ namespace OneFiDiRoad_Fleet_System
         }
 
 
-        private void DGV_Vehicles_CellFormatting(
-            object sender, DataGridViewCellFormattingEventArgs e)
-        {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0)
-            {
-                return;
-            }
+        //private void DGV_Vehicles_CellFormatting(
+        //    object sender, DataGridViewCellFormattingEventArgs e)
+        //{
+        //    if (e.RowIndex < 0 || e.ColumnIndex < 0)
+        //    {
+        //        return;
+        //    }
 
-            if (DGV_Vehicles.Columns[e.ColumnIndex].Name != "Status"
-                || e.Value == null)
-            {
-                return;
-            }
+        //    if (DGV_Vehicles.Columns[e.ColumnIndex].Name != "Status"
+        //        || e.Value == null)
+        //    {
+        //        return;
+        //    }
 
-            string status = e.Value.ToString();
+        //    string status = e.Value.ToString();
 
-            switch (status)
-            {
-                case "Active":
-                    e.CellStyle.BackColor = Color.Honeydew;
-                    e.CellStyle.ForeColor = Color.DarkGreen;
-                    break;
+        //    switch (status)
+        //    {
+        //        case "Active":
+        //            e.CellStyle.BackColor = Color.Honeydew;
+        //            e.CellStyle.ForeColor = Color.DarkGreen;
+        //            break;
 
-                case "Inactive":
-                    e.CellStyle.BackColor = Color.Gainsboro;
-                    e.CellStyle.ForeColor = Color.DimGray;
-                    break;
+        //        case "Inactive":
+        //            e.CellStyle.BackColor = Color.Gainsboro;
+        //            e.CellStyle.ForeColor = Color.DimGray;
+        //            break;
 
-                case "Maintenance":
-                    e.CellStyle.BackColor = Color.LightYellow;
-                    e.CellStyle.ForeColor = Color.DarkOrange;
-                    break;
+        //        case "Maintenance":
+        //            e.CellStyle.BackColor = Color.LightYellow;
+        //            e.CellStyle.ForeColor = Color.DarkOrange;
+        //            break;
 
-                case "Retired":
-                    e.CellStyle.BackColor = Color.MistyRose;
-                    e.CellStyle.ForeColor = Color.DarkRed;
-                    break;
-            }
-        }
+        //        case "Retired":
+        //            e.CellStyle.BackColor = Color.MistyRose;
+        //            e.CellStyle.ForeColor = Color.DarkRed;
+        //            break;
+        //    }
+        //}
       
     }
 }

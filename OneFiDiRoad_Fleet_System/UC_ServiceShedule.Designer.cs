@@ -30,19 +30,19 @@
         {
             this.PL_UserBar = new System.Windows.Forms.Panel();
             this.LB_DisplayUserName = new System.Windows.Forms.Label();
-            this.BT_ClearSchedule = new System.Windows.Forms.Button();
-            this.BT_RecordService = new System.Windows.Forms.Button();
-            this.BT_UpdateSchedule = new System.Windows.Forms.Button();
-            this.BT_AddSchedule = new System.Windows.Forms.Button();
+            this.BTN_ClearSchedule = new System.Windows.Forms.Button();
+            this.BTN_RecordService = new System.Windows.Forms.Button();
+            this.BTN_UpdateSchedule = new System.Windows.Forms.Button();
+            this.BTN_AddSchedule = new System.Windows.Forms.Button();
             this.PL_ServiceDetails = new System.Windows.Forms.Panel();
+            this.DGV_ServiceSchedule = new System.Windows.Forms.DataGridView();
             this.LB_ServiceDetails = new System.Windows.Forms.Label();
-            this.BT_RefreshSchedule = new System.Windows.Forms.Button();
+            this.BTN_RefreshSchedule = new System.Windows.Forms.Button();
             this.LB_Track = new System.Windows.Forms.Label();
             this.LB_ScheduleManagement = new System.Windows.Forms.Label();
-            this.PL_TrackMaintenance = new System.Windows.Forms.Panel();
             this.PL_MaintenanceInfo = new System.Windows.Forms.Panel();
+            this.NUD_Odometer = new System.Windows.Forms.NumericUpDown();
             this.LB_ServiceOdometer = new System.Windows.Forms.Label();
-            this.DUD_Odometer = new System.Windows.Forms.DomainUpDown();
             this.LB_ServiceType = new System.Windows.Forms.Label();
             this.CB_ServiceType = new System.Windows.Forms.ComboBox();
             this.LB_Vehicle = new System.Windows.Forms.Label();
@@ -50,26 +50,28 @@
             this.LB_NextServiceDate = new System.Windows.Forms.Label();
             this.DTP_NextServiceDate = new System.Windows.Forms.DateTimePicker();
             this.LB_ScheduleInformation = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.PL_DueForService = new System.Windows.Forms.Panel();
-            this.LB_DueForService = new System.Windows.Forms.Label();
             this.PL_ScheduledServices = new System.Windows.Forms.Panel();
             this.LB_ScheduledServices = new System.Windows.Forms.Label();
             this.PL_Overdue = new System.Windows.Forms.Panel();
             this.LB_Overdue = new System.Windows.Forms.Label();
+            this.PL_DueForService = new System.Windows.Forms.Panel();
+            this.LB_DueForService = new System.Windows.Forms.Label();
+            this.LB_ScheduleServiceAmount = new System.Windows.Forms.Label();
+            this.LB_DueForServiceAmount = new System.Windows.Forms.Label();
             this.PL_UserBar.SuspendLayout();
             this.PL_ServiceDetails.SuspendLayout();
-            this.PL_TrackMaintenance.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.DGV_ServiceSchedule)).BeginInit();
             this.PL_MaintenanceInfo.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            this.PL_DueForService.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUD_Odometer)).BeginInit();
             this.PL_ScheduledServices.SuspendLayout();
             this.PL_Overdue.SuspendLayout();
+            this.PL_DueForService.SuspendLayout();
             this.SuspendLayout();
             // 
             // PL_UserBar
             // 
             this.PL_UserBar.Controls.Add(this.LB_DisplayUserName);
+            this.PL_UserBar.Controls.Add(this.PL_Overdue);
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(0, 0);
             this.PL_UserBar.Name = "PL_UserBar";
@@ -87,50 +89,67 @@
             this.LB_DisplayUserName.TabIndex = 4;
             this.LB_DisplayUserName.Text = "DONT PUT ANYTHNG IN THIS AREA";
             // 
-            // BT_ClearSchedule
+            // BTN_ClearSchedule
             // 
-            this.BT_ClearSchedule.Location = new System.Drawing.Point(734, 305);
-            this.BT_ClearSchedule.Name = "BT_ClearSchedule";
-            this.BT_ClearSchedule.Size = new System.Drawing.Size(273, 34);
-            this.BT_ClearSchedule.TabIndex = 20;
-            this.BT_ClearSchedule.Text = "Clear";
-            this.BT_ClearSchedule.UseVisualStyleBackColor = true;
+            this.BTN_ClearSchedule.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_ClearSchedule.Location = new System.Drawing.Point(624, 546);
+            this.BTN_ClearSchedule.Name = "BTN_ClearSchedule";
+            this.BTN_ClearSchedule.Size = new System.Drawing.Size(273, 38);
+            this.BTN_ClearSchedule.TabIndex = 20;
+            this.BTN_ClearSchedule.Text = "Clear";
+            this.BTN_ClearSchedule.UseVisualStyleBackColor = true;
+            this.BTN_ClearSchedule.Click += new System.EventHandler(this.BT_ClearSchedule_Click);
             // 
-            // BT_RecordService
+            // BTN_RecordService
             // 
-            this.BT_RecordService.Location = new System.Drawing.Point(311, 349);
-            this.BT_RecordService.Name = "BT_RecordService";
-            this.BT_RecordService.Size = new System.Drawing.Size(273, 34);
-            this.BT_RecordService.TabIndex = 19;
-            this.BT_RecordService.Text = "Record Service";
-            this.BT_RecordService.UseVisualStyleBackColor = true;
+            this.BTN_RecordService.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_RecordService.Location = new System.Drawing.Point(165, 617);
+            this.BTN_RecordService.Name = "BTN_RecordService";
+            this.BTN_RecordService.Size = new System.Drawing.Size(273, 34);
+            this.BTN_RecordService.TabIndex = 19;
+            this.BTN_RecordService.Text = "Record Service";
+            this.BTN_RecordService.UseVisualStyleBackColor = true;
+            this.BTN_RecordService.Click += new System.EventHandler(this.BT_RecordService_Click);
             // 
-            // BT_UpdateSchedule
+            // BTN_UpdateSchedule
             // 
-            this.BT_UpdateSchedule.Location = new System.Drawing.Point(455, 305);
-            this.BT_UpdateSchedule.Name = "BT_UpdateSchedule";
-            this.BT_UpdateSchedule.Size = new System.Drawing.Size(273, 38);
-            this.BT_UpdateSchedule.TabIndex = 18;
-            this.BT_UpdateSchedule.Text = "Update Schedule";
-            this.BT_UpdateSchedule.UseVisualStyleBackColor = true;
+            this.BTN_UpdateSchedule.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_UpdateSchedule.Location = new System.Drawing.Point(334, 546);
+            this.BTN_UpdateSchedule.Name = "BTN_UpdateSchedule";
+            this.BTN_UpdateSchedule.Size = new System.Drawing.Size(273, 38);
+            this.BTN_UpdateSchedule.TabIndex = 18;
+            this.BTN_UpdateSchedule.Text = "Update Schedule";
+            this.BTN_UpdateSchedule.UseVisualStyleBackColor = true;
+            this.BTN_UpdateSchedule.Click += new System.EventHandler(this.BT_UpdateSchedule_Click);
             // 
-            // BT_AddSchedule
+            // BTN_AddSchedule
             // 
-            this.BT_AddSchedule.Location = new System.Drawing.Point(176, 305);
-            this.BT_AddSchedule.Name = "BT_AddSchedule";
-            this.BT_AddSchedule.Size = new System.Drawing.Size(273, 38);
-            this.BT_AddSchedule.TabIndex = 17;
-            this.BT_AddSchedule.Text = "+ Add Schedule";
-            this.BT_AddSchedule.UseVisualStyleBackColor = true;
+            this.BTN_AddSchedule.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_AddSchedule.Location = new System.Drawing.Point(45, 546);
+            this.BTN_AddSchedule.Name = "BTN_AddSchedule";
+            this.BTN_AddSchedule.Size = new System.Drawing.Size(273, 38);
+            this.BTN_AddSchedule.TabIndex = 17;
+            this.BTN_AddSchedule.Text = "+ Add Schedule";
+            this.BTN_AddSchedule.UseVisualStyleBackColor = true;
+            this.BTN_AddSchedule.Click += new System.EventHandler(this.BT_AddSchedule_Click);
             // 
             // PL_ServiceDetails
             // 
-            this.PL_ServiceDetails.Controls.Add(this.dataGridView1);
+            this.PL_ServiceDetails.Controls.Add(this.DGV_ServiceSchedule);
             this.PL_ServiceDetails.Controls.Add(this.LB_ServiceDetails);
-            this.PL_ServiceDetails.Location = new System.Drawing.Point(191, 613);
+            this.PL_ServiceDetails.Location = new System.Drawing.Point(77, 684);
             this.PL_ServiceDetails.Name = "PL_ServiceDetails";
-            this.PL_ServiceDetails.Size = new System.Drawing.Size(785, 261);
+            this.PL_ServiceDetails.Size = new System.Drawing.Size(820, 301);
             this.PL_ServiceDetails.TabIndex = 16;
+            // 
+            // DGV_ServiceSchedule
+            // 
+            this.DGV_ServiceSchedule.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.DGV_ServiceSchedule.Location = new System.Drawing.Point(28, 30);
+            this.DGV_ServiceSchedule.Name = "DGV_ServiceSchedule";
+            this.DGV_ServiceSchedule.Size = new System.Drawing.Size(763, 247);
+            this.DGV_ServiceSchedule.TabIndex = 14;
+            this.DGV_ServiceSchedule.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGV_ServiceSchedule_CellClick);
             // 
             // LB_ServiceDetails
             // 
@@ -141,19 +160,21 @@
             this.LB_ServiceDetails.TabIndex = 7;
             this.LB_ServiceDetails.Text = "Service Details";
             // 
-            // BT_RefreshSchedule
+            // BTN_RefreshSchedule
             // 
-            this.BT_RefreshSchedule.Location = new System.Drawing.Point(590, 349);
-            this.BT_RefreshSchedule.Name = "BT_RefreshSchedule";
-            this.BT_RefreshSchedule.Size = new System.Drawing.Size(273, 34);
-            this.BT_RefreshSchedule.TabIndex = 21;
-            this.BT_RefreshSchedule.Text = "Refresh";
-            this.BT_RefreshSchedule.UseVisualStyleBackColor = true;
+            this.BTN_RefreshSchedule.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_RefreshSchedule.Location = new System.Drawing.Point(522, 617);
+            this.BTN_RefreshSchedule.Name = "BTN_RefreshSchedule";
+            this.BTN_RefreshSchedule.Size = new System.Drawing.Size(273, 34);
+            this.BTN_RefreshSchedule.TabIndex = 21;
+            this.BTN_RefreshSchedule.Text = "Refresh";
+            this.BTN_RefreshSchedule.UseVisualStyleBackColor = true;
+            this.BTN_RefreshSchedule.Click += new System.EventHandler(this.BT_RefreshSchedule_Click);
             // 
             // LB_Track
             // 
             this.LB_Track.AutoSize = true;
-            this.LB_Track.Location = new System.Drawing.Point(67, 172);
+            this.LB_Track.Location = new System.Drawing.Point(42, 180);
             this.LB_Track.Name = "LB_Track";
             this.LB_Track.Size = new System.Drawing.Size(346, 13);
             this.LB_Track.TabIndex = 24;
@@ -162,26 +183,16 @@
             // LB_ScheduleManagement
             // 
             this.LB_ScheduleManagement.AutoSize = true;
-            this.LB_ScheduleManagement.Location = new System.Drawing.Point(50, 143);
+            this.LB_ScheduleManagement.Location = new System.Drawing.Point(25, 151);
             this.LB_ScheduleManagement.Name = "LB_ScheduleManagement";
             this.LB_ScheduleManagement.Size = new System.Drawing.Size(159, 13);
             this.LB_ScheduleManagement.TabIndex = 23;
             this.LB_ScheduleManagement.Text = "Service Schedule Management ";
             // 
-            // PL_TrackMaintenance
-            // 
-            this.PL_TrackMaintenance.Controls.Add(this.PL_ScheduledServices);
-            this.PL_TrackMaintenance.Controls.Add(this.PL_Overdue);
-            this.PL_TrackMaintenance.Controls.Add(this.PL_DueForService);
-            this.PL_TrackMaintenance.Location = new System.Drawing.Point(191, 193);
-            this.PL_TrackMaintenance.Name = "PL_TrackMaintenance";
-            this.PL_TrackMaintenance.Size = new System.Drawing.Size(785, 89);
-            this.PL_TrackMaintenance.TabIndex = 22;
-            // 
             // PL_MaintenanceInfo
             // 
+            this.PL_MaintenanceInfo.Controls.Add(this.NUD_Odometer);
             this.PL_MaintenanceInfo.Controls.Add(this.LB_ServiceOdometer);
-            this.PL_MaintenanceInfo.Controls.Add(this.DUD_Odometer);
             this.PL_MaintenanceInfo.Controls.Add(this.LB_ServiceType);
             this.PL_MaintenanceInfo.Controls.Add(this.CB_ServiceType);
             this.PL_MaintenanceInfo.Controls.Add(this.LB_Vehicle);
@@ -189,26 +200,31 @@
             this.PL_MaintenanceInfo.Controls.Add(this.LB_NextServiceDate);
             this.PL_MaintenanceInfo.Controls.Add(this.DTP_NextServiceDate);
             this.PL_MaintenanceInfo.Controls.Add(this.LB_ScheduleInformation);
-            this.PL_MaintenanceInfo.Location = new System.Drawing.Point(191, 410);
+            this.PL_MaintenanceInfo.Location = new System.Drawing.Point(60, 333);
             this.PL_MaintenanceInfo.Name = "PL_MaintenanceInfo";
-            this.PL_MaintenanceInfo.Size = new System.Drawing.Size(785, 171);
+            this.PL_MaintenanceInfo.Size = new System.Drawing.Size(837, 171);
             this.PL_MaintenanceInfo.TabIndex = 25;
+            // 
+            // NUD_Odometer
+            // 
+            this.NUD_Odometer.Location = new System.Drawing.Point(519, 134);
+            this.NUD_Odometer.Maximum = new decimal(new int[] {
+            -727379969,
+            232,
+            0,
+            131072});
+            this.NUD_Odometer.Name = "NUD_Odometer";
+            this.NUD_Odometer.Size = new System.Drawing.Size(253, 20);
+            this.NUD_Odometer.TabIndex = 9;
             // 
             // LB_ServiceOdometer
             // 
             this.LB_ServiceOdometer.AutoSize = true;
-            this.LB_ServiceOdometer.Location = new System.Drawing.Point(448, 117);
+            this.LB_ServiceOdometer.Location = new System.Drawing.Point(517, 118);
             this.LB_ServiceOdometer.Name = "LB_ServiceOdometer";
             this.LB_ServiceOdometer.Size = new System.Drawing.Size(140, 13);
             this.LB_ServiceOdometer.TabIndex = 8;
             this.LB_ServiceOdometer.Text = "Next Service Odometer (km)";
-            // 
-            // DUD_Odometer
-            // 
-            this.DUD_Odometer.Location = new System.Drawing.Point(451, 133);
-            this.DUD_Odometer.Name = "DUD_Odometer";
-            this.DUD_Odometer.Size = new System.Drawing.Size(252, 20);
-            this.DUD_Odometer.TabIndex = 7;
             // 
             // LB_ServiceType
             // 
@@ -249,7 +265,7 @@
             // LB_NextServiceDate
             // 
             this.LB_NextServiceDate.AutoSize = true;
-            this.LB_NextServiceDate.Location = new System.Drawing.Point(448, 43);
+            this.LB_NextServiceDate.Location = new System.Drawing.Point(517, 44);
             this.LB_NextServiceDate.Name = "LB_NextServiceDate";
             this.LB_NextServiceDate.Size = new System.Drawing.Size(91, 13);
             this.LB_NextServiceDate.TabIndex = 2;
@@ -257,7 +273,7 @@
             // 
             // DTP_NextServiceDate
             // 
-            this.DTP_NextServiceDate.Location = new System.Drawing.Point(450, 63);
+            this.DTP_NextServiceDate.Location = new System.Drawing.Point(519, 64);
             this.DTP_NextServiceDate.Name = "DTP_NextServiceDate";
             this.DTP_NextServiceDate.Size = new System.Drawing.Size(253, 20);
             this.DTP_NextServiceDate.TabIndex = 1;
@@ -271,38 +287,14 @@
             this.LB_ScheduleInformation.TabIndex = 0;
             this.LB_ScheduleInformation.Text = "Service Schedule Information";
             // 
-            // dataGridView1
-            // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(59, 30);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.Size = new System.Drawing.Size(665, 197);
-            this.dataGridView1.TabIndex = 14;
-            // 
-            // PL_DueForService
-            // 
-            this.PL_DueForService.Controls.Add(this.LB_DueForService);
-            this.PL_DueForService.Location = new System.Drawing.Point(281, 11);
-            this.PL_DueForService.Name = "PL_DueForService";
-            this.PL_DueForService.Size = new System.Drawing.Size(223, 66);
-            this.PL_DueForService.TabIndex = 18;
-            // 
-            // LB_DueForService
-            // 
-            this.LB_DueForService.AutoSize = true;
-            this.LB_DueForService.Location = new System.Drawing.Point(3, 0);
-            this.LB_DueForService.Name = "LB_DueForService";
-            this.LB_DueForService.Size = new System.Drawing.Size(84, 13);
-            this.LB_DueForService.TabIndex = 0;
-            this.LB_DueForService.Text = "Due For Service";
-            // 
             // PL_ScheduledServices
             // 
+            this.PL_ScheduledServices.Controls.Add(this.LB_ScheduleServiceAmount);
             this.PL_ScheduledServices.Controls.Add(this.LB_ScheduledServices);
-            this.PL_ScheduledServices.Location = new System.Drawing.Point(23, 11);
+            this.PL_ScheduledServices.Location = new System.Drawing.Point(107, 228);
             this.PL_ScheduledServices.Name = "PL_ScheduledServices";
-            this.PL_ScheduledServices.Size = new System.Drawing.Size(223, 66);
-            this.PL_ScheduledServices.TabIndex = 18;
+            this.PL_ScheduledServices.Size = new System.Drawing.Size(284, 66);
+            this.PL_ScheduledServices.TabIndex = 26;
             // 
             // LB_ScheduledServices
             // 
@@ -316,10 +308,10 @@
             // PL_Overdue
             // 
             this.PL_Overdue.Controls.Add(this.LB_Overdue);
-            this.PL_Overdue.Location = new System.Drawing.Point(536, 11);
+            this.PL_Overdue.Location = new System.Drawing.Point(95, 16);
             this.PL_Overdue.Name = "PL_Overdue";
             this.PL_Overdue.Size = new System.Drawing.Size(223, 66);
-            this.PL_Overdue.TabIndex = 18;
+            this.PL_Overdue.TabIndex = 27;
             // 
             // LB_Overdue
             // 
@@ -330,37 +322,75 @@
             this.LB_Overdue.TabIndex = 0;
             this.LB_Overdue.Text = "Overdue";
             // 
+            // PL_DueForService
+            // 
+            this.PL_DueForService.Controls.Add(this.LB_DueForServiceAmount);
+            this.PL_DueForService.Controls.Add(this.LB_DueForService);
+            this.PL_DueForService.Location = new System.Drawing.Point(560, 228);
+            this.PL_DueForService.Name = "PL_DueForService";
+            this.PL_DueForService.Size = new System.Drawing.Size(297, 66);
+            this.PL_DueForService.TabIndex = 28;
+            // 
+            // LB_DueForService
+            // 
+            this.LB_DueForService.AutoSize = true;
+            this.LB_DueForService.Location = new System.Drawing.Point(3, 0);
+            this.LB_DueForService.Name = "LB_DueForService";
+            this.LB_DueForService.Size = new System.Drawing.Size(84, 13);
+            this.LB_DueForService.TabIndex = 0;
+            this.LB_DueForService.Text = "Due For Service";
+            // 
+            // LB_ScheduleServiceAmount
+            // 
+            this.LB_ScheduleServiceAmount.AutoSize = true;
+            this.LB_ScheduleServiceAmount.Location = new System.Drawing.Point(14, 26);
+            this.LB_ScheduleServiceAmount.Name = "LB_ScheduleServiceAmount";
+            this.LB_ScheduleServiceAmount.Size = new System.Drawing.Size(13, 13);
+            this.LB_ScheduleServiceAmount.TabIndex = 1;
+            this.LB_ScheduleServiceAmount.Text = "0";
+            // 
+            // LB_DueForServiceAmount
+            // 
+            this.LB_DueForServiceAmount.AutoSize = true;
+            this.LB_DueForServiceAmount.Location = new System.Drawing.Point(16, 26);
+            this.LB_DueForServiceAmount.Name = "LB_DueForServiceAmount";
+            this.LB_DueForServiceAmount.Size = new System.Drawing.Size(13, 13);
+            this.LB_DueForServiceAmount.TabIndex = 2;
+            this.LB_DueForServiceAmount.Text = "0";
+            // 
             // UC_ServiceShedule
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.PL_ScheduledServices);
+            this.Controls.Add(this.PL_DueForService);
             this.Controls.Add(this.PL_MaintenanceInfo);
             this.Controls.Add(this.LB_Track);
             this.Controls.Add(this.LB_ScheduleManagement);
-            this.Controls.Add(this.PL_TrackMaintenance);
-            this.Controls.Add(this.BT_RefreshSchedule);
-            this.Controls.Add(this.BT_ClearSchedule);
-            this.Controls.Add(this.BT_RecordService);
-            this.Controls.Add(this.BT_UpdateSchedule);
-            this.Controls.Add(this.BT_AddSchedule);
+            this.Controls.Add(this.BTN_RefreshSchedule);
+            this.Controls.Add(this.BTN_ClearSchedule);
+            this.Controls.Add(this.BTN_RecordService);
+            this.Controls.Add(this.BTN_UpdateSchedule);
+            this.Controls.Add(this.BTN_AddSchedule);
             this.Controls.Add(this.PL_ServiceDetails);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_ServiceShedule";
-            this.Size = new System.Drawing.Size(1036, 951);
+            this.Size = new System.Drawing.Size(1036, 1029);
+            this.Load += new System.EventHandler(this.UC_ServiceShedule_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
             this.PL_ServiceDetails.ResumeLayout(false);
             this.PL_ServiceDetails.PerformLayout();
-            this.PL_TrackMaintenance.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.DGV_ServiceSchedule)).EndInit();
             this.PL_MaintenanceInfo.ResumeLayout(false);
             this.PL_MaintenanceInfo.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            this.PL_DueForService.ResumeLayout(false);
-            this.PL_DueForService.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.NUD_Odometer)).EndInit();
             this.PL_ScheduledServices.ResumeLayout(false);
             this.PL_ScheduledServices.PerformLayout();
             this.PL_Overdue.ResumeLayout(false);
             this.PL_Overdue.PerformLayout();
+            this.PL_DueForService.ResumeLayout(false);
+            this.PL_DueForService.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -370,19 +400,17 @@
 
         private System.Windows.Forms.Panel PL_UserBar;
         private System.Windows.Forms.Label LB_DisplayUserName;
-        private System.Windows.Forms.Button BT_ClearSchedule;
-        private System.Windows.Forms.Button BT_RecordService;
-        private System.Windows.Forms.Button BT_UpdateSchedule;
-        private System.Windows.Forms.Button BT_AddSchedule;
+        private System.Windows.Forms.Button BTN_ClearSchedule;
+        private System.Windows.Forms.Button BTN_RecordService;
+        private System.Windows.Forms.Button BTN_UpdateSchedule;
+        private System.Windows.Forms.Button BTN_AddSchedule;
         private System.Windows.Forms.Panel PL_ServiceDetails;
         private System.Windows.Forms.Label LB_ServiceDetails;
-        private System.Windows.Forms.Button BT_RefreshSchedule;
+        private System.Windows.Forms.Button BTN_RefreshSchedule;
         private System.Windows.Forms.Label LB_Track;
         private System.Windows.Forms.Label LB_ScheduleManagement;
-        private System.Windows.Forms.Panel PL_TrackMaintenance;
         private System.Windows.Forms.Panel PL_MaintenanceInfo;
         private System.Windows.Forms.Label LB_ServiceOdometer;
-        private System.Windows.Forms.DomainUpDown DUD_Odometer;
         private System.Windows.Forms.Label LB_ServiceType;
         private System.Windows.Forms.ComboBox CB_ServiceType;
         private System.Windows.Forms.Label LB_Vehicle;
@@ -390,12 +418,15 @@
         private System.Windows.Forms.Label LB_NextServiceDate;
         private System.Windows.Forms.DateTimePicker DTP_NextServiceDate;
         private System.Windows.Forms.Label LB_ScheduleInformation;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView DGV_ServiceSchedule;
         private System.Windows.Forms.Panel PL_ScheduledServices;
         private System.Windows.Forms.Label LB_ScheduledServices;
         private System.Windows.Forms.Panel PL_Overdue;
         private System.Windows.Forms.Label LB_Overdue;
         private System.Windows.Forms.Panel PL_DueForService;
         private System.Windows.Forms.Label LB_DueForService;
+        private System.Windows.Forms.NumericUpDown NUD_Odometer;
+        private System.Windows.Forms.Label LB_ScheduleServiceAmount;
+        private System.Windows.Forms.Label LB_DueForServiceAmount;
     }
 }
