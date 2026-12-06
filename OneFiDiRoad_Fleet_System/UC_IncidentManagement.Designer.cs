@@ -35,8 +35,6 @@
             this.BTN_CloseIncident = new System.Windows.Forms.Button();
             this.BTN_UpdateIncident = new System.Windows.Forms.Button();
             this.BTN_AddIncidentReport = new System.Windows.Forms.Button();
-            this.LB_Track = new System.Windows.Forms.Label();
-            this.LB_IncidentsManagement = new System.Windows.Forms.Label();
             this.PL_IncidentInfo = new System.Windows.Forms.Panel();
             this.CB_IncidentStatus = new System.Windows.Forms.ComboBox();
             this.TB_Location = new System.Windows.Forms.TextBox();
@@ -57,7 +55,6 @@
             this.LB_DamageCost = new System.Windows.Forms.Label();
             this.LB_PoliceReportNumber = new System.Windows.Forms.Label();
             this.LB_IncidentDetails = new System.Windows.Forms.Label();
-            this.panel1 = new System.Windows.Forms.Panel();
             this.panel2 = new System.Windows.Forms.Panel();
             this.DGV_Incidents = new System.Windows.Forms.DataGridView();
             this.PL_TotalIncidents = new System.Windows.Forms.Panel();
@@ -69,6 +66,9 @@
             this.PL_ReportedIncidents = new System.Windows.Forms.Panel();
             this.LB_ReportedIncidentsAmounts = new System.Windows.Forms.Label();
             this.LB_ReportedIncidents = new System.Windows.Forms.Label();
+            this.PL_IncidentHead = new System.Windows.Forms.Panel();
+            this.LB_Track = new System.Windows.Forms.Label();
+            this.LB_IncidentsManagement = new System.Windows.Forms.Label();
             this.PL_UserBar.SuspendLayout();
             this.PL_IncidentInfo.SuspendLayout();
             this.PL_IncidentDetails.SuspendLayout();
@@ -78,6 +78,7 @@
             this.PL_TotalIncidents.SuspendLayout();
             this.PL_Resolved.SuspendLayout();
             this.PL_ReportedIncidents.SuspendLayout();
+            this.PL_IncidentHead.SuspendLayout();
             this.SuspendLayout();
             // 
             // PL_UserBar
@@ -86,7 +87,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(0, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(882, 140);
+            this.PL_UserBar.Size = new System.Drawing.Size(1010, 140);
             this.PL_UserBar.TabIndex = 8;
             this.PL_UserBar.Visible = false;
             // 
@@ -103,9 +104,9 @@
             // BTN_RefreshIncident
             // 
             this.BTN_RefreshIncident.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTN_RefreshIncident.Location = new System.Drawing.Point(448, 859);
+            this.BTN_RefreshIncident.Location = new System.Drawing.Point(364, 919);
             this.BTN_RefreshIncident.Name = "BTN_RefreshIncident";
-            this.BTN_RefreshIncident.Size = new System.Drawing.Size(273, 34);
+            this.BTN_RefreshIncident.Size = new System.Drawing.Size(273, 38);
             this.BTN_RefreshIncident.TabIndex = 26;
             this.BTN_RefreshIncident.Text = "Refresh";
             this.BTN_RefreshIncident.UseVisualStyleBackColor = true;
@@ -114,9 +115,9 @@
             // BTN_ClearIncident
             // 
             this.BTN_ClearIncident.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTN_ClearIncident.Location = new System.Drawing.Point(588, 815);
+            this.BTN_ClearIncident.Location = new System.Drawing.Point(30, 919);
             this.BTN_ClearIncident.Name = "BTN_ClearIncident";
-            this.BTN_ClearIncident.Size = new System.Drawing.Size(273, 34);
+            this.BTN_ClearIncident.Size = new System.Drawing.Size(273, 38);
             this.BTN_ClearIncident.TabIndex = 25;
             this.BTN_ClearIncident.Text = "Clear";
             this.BTN_ClearIncident.UseVisualStyleBackColor = true;
@@ -125,9 +126,9 @@
             // BTN_CloseIncident
             // 
             this.BTN_CloseIncident.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTN_CloseIncident.Location = new System.Drawing.Point(165, 859);
+            this.BTN_CloseIncident.Location = new System.Drawing.Point(697, 853);
             this.BTN_CloseIncident.Name = "BTN_CloseIncident";
-            this.BTN_CloseIncident.Size = new System.Drawing.Size(273, 34);
+            this.BTN_CloseIncident.Size = new System.Drawing.Size(273, 38);
             this.BTN_CloseIncident.TabIndex = 24;
             this.BTN_CloseIncident.Text = "Close Incident";
             this.BTN_CloseIncident.UseVisualStyleBackColor = true;
@@ -136,7 +137,7 @@
             // BTN_UpdateIncident
             // 
             this.BTN_UpdateIncident.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTN_UpdateIncident.Location = new System.Drawing.Point(309, 815);
+            this.BTN_UpdateIncident.Location = new System.Drawing.Point(364, 853);
             this.BTN_UpdateIncident.Name = "BTN_UpdateIncident";
             this.BTN_UpdateIncident.Size = new System.Drawing.Size(273, 38);
             this.BTN_UpdateIncident.TabIndex = 23;
@@ -147,31 +148,13 @@
             // BTN_AddIncidentReport
             // 
             this.BTN_AddIncidentReport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTN_AddIncidentReport.Location = new System.Drawing.Point(30, 815);
+            this.BTN_AddIncidentReport.Location = new System.Drawing.Point(30, 853);
             this.BTN_AddIncidentReport.Name = "BTN_AddIncidentReport";
             this.BTN_AddIncidentReport.Size = new System.Drawing.Size(273, 38);
             this.BTN_AddIncidentReport.TabIndex = 22;
             this.BTN_AddIncidentReport.Text = "+ Add Incident Report";
             this.BTN_AddIncidentReport.UseVisualStyleBackColor = true;
             this.BTN_AddIncidentReport.Click += new System.EventHandler(this.BTN_AddIncidentReport_Click);
-            // 
-            // LB_Track
-            // 
-            this.LB_Track.AutoSize = true;
-            this.LB_Track.Location = new System.Drawing.Point(79, 177);
-            this.LB_Track.Name = "LB_Track";
-            this.LB_Track.Size = new System.Drawing.Size(272, 13);
-            this.LB_Track.TabIndex = 29;
-            this.LB_Track.Text = "Manage accidents, vehicle damages and investigations.";
-            // 
-            // LB_IncidentsManagement
-            // 
-            this.LB_IncidentsManagement.AutoSize = true;
-            this.LB_IncidentsManagement.Location = new System.Drawing.Point(62, 155);
-            this.LB_IncidentsManagement.Name = "LB_IncidentsManagement";
-            this.LB_IncidentsManagement.Size = new System.Drawing.Size(118, 13);
-            this.LB_IncidentsManagement.TabIndex = 28;
-            this.LB_IncidentsManagement.Text = "Incidents Management ";
             // 
             // PL_IncidentInfo
             // 
@@ -186,9 +169,9 @@
             this.PL_IncidentInfo.Controls.Add(this.LB_IncidentDate);
             this.PL_IncidentInfo.Controls.Add(this.DTP_IncidentDate);
             this.PL_IncidentInfo.Controls.Add(this.LB_IncidentInformation);
-            this.PL_IncidentInfo.Location = new System.Drawing.Point(61, 305);
+            this.PL_IncidentInfo.Location = new System.Drawing.Point(30, 327);
             this.PL_IncidentInfo.Name = "PL_IncidentInfo";
-            this.PL_IncidentInfo.Size = new System.Drawing.Size(785, 206);
+            this.PL_IncidentInfo.Size = new System.Drawing.Size(940, 206);
             this.PL_IncidentInfo.TabIndex = 30;
             // 
             // CB_IncidentStatus
@@ -196,20 +179,20 @@
             this.CB_IncidentStatus.FormattingEnabled = true;
             this.CB_IncidentStatus.Location = new System.Drawing.Point(70, 165);
             this.CB_IncidentStatus.Name = "CB_IncidentStatus";
-            this.CB_IncidentStatus.Size = new System.Drawing.Size(255, 21);
+            this.CB_IncidentStatus.Size = new System.Drawing.Size(340, 21);
             this.CB_IncidentStatus.TabIndex = 13;
             // 
             // TB_Location
             // 
-            this.TB_Location.Location = new System.Drawing.Point(482, 140);
+            this.TB_Location.Location = new System.Drawing.Point(514, 115);
             this.TB_Location.Name = "TB_Location";
-            this.TB_Location.Size = new System.Drawing.Size(252, 20);
+            this.TB_Location.Size = new System.Drawing.Size(340, 20);
             this.TB_Location.TabIndex = 12;
             // 
             // LB_Location
             // 
             this.LB_Location.AutoSize = true;
-            this.LB_Location.Location = new System.Drawing.Point(481, 122);
+            this.LB_Location.Location = new System.Drawing.Point(513, 97);
             this.LB_Location.Name = "LB_Location";
             this.LB_Location.Size = new System.Drawing.Size(48, 13);
             this.LB_Location.TabIndex = 10;
@@ -227,7 +210,7 @@
             // LB_Driver
             // 
             this.LB_Driver.AutoSize = true;
-            this.LB_Driver.Location = new System.Drawing.Point(482, 67);
+            this.LB_Driver.Location = new System.Drawing.Point(514, 42);
             this.LB_Driver.Name = "LB_Driver";
             this.LB_Driver.Size = new System.Drawing.Size(35, 13);
             this.LB_Driver.TabIndex = 6;
@@ -236,9 +219,9 @@
             // CB_Driver
             // 
             this.CB_Driver.FormattingEnabled = true;
-            this.CB_Driver.Location = new System.Drawing.Point(482, 87);
+            this.CB_Driver.Location = new System.Drawing.Point(514, 62);
             this.CB_Driver.Name = "CB_Driver";
-            this.CB_Driver.Size = new System.Drawing.Size(252, 21);
+            this.CB_Driver.Size = new System.Drawing.Size(340, 21);
             this.CB_Driver.TabIndex = 5;
             this.CB_Driver.Text = "Driver";
             // 
@@ -256,7 +239,7 @@
             this.CB_IncidentVehicle.FormattingEnabled = true;
             this.CB_IncidentVehicle.Location = new System.Drawing.Point(72, 61);
             this.CB_IncidentVehicle.Name = "CB_IncidentVehicle";
-            this.CB_IncidentVehicle.Size = new System.Drawing.Size(252, 21);
+            this.CB_IncidentVehicle.Size = new System.Drawing.Size(340, 21);
             this.CB_IncidentVehicle.TabIndex = 3;
             this.CB_IncidentVehicle.Text = "Select Vehicle";
             // 
@@ -273,13 +256,13 @@
             // 
             this.DTP_IncidentDate.Location = new System.Drawing.Point(72, 115);
             this.DTP_IncidentDate.Name = "DTP_IncidentDate";
-            this.DTP_IncidentDate.Size = new System.Drawing.Size(253, 20);
+            this.DTP_IncidentDate.Size = new System.Drawing.Size(340, 20);
             this.DTP_IncidentDate.TabIndex = 1;
             // 
             // LB_IncidentInformation
             // 
             this.LB_IncidentInformation.AutoSize = true;
-            this.LB_IncidentInformation.Location = new System.Drawing.Point(14, 12);
+            this.LB_IncidentInformation.Location = new System.Drawing.Point(27, 10);
             this.LB_IncidentInformation.Name = "LB_IncidentInformation";
             this.LB_IncidentInformation.Size = new System.Drawing.Size(100, 13);
             this.LB_IncidentInformation.TabIndex = 0;
@@ -294,42 +277,42 @@
             this.PL_IncidentDetails.Controls.Add(this.LB_DamageCost);
             this.PL_IncidentDetails.Controls.Add(this.LB_PoliceReportNumber);
             this.PL_IncidentDetails.Controls.Add(this.LB_IncidentDetails);
-            this.PL_IncidentDetails.Location = new System.Drawing.Point(59, 533);
+            this.PL_IncidentDetails.Location = new System.Drawing.Point(30, 565);
             this.PL_IncidentDetails.Name = "PL_IncidentDetails";
-            this.PL_IncidentDetails.Size = new System.Drawing.Size(785, 264);
+            this.PL_IncidentDetails.Size = new System.Drawing.Size(940, 264);
             this.PL_IncidentDetails.TabIndex = 13;
             // 
             // NUD_DamageCost
             // 
-            this.NUD_DamageCost.Location = new System.Drawing.Point(72, 60);
+            this.NUD_DamageCost.Location = new System.Drawing.Point(73, 60);
             this.NUD_DamageCost.Maximum = new decimal(new int[] {
             -727379969,
             232,
             0,
             131072});
             this.NUD_DamageCost.Name = "NUD_DamageCost";
-            this.NUD_DamageCost.Size = new System.Drawing.Size(131, 20);
+            this.NUD_DamageCost.Size = new System.Drawing.Size(340, 20);
             this.NUD_DamageCost.TabIndex = 14;
             // 
             // TB_PoliceReportNumber
             // 
-            this.TB_PoliceReportNumber.Location = new System.Drawing.Point(484, 59);
+            this.TB_PoliceReportNumber.Location = new System.Drawing.Point(517, 59);
             this.TB_PoliceReportNumber.Name = "TB_PoliceReportNumber";
-            this.TB_PoliceReportNumber.Size = new System.Drawing.Size(252, 20);
+            this.TB_PoliceReportNumber.Size = new System.Drawing.Size(340, 20);
             this.TB_PoliceReportNumber.TabIndex = 13;
             // 
             // TB_IncidentDescription
             // 
-            this.TB_IncidentDescription.Location = new System.Drawing.Point(73, 131);
+            this.TB_IncidentDescription.Location = new System.Drawing.Point(17, 122);
             this.TB_IncidentDescription.Multiline = true;
             this.TB_IncidentDescription.Name = "TB_IncidentDescription";
-            this.TB_IncidentDescription.Size = new System.Drawing.Size(649, 113);
+            this.TB_IncidentDescription.Size = new System.Drawing.Size(906, 122);
             this.TB_IncidentDescription.TabIndex = 12;
             // 
             // LB_IncidentDescription
             // 
             this.LB_IncidentDescription.AutoSize = true;
-            this.LB_IncidentDescription.Location = new System.Drawing.Point(70, 115);
+            this.LB_IncidentDescription.Location = new System.Drawing.Point(14, 106);
             this.LB_IncidentDescription.Name = "LB_IncidentDescription";
             this.LB_IncidentDescription.Size = new System.Drawing.Size(101, 13);
             this.LB_IncidentDescription.TabIndex = 8;
@@ -338,7 +321,7 @@
             // LB_DamageCost
             // 
             this.LB_DamageCost.AutoSize = true;
-            this.LB_DamageCost.Location = new System.Drawing.Point(69, 43);
+            this.LB_DamageCost.Location = new System.Drawing.Point(70, 43);
             this.LB_DamageCost.Name = "LB_DamageCost";
             this.LB_DamageCost.Size = new System.Drawing.Size(102, 13);
             this.LB_DamageCost.TabIndex = 4;
@@ -347,7 +330,7 @@
             // LB_PoliceReportNumber
             // 
             this.LB_PoliceReportNumber.AutoSize = true;
-            this.LB_PoliceReportNumber.Location = new System.Drawing.Point(492, 43);
+            this.LB_PoliceReportNumber.Location = new System.Drawing.Point(514, 42);
             this.LB_PoliceReportNumber.Name = "LB_PoliceReportNumber";
             this.LB_PoliceReportNumber.Size = new System.Drawing.Size(111, 13);
             this.LB_PoliceReportNumber.TabIndex = 2;
@@ -356,33 +339,26 @@
             // LB_IncidentDetails
             // 
             this.LB_IncidentDetails.AutoSize = true;
-            this.LB_IncidentDetails.Location = new System.Drawing.Point(14, 12);
+            this.LB_IncidentDetails.Location = new System.Drawing.Point(27, 10);
             this.LB_IncidentDetails.Name = "LB_IncidentDetails";
             this.LB_IncidentDetails.Size = new System.Drawing.Size(80, 13);
             this.LB_IncidentDetails.TabIndex = 0;
             this.LB_IncidentDetails.Text = "Incident Details";
             // 
-            // panel1
-            // 
-            this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(200, 100);
-            this.panel1.TabIndex = 31;
-            // 
             // panel2
             // 
             this.panel2.Controls.Add(this.DGV_Incidents);
-            this.panel2.Location = new System.Drawing.Point(45, 931);
+            this.panel2.Location = new System.Drawing.Point(30, 984);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(799, 302);
+            this.panel2.Size = new System.Drawing.Size(940, 334);
             this.panel2.TabIndex = 32;
             // 
             // DGV_Incidents
             // 
             this.DGV_Incidents.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.DGV_Incidents.Location = new System.Drawing.Point(18, 25);
+            this.DGV_Incidents.Location = new System.Drawing.Point(15, 49);
             this.DGV_Incidents.Name = "DGV_Incidents";
-            this.DGV_Incidents.Size = new System.Drawing.Size(763, 257);
+            this.DGV_Incidents.Size = new System.Drawing.Size(893, 257);
             this.DGV_Incidents.TabIndex = 0;
             this.DGV_Incidents.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGV_Incidents_CellContentClick);
             // 
@@ -390,15 +366,15 @@
             // 
             this.PL_TotalIncidents.Controls.Add(this.LB_TotalIncidentsAmount);
             this.PL_TotalIncidents.Controls.Add(this.LB_TotalIncidents);
-            this.PL_TotalIncidents.Location = new System.Drawing.Point(59, 217);
+            this.PL_TotalIncidents.Location = new System.Drawing.Point(30, 239);
             this.PL_TotalIncidents.Name = "PL_TotalIncidents";
-            this.PL_TotalIncidents.Size = new System.Drawing.Size(223, 66);
+            this.PL_TotalIncidents.Size = new System.Drawing.Size(305, 66);
             this.PL_TotalIncidents.TabIndex = 33;
             // 
             // LB_TotalIncidentsAmount
             // 
             this.LB_TotalIncidentsAmount.AutoSize = true;
-            this.LB_TotalIncidentsAmount.Location = new System.Drawing.Point(13, 27);
+            this.LB_TotalIncidentsAmount.Location = new System.Drawing.Point(20, 27);
             this.LB_TotalIncidentsAmount.Name = "LB_TotalIncidentsAmount";
             this.LB_TotalIncidentsAmount.Size = new System.Drawing.Size(13, 13);
             this.LB_TotalIncidentsAmount.TabIndex = 1;
@@ -407,7 +383,7 @@
             // LB_TotalIncidents
             // 
             this.LB_TotalIncidents.AutoSize = true;
-            this.LB_TotalIncidents.Location = new System.Drawing.Point(3, 0);
+            this.LB_TotalIncidents.Location = new System.Drawing.Point(0, 0);
             this.LB_TotalIncidents.Name = "LB_TotalIncidents";
             this.LB_TotalIncidents.Size = new System.Drawing.Size(77, 13);
             this.LB_TotalIncidents.TabIndex = 0;
@@ -417,15 +393,15 @@
             // 
             this.PL_Resolved.Controls.Add(this.LB_ResolvedAmount);
             this.PL_Resolved.Controls.Add(this.LB_Resolved);
-            this.PL_Resolved.Location = new System.Drawing.Point(582, 217);
+            this.PL_Resolved.Location = new System.Drawing.Point(665, 239);
             this.PL_Resolved.Name = "PL_Resolved";
-            this.PL_Resolved.Size = new System.Drawing.Size(223, 66);
+            this.PL_Resolved.Size = new System.Drawing.Size(305, 66);
             this.PL_Resolved.TabIndex = 34;
             // 
             // LB_ResolvedAmount
             // 
             this.LB_ResolvedAmount.AutoSize = true;
-            this.LB_ResolvedAmount.Location = new System.Drawing.Point(19, 27);
+            this.LB_ResolvedAmount.Location = new System.Drawing.Point(20, 27);
             this.LB_ResolvedAmount.Name = "LB_ResolvedAmount";
             this.LB_ResolvedAmount.Size = new System.Drawing.Size(13, 13);
             this.LB_ResolvedAmount.TabIndex = 2;
@@ -434,7 +410,7 @@
             // LB_Resolved
             // 
             this.LB_Resolved.AutoSize = true;
-            this.LB_Resolved.Location = new System.Drawing.Point(3, 0);
+            this.LB_Resolved.Location = new System.Drawing.Point(0, 0);
             this.LB_Resolved.Name = "LB_Resolved";
             this.LB_Resolved.Size = new System.Drawing.Size(89, 13);
             this.LB_Resolved.TabIndex = 0;
@@ -444,15 +420,15 @@
             // 
             this.PL_ReportedIncidents.Controls.Add(this.LB_ReportedIncidentsAmounts);
             this.PL_ReportedIncidents.Controls.Add(this.LB_ReportedIncidents);
-            this.PL_ReportedIncidents.Location = new System.Drawing.Point(320, 217);
+            this.PL_ReportedIncidents.Location = new System.Drawing.Point(341, 239);
             this.PL_ReportedIncidents.Name = "PL_ReportedIncidents";
-            this.PL_ReportedIncidents.Size = new System.Drawing.Size(223, 66);
+            this.PL_ReportedIncidents.Size = new System.Drawing.Size(305, 66);
             this.PL_ReportedIncidents.TabIndex = 35;
             // 
             // LB_ReportedIncidentsAmounts
             // 
             this.LB_ReportedIncidentsAmounts.AutoSize = true;
-            this.LB_ReportedIncidentsAmounts.Location = new System.Drawing.Point(17, 27);
+            this.LB_ReportedIncidentsAmounts.Location = new System.Drawing.Point(20, 27);
             this.LB_ReportedIncidentsAmounts.Name = "LB_ReportedIncidentsAmounts";
             this.LB_ReportedIncidentsAmounts.Size = new System.Drawing.Size(13, 13);
             this.LB_ReportedIncidentsAmounts.TabIndex = 2;
@@ -461,25 +437,50 @@
             // LB_ReportedIncidents
             // 
             this.LB_ReportedIncidents.AutoSize = true;
-            this.LB_ReportedIncidents.Location = new System.Drawing.Point(3, 0);
+            this.LB_ReportedIncidents.Location = new System.Drawing.Point(0, 0);
             this.LB_ReportedIncidents.Name = "LB_ReportedIncidents";
             this.LB_ReportedIncidents.Size = new System.Drawing.Size(97, 13);
             this.LB_ReportedIncidents.TabIndex = 0;
             this.LB_ReportedIncidents.Text = "Reported Incidents";
             // 
+            // PL_IncidentHead
+            // 
+            this.PL_IncidentHead.Controls.Add(this.LB_Track);
+            this.PL_IncidentHead.Controls.Add(this.LB_IncidentsManagement);
+            this.PL_IncidentHead.Location = new System.Drawing.Point(30, 144);
+            this.PL_IncidentHead.Name = "PL_IncidentHead";
+            this.PL_IncidentHead.Size = new System.Drawing.Size(940, 70);
+            this.PL_IncidentHead.TabIndex = 36;
+            // 
+            // LB_Track
+            // 
+            this.LB_Track.AutoSize = true;
+            this.LB_Track.Location = new System.Drawing.Point(55, 40);
+            this.LB_Track.Name = "LB_Track";
+            this.LB_Track.Size = new System.Drawing.Size(272, 13);
+            this.LB_Track.TabIndex = 31;
+            this.LB_Track.Text = "Manage accidents, vehicle damages and investigations.";
+            // 
+            // LB_IncidentsManagement
+            // 
+            this.LB_IncidentsManagement.AutoSize = true;
+            this.LB_IncidentsManagement.Location = new System.Drawing.Point(27, 10);
+            this.LB_IncidentsManagement.Name = "LB_IncidentsManagement";
+            this.LB_IncidentsManagement.Size = new System.Drawing.Size(118, 13);
+            this.LB_IncidentsManagement.TabIndex = 30;
+            this.LB_IncidentsManagement.Text = "Incidents Management ";
+            // 
             // DUD_DamageCost
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.PL_IncidentHead);
             this.Controls.Add(this.PL_TotalIncidents);
-            this.Controls.Add(this.PL_Resolved);
             this.Controls.Add(this.PL_ReportedIncidents);
+            this.Controls.Add(this.PL_Resolved);
             this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panel1);
             this.Controls.Add(this.PL_IncidentDetails);
             this.Controls.Add(this.PL_IncidentInfo);
-            this.Controls.Add(this.LB_Track);
-            this.Controls.Add(this.LB_IncidentsManagement);
             this.Controls.Add(this.BTN_RefreshIncident);
             this.Controls.Add(this.BTN_ClearIncident);
             this.Controls.Add(this.BTN_CloseIncident);
@@ -487,7 +488,7 @@
             this.Controls.Add(this.BTN_AddIncidentReport);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "DUD_DamageCost";
-            this.Size = new System.Drawing.Size(882, 1271);
+            this.Size = new System.Drawing.Size(1010, 1350);
             this.Load += new System.EventHandler(this.DUD_DamageCost_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
@@ -504,8 +505,9 @@
             this.PL_Resolved.PerformLayout();
             this.PL_ReportedIncidents.ResumeLayout(false);
             this.PL_ReportedIncidents.PerformLayout();
+            this.PL_IncidentHead.ResumeLayout(false);
+            this.PL_IncidentHead.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
@@ -518,8 +520,6 @@
         private System.Windows.Forms.Button BTN_CloseIncident;
         private System.Windows.Forms.Button BTN_UpdateIncident;
         private System.Windows.Forms.Button BTN_AddIncidentReport;
-        private System.Windows.Forms.Label LB_Track;
-        private System.Windows.Forms.Label LB_IncidentsManagement;
         private System.Windows.Forms.Panel PL_IncidentInfo;
         private System.Windows.Forms.TextBox TB_Location;
         private System.Windows.Forms.Label LB_Location;
@@ -538,7 +538,6 @@
         private System.Windows.Forms.Label LB_PoliceReportNumber;
         private System.Windows.Forms.Label LB_IncidentDetails;
         private System.Windows.Forms.TextBox TB_PoliceReportNumber;
-        private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.DataGridView DGV_Incidents;
         private System.Windows.Forms.ComboBox CB_IncidentStatus;
@@ -552,5 +551,8 @@
         private System.Windows.Forms.Panel PL_ReportedIncidents;
         private System.Windows.Forms.Label LB_ReportedIncidentsAmounts;
         private System.Windows.Forms.Label LB_ReportedIncidents;
+        private System.Windows.Forms.Panel PL_IncidentHead;
+        private System.Windows.Forms.Label LB_Track;
+        private System.Windows.Forms.Label LB_IncidentsManagement;
     }
 }

@@ -57,10 +57,14 @@
             this.LB_EndedAssignments = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
             this.LB_OpenAssignments = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.LB_AssignmentsManagement = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
             this.LB_TotalAssignments = new System.Windows.Forms.Label();
+            this.PL_AssignmentHead = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.LB_AssignmentsManagement = new System.Windows.Forms.Label();
+            this.LB_TotalAssignmentsAmount = new System.Windows.Forms.Label();
+            this.LB_OpenAssignmentsAmount = new System.Windows.Forms.Label();
+            this.LB_EndedAssignmentsAmount = new System.Windows.Forms.Label();
             this.PL_UserBar.SuspendLayout();
             this.panel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DGV_Assignments)).BeginInit();
@@ -68,6 +72,7 @@
             this.panel4.SuspendLayout();
             this.panel3.SuspendLayout();
             this.panel2.SuspendLayout();
+            this.PL_AssignmentHead.SuspendLayout();
             this.SuspendLayout();
             // 
             // PL_UserBar
@@ -76,7 +81,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(0, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(1036, 118);
+            this.PL_UserBar.Size = new System.Drawing.Size(1010, 118);
             this.PL_UserBar.TabIndex = 8;
             this.PL_UserBar.Visible = false;
             // 
@@ -97,15 +102,15 @@
             this.panel6.Controls.Add(this.LB_Search);
             this.panel6.Controls.Add(this.DGV_Assignments);
             this.panel6.Controls.Add(this.TB_Search);
-            this.panel6.Location = new System.Drawing.Point(84, 679);
+            this.panel6.Location = new System.Drawing.Point(35, 725);
             this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(866, 272);
+            this.panel6.Size = new System.Drawing.Size(940, 272);
             this.panel6.TabIndex = 39;
             // 
             // LB_Records
             // 
             this.LB_Records.AutoSize = true;
-            this.LB_Records.Location = new System.Drawing.Point(3, 13);
+            this.LB_Records.Location = new System.Drawing.Point(27, 10);
             this.LB_Records.Name = "LB_Records";
             this.LB_Records.Size = new System.Drawing.Size(47, 13);
             this.LB_Records.TabIndex = 4;
@@ -114,7 +119,7 @@
             // LB_AssignmentCount
             // 
             this.LB_AssignmentCount.AutoSize = true;
-            this.LB_AssignmentCount.Location = new System.Drawing.Point(15, 243);
+            this.LB_AssignmentCount.Location = new System.Drawing.Point(27, 245);
             this.LB_AssignmentCount.Name = "LB_AssignmentCount";
             this.LB_AssignmentCount.Size = new System.Drawing.Size(105, 13);
             this.LB_AssignmentCount.TabIndex = 3;
@@ -168,9 +173,9 @@
             this.BTN_UpdateAssignment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_UpdateAssignment.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_UpdateAssignment.ForeColor = System.Drawing.Color.White;
-            this.BTN_UpdateAssignment.Location = new System.Drawing.Point(399, 611);
+            this.BTN_UpdateAssignment.Location = new System.Drawing.Point(368, 587);
             this.BTN_UpdateAssignment.Name = "BTN_UpdateAssignment";
-            this.BTN_UpdateAssignment.Size = new System.Drawing.Size(261, 23);
+            this.BTN_UpdateAssignment.Size = new System.Drawing.Size(273, 38);
             this.BTN_UpdateAssignment.TabIndex = 38;
             this.BTN_UpdateAssignment.Text = "Update Assignment";
             this.BTN_UpdateAssignment.UseVisualStyleBackColor = false;
@@ -184,9 +189,9 @@
             this.BTN_EndAssignment.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_EndAssignment.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_EndAssignment.ForeColor = System.Drawing.Color.White;
-            this.BTN_EndAssignment.Location = new System.Drawing.Point(672, 611);
+            this.BTN_EndAssignment.Location = new System.Drawing.Point(702, 587);
             this.BTN_EndAssignment.Name = "BTN_EndAssignment";
-            this.BTN_EndAssignment.Size = new System.Drawing.Size(256, 23);
+            this.BTN_EndAssignment.Size = new System.Drawing.Size(273, 38);
             this.BTN_EndAssignment.TabIndex = 37;
             this.BTN_EndAssignment.Text = "End Assignment";
             this.BTN_EndAssignment.UseVisualStyleBackColor = false;
@@ -200,9 +205,9 @@
             this.BTN_Clear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_Clear.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_Clear.ForeColor = System.Drawing.Color.White;
-            this.BTN_Clear.Location = new System.Drawing.Point(399, 640);
+            this.BTN_Clear.Location = new System.Drawing.Point(368, 651);
             this.BTN_Clear.Name = "BTN_Clear";
-            this.BTN_Clear.Size = new System.Drawing.Size(261, 23);
+            this.BTN_Clear.Size = new System.Drawing.Size(273, 38);
             this.BTN_Clear.TabIndex = 36;
             this.BTN_Clear.Text = "Clear";
             this.BTN_Clear.UseVisualStyleBackColor = false;
@@ -215,9 +220,9 @@
             this.BTN_Refresh.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_Refresh.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_Refresh.ForeColor = System.Drawing.Color.White;
-            this.BTN_Refresh.Location = new System.Drawing.Point(105, 640);
+            this.BTN_Refresh.Location = new System.Drawing.Point(35, 651);
             this.BTN_Refresh.Name = "BTN_Refresh";
-            this.BTN_Refresh.Size = new System.Drawing.Size(277, 23);
+            this.BTN_Refresh.Size = new System.Drawing.Size(273, 38);
             this.BTN_Refresh.TabIndex = 35;
             this.BTN_Refresh.Text = "Refresh";
             this.BTN_Refresh.UseVisualStyleBackColor = false;
@@ -231,9 +236,9 @@
             this.BTN_AssignDriver.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_AssignDriver.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_AssignDriver.ForeColor = System.Drawing.Color.White;
-            this.BTN_AssignDriver.Location = new System.Drawing.Point(105, 611);
+            this.BTN_AssignDriver.Location = new System.Drawing.Point(35, 587);
             this.BTN_AssignDriver.Name = "BTN_AssignDriver";
-            this.BTN_AssignDriver.Size = new System.Drawing.Size(277, 23);
+            this.BTN_AssignDriver.Size = new System.Drawing.Size(273, 38);
             this.BTN_AssignDriver.TabIndex = 34;
             this.BTN_AssignDriver.Text = "+  Assign Driver";
             this.BTN_AssignDriver.UseVisualStyleBackColor = false;
@@ -252,9 +257,9 @@
             this.panel5.Controls.Add(this.CB_Vehicle);
             this.panel5.Controls.Add(this.LB_Vehicle);
             this.panel5.Controls.Add(this.LB_AssignmentInformation);
-            this.panel5.Location = new System.Drawing.Point(84, 342);
+            this.panel5.Location = new System.Drawing.Point(35, 312);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(863, 247);
+            this.panel5.Size = new System.Drawing.Size(940, 247);
             this.panel5.TabIndex = 33;
             // 
             // TB_AssignedBy
@@ -262,17 +267,17 @@
             this.TB_AssignedBy.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
             this.TB_AssignedBy.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.TB_AssignedBy.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TB_AssignedBy.Location = new System.Drawing.Point(21, 199);
+            this.TB_AssignedBy.Location = new System.Drawing.Point(80, 186);
             this.TB_AssignedBy.Name = "TB_AssignedBy";
             this.TB_AssignedBy.ReadOnly = true;
-            this.TB_AssignedBy.Size = new System.Drawing.Size(362, 25);
+            this.TB_AssignedBy.Size = new System.Drawing.Size(340, 25);
             this.TB_AssignedBy.TabIndex = 14;
             this.TB_AssignedBy.TabStop = false;
             // 
             // LB_AssignedBy
             // 
             this.LB_AssignedBy.AutoSize = true;
-            this.LB_AssignedBy.Location = new System.Drawing.Point(18, 183);
+            this.LB_AssignedBy.Location = new System.Drawing.Point(77, 170);
             this.LB_AssignedBy.Name = "LB_AssignedBy";
             this.LB_AssignedBy.Size = new System.Drawing.Size(65, 13);
             this.LB_AssignedBy.TabIndex = 13;
@@ -284,16 +289,16 @@
             this.DTP_EndDate.CustomFormat = "dd/MM/yyyy";
             this.DTP_EndDate.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.DTP_EndDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.DTP_EndDate.Location = new System.Drawing.Point(472, 135);
+            this.DTP_EndDate.Location = new System.Drawing.Point(531, 122);
             this.DTP_EndDate.Name = "DTP_EndDate";
             this.DTP_EndDate.ShowCheckBox = true;
-            this.DTP_EndDate.Size = new System.Drawing.Size(372, 25);
+            this.DTP_EndDate.Size = new System.Drawing.Size(340, 25);
             this.DTP_EndDate.TabIndex = 12;
             // 
             // LB_EndDate
             // 
             this.LB_EndDate.AutoSize = true;
-            this.LB_EndDate.Location = new System.Drawing.Point(469, 119);
+            this.LB_EndDate.Location = new System.Drawing.Point(528, 106);
             this.LB_EndDate.Name = "LB_EndDate";
             this.LB_EndDate.Size = new System.Drawing.Size(100, 13);
             this.LB_EndDate.TabIndex = 11;
@@ -304,16 +309,16 @@
             this.CB_Driver.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.CB_Driver.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.CB_Driver.FormattingEnabled = true;
-            this.CB_Driver.Location = new System.Drawing.Point(472, 77);
+            this.CB_Driver.Location = new System.Drawing.Point(531, 64);
             this.CB_Driver.MaxDropDownItems = 10;
             this.CB_Driver.Name = "CB_Driver";
-            this.CB_Driver.Size = new System.Drawing.Size(372, 25);
+            this.CB_Driver.Size = new System.Drawing.Size(340, 25);
             this.CB_Driver.TabIndex = 10;
             // 
             // LB_Driver
             // 
             this.LB_Driver.AutoSize = true;
-            this.LB_Driver.Location = new System.Drawing.Point(469, 61);
+            this.LB_Driver.Location = new System.Drawing.Point(528, 48);
             this.LB_Driver.Name = "LB_Driver";
             this.LB_Driver.Size = new System.Drawing.Size(35, 13);
             this.LB_Driver.TabIndex = 9;
@@ -323,15 +328,15 @@
             // 
             this.DTP_StartDate.CustomFormat = "dd/MM/yyyy";
             this.DTP_StartDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.DTP_StartDate.Location = new System.Drawing.Point(21, 135);
+            this.DTP_StartDate.Location = new System.Drawing.Point(80, 122);
             this.DTP_StartDate.Name = "DTP_StartDate";
-            this.DTP_StartDate.Size = new System.Drawing.Size(362, 20);
+            this.DTP_StartDate.Size = new System.Drawing.Size(340, 20);
             this.DTP_StartDate.TabIndex = 8;
             // 
             // LB_StartDate
             // 
             this.LB_StartDate.AutoSize = true;
-            this.LB_StartDate.Location = new System.Drawing.Point(18, 119);
+            this.LB_StartDate.Location = new System.Drawing.Point(77, 106);
             this.LB_StartDate.Name = "LB_StartDate";
             this.LB_StartDate.Size = new System.Drawing.Size(55, 13);
             this.LB_StartDate.TabIndex = 7;
@@ -343,16 +348,16 @@
             this.CB_Vehicle.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.CB_Vehicle.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.CB_Vehicle.FormattingEnabled = true;
-            this.CB_Vehicle.Location = new System.Drawing.Point(21, 77);
+            this.CB_Vehicle.Location = new System.Drawing.Point(80, 64);
             this.CB_Vehicle.MaxDropDownItems = 10;
             this.CB_Vehicle.Name = "CB_Vehicle";
-            this.CB_Vehicle.Size = new System.Drawing.Size(362, 25);
+            this.CB_Vehicle.Size = new System.Drawing.Size(340, 25);
             this.CB_Vehicle.TabIndex = 6;
             // 
             // LB_Vehicle
             // 
             this.LB_Vehicle.AutoSize = true;
-            this.LB_Vehicle.Location = new System.Drawing.Point(18, 61);
+            this.LB_Vehicle.Location = new System.Drawing.Point(77, 48);
             this.LB_Vehicle.Name = "LB_Vehicle";
             this.LB_Vehicle.Size = new System.Drawing.Size(42, 13);
             this.LB_Vehicle.TabIndex = 5;
@@ -361,7 +366,7 @@
             // LB_AssignmentInformation
             // 
             this.LB_AssignmentInformation.AutoSize = true;
-            this.LB_AssignmentInformation.Location = new System.Drawing.Point(3, 14);
+            this.LB_AssignmentInformation.Location = new System.Drawing.Point(27, 10);
             this.LB_AssignmentInformation.Name = "LB_AssignmentInformation";
             this.LB_AssignmentInformation.Size = new System.Drawing.Size(116, 13);
             this.LB_AssignmentInformation.TabIndex = 4;
@@ -369,16 +374,17 @@
             // 
             // panel4
             // 
+            this.panel4.Controls.Add(this.LB_EndedAssignmentsAmount);
             this.panel4.Controls.Add(this.LB_EndedAssignments);
-            this.panel4.Location = new System.Drawing.Point(716, 210);
+            this.panel4.Location = new System.Drawing.Point(670, 219);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(232, 109);
+            this.panel4.Size = new System.Drawing.Size(305, 66);
             this.panel4.TabIndex = 29;
             // 
             // LB_EndedAssignments
             // 
             this.LB_EndedAssignments.AutoSize = true;
-            this.LB_EndedAssignments.Location = new System.Drawing.Point(3, 10);
+            this.LB_EndedAssignments.Location = new System.Drawing.Point(0, 0);
             this.LB_EndedAssignments.Name = "LB_EndedAssignments";
             this.LB_EndedAssignments.Size = new System.Drawing.Size(100, 13);
             this.LB_EndedAssignments.TabIndex = 4;
@@ -386,60 +392,99 @@
             // 
             // panel3
             // 
+            this.panel3.Controls.Add(this.LB_OpenAssignmentsAmount);
             this.panel3.Controls.Add(this.LB_OpenAssignments);
-            this.panel3.Location = new System.Drawing.Point(382, 210);
+            this.panel3.Location = new System.Drawing.Point(353, 219);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(232, 109);
+            this.panel3.Size = new System.Drawing.Size(305, 66);
             this.panel3.TabIndex = 30;
             // 
             // LB_OpenAssignments
             // 
             this.LB_OpenAssignments.AutoSize = true;
-            this.LB_OpenAssignments.Location = new System.Drawing.Point(3, 10);
+            this.LB_OpenAssignments.Location = new System.Drawing.Point(0, 0);
             this.LB_OpenAssignments.Name = "LB_OpenAssignments";
             this.LB_OpenAssignments.Size = new System.Drawing.Size(95, 13);
             this.LB_OpenAssignments.TabIndex = 5;
             this.LB_OpenAssignments.Text = "Open Assignments";
             // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(82, 194);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(197, 13);
-            this.label1.TabIndex = 32;
-            this.label1.Text = "Manage vehicle and driver assignments.";
-            // 
-            // LB_AssignmentsManagement
-            // 
-            this.LB_AssignmentsManagement.AutoSize = true;
-            this.LB_AssignmentsManagement.Location = new System.Drawing.Point(82, 168);
-            this.LB_AssignmentsManagement.Name = "LB_AssignmentsManagement";
-            this.LB_AssignmentsManagement.Size = new System.Drawing.Size(131, 13);
-            this.LB_AssignmentsManagement.TabIndex = 31;
-            this.LB_AssignmentsManagement.Text = "Assignments Management";
-            // 
             // panel2
             // 
+            this.panel2.Controls.Add(this.LB_TotalAssignmentsAmount);
             this.panel2.Controls.Add(this.LB_TotalAssignments);
-            this.panel2.Location = new System.Drawing.Point(81, 210);
+            this.panel2.Location = new System.Drawing.Point(35, 219);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(232, 109);
+            this.panel2.Size = new System.Drawing.Size(305, 66);
             this.panel2.TabIndex = 28;
             // 
             // LB_TotalAssignments
             // 
             this.LB_TotalAssignments.AutoSize = true;
-            this.LB_TotalAssignments.Location = new System.Drawing.Point(3, 10);
+            this.LB_TotalAssignments.Location = new System.Drawing.Point(0, 0);
             this.LB_TotalAssignments.Name = "LB_TotalAssignments";
             this.LB_TotalAssignments.Size = new System.Drawing.Size(93, 13);
             this.LB_TotalAssignments.TabIndex = 3;
             this.LB_TotalAssignments.Text = "Total Assignments";
             // 
+            // PL_AssignmentHead
+            // 
+            this.PL_AssignmentHead.Controls.Add(this.label1);
+            this.PL_AssignmentHead.Controls.Add(this.LB_AssignmentsManagement);
+            this.PL_AssignmentHead.Location = new System.Drawing.Point(35, 122);
+            this.PL_AssignmentHead.Name = "PL_AssignmentHead";
+            this.PL_AssignmentHead.Size = new System.Drawing.Size(940, 70);
+            this.PL_AssignmentHead.TabIndex = 40;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(55, 40);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(197, 13);
+            this.label1.TabIndex = 34;
+            this.label1.Text = "Manage vehicle and driver assignments.";
+            // 
+            // LB_AssignmentsManagement
+            // 
+            this.LB_AssignmentsManagement.AutoSize = true;
+            this.LB_AssignmentsManagement.Location = new System.Drawing.Point(27, 10);
+            this.LB_AssignmentsManagement.Name = "LB_AssignmentsManagement";
+            this.LB_AssignmentsManagement.Size = new System.Drawing.Size(131, 13);
+            this.LB_AssignmentsManagement.TabIndex = 33;
+            this.LB_AssignmentsManagement.Text = "Assignments Management";
+            // 
+            // LB_TotalAssignmentsAmount
+            // 
+            this.LB_TotalAssignmentsAmount.AutoSize = true;
+            this.LB_TotalAssignmentsAmount.Location = new System.Drawing.Point(20, 27);
+            this.LB_TotalAssignmentsAmount.Name = "LB_TotalAssignmentsAmount";
+            this.LB_TotalAssignmentsAmount.Size = new System.Drawing.Size(13, 13);
+            this.LB_TotalAssignmentsAmount.TabIndex = 4;
+            this.LB_TotalAssignmentsAmount.Text = "0";
+            // 
+            // LB_OpenAssignmentsAmount
+            // 
+            this.LB_OpenAssignmentsAmount.AutoSize = true;
+            this.LB_OpenAssignmentsAmount.Location = new System.Drawing.Point(20, 27);
+            this.LB_OpenAssignmentsAmount.Name = "LB_OpenAssignmentsAmount";
+            this.LB_OpenAssignmentsAmount.Size = new System.Drawing.Size(13, 13);
+            this.LB_OpenAssignmentsAmount.TabIndex = 6;
+            this.LB_OpenAssignmentsAmount.Text = "0";
+            // 
+            // LB_EndedAssignmentsAmount
+            // 
+            this.LB_EndedAssignmentsAmount.AutoSize = true;
+            this.LB_EndedAssignmentsAmount.Location = new System.Drawing.Point(20, 27);
+            this.LB_EndedAssignmentsAmount.Name = "LB_EndedAssignmentsAmount";
+            this.LB_EndedAssignmentsAmount.Size = new System.Drawing.Size(13, 13);
+            this.LB_EndedAssignmentsAmount.TabIndex = 5;
+            this.LB_EndedAssignmentsAmount.Text = "0";
+            // 
             // UC_Assignments
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.PL_AssignmentHead);
             this.Controls.Add(this.panel6);
             this.Controls.Add(this.BTN_UpdateAssignment);
             this.Controls.Add(this.BTN_EndAssignment);
@@ -449,12 +494,10 @@
             this.Controls.Add(this.panel5);
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.panel3);
-            this.Controls.Add(this.label1);
-            this.Controls.Add(this.LB_AssignmentsManagement);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_Assignments";
-            this.Size = new System.Drawing.Size(1036, 1064);
+            this.Size = new System.Drawing.Size(1010, 1064);
             this.Load += new System.EventHandler(this.UC_Assignments_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
@@ -469,8 +512,9 @@
             this.panel3.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
+            this.PL_AssignmentHead.ResumeLayout(false);
+            this.PL_AssignmentHead.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
@@ -505,9 +549,13 @@
         private System.Windows.Forms.Label LB_EndedAssignments;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Label LB_OpenAssignments;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label LB_AssignmentsManagement;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label LB_TotalAssignments;
+        private System.Windows.Forms.Panel PL_AssignmentHead;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label LB_AssignmentsManagement;
+        private System.Windows.Forms.Label LB_TotalAssignmentsAmount;
+        private System.Windows.Forms.Label LB_EndedAssignmentsAmount;
+        private System.Windows.Forms.Label LB_OpenAssignmentsAmount;
     }
 }
