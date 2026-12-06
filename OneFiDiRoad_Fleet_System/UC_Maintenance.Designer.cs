@@ -56,6 +56,7 @@
             this.LB_MaintenanceManagement = new System.Windows.Forms.Label();
             this.LB_Track = new System.Windows.Forms.Label();
             this.PL_TotalCost = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
             this.LB_TotalCostAmount = new System.Windows.Forms.Label();
             this.LB_TotalCost = new System.Windows.Forms.Label();
             this.PL_VehiclesServiced = new System.Windows.Forms.Panel();
@@ -65,7 +66,6 @@
             this.LB_ServiceRecordsAmount = new System.Windows.Forms.Label();
             this.LB_ServiceRecords = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.label1 = new System.Windows.Forms.Label();
             this.PL_UserBar.SuspendLayout();
             this.PL_MaintenanceInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.NUD_Cost)).BeginInit();
@@ -117,7 +117,7 @@
             this.PL_MaintenanceInfo.Controls.Add(this.LB_MaintenanceInformation);
             this.PL_MaintenanceInfo.Location = new System.Drawing.Point(34, 349);
             this.PL_MaintenanceInfo.Name = "PL_MaintenanceInfo";
-            this.PL_MaintenanceInfo.Size = new System.Drawing.Size(785, 276);
+            this.PL_MaintenanceInfo.Size = new System.Drawing.Size(923, 276);
             this.PL_MaintenanceInfo.TabIndex = 10;
             // 
             // TB_RegistrationNumber
@@ -146,7 +146,7 @@
             // NUD_Cost
             // 
             this.NUD_Cost.DecimalPlaces = 2;
-            this.NUD_Cost.Location = new System.Drawing.Point(494, 167);
+            this.NUD_Cost.Location = new System.Drawing.Point(555, 167);
             this.NUD_Cost.Maximum = new decimal(new int[] {
             -727379969,
             232,
@@ -178,7 +178,7 @@
             // 
             // TB_ServiceProvider
             // 
-            this.TB_ServiceProvider.Location = new System.Drawing.Point(495, 113);
+            this.TB_ServiceProvider.Location = new System.Drawing.Point(556, 113);
             this.TB_ServiceProvider.Name = "TB_ServiceProvider";
             this.TB_ServiceProvider.Size = new System.Drawing.Size(252, 20);
             this.TB_ServiceProvider.TabIndex = 12;
@@ -186,7 +186,7 @@
             // LB_Cost
             // 
             this.LB_Cost.AutoSize = true;
-            this.LB_Cost.Location = new System.Drawing.Point(492, 151);
+            this.LB_Cost.Location = new System.Drawing.Point(553, 151);
             this.LB_Cost.Name = "LB_Cost";
             this.LB_Cost.Size = new System.Drawing.Size(59, 13);
             this.LB_Cost.TabIndex = 11;
@@ -195,7 +195,7 @@
             // LB_ServiceProvider
             // 
             this.LB_ServiceProvider.AutoSize = true;
-            this.LB_ServiceProvider.Location = new System.Drawing.Point(492, 97);
+            this.LB_ServiceProvider.Location = new System.Drawing.Point(553, 97);
             this.LB_ServiceProvider.Name = "LB_ServiceProvider";
             this.LB_ServiceProvider.Size = new System.Drawing.Size(85, 13);
             this.LB_ServiceProvider.TabIndex = 10;
@@ -231,7 +231,7 @@
             // LB_ServiceDate
             // 
             this.LB_ServiceDate.AutoSize = true;
-            this.LB_ServiceDate.Location = new System.Drawing.Point(492, 43);
+            this.LB_ServiceDate.Location = new System.Drawing.Point(553, 43);
             this.LB_ServiceDate.Name = "LB_ServiceDate";
             this.LB_ServiceDate.Size = new System.Drawing.Size(69, 13);
             this.LB_ServiceDate.TabIndex = 2;
@@ -239,7 +239,7 @@
             // 
             // DTP_ServiceDate
             // 
-            this.DTP_ServiceDate.Location = new System.Drawing.Point(494, 63);
+            this.DTP_ServiceDate.Location = new System.Drawing.Point(555, 63);
             this.DTP_ServiceDate.Name = "DTP_ServiceDate";
             this.DTP_ServiceDate.Size = new System.Drawing.Size(253, 20);
             this.DTP_ServiceDate.TabIndex = 1;
@@ -259,7 +259,7 @@
             this.PL_ServiceDetails.Controls.Add(this.LB_ServiceDetails);
             this.PL_ServiceDetails.Location = new System.Drawing.Point(23, 804);
             this.PL_ServiceDetails.Name = "PL_ServiceDetails";
-            this.PL_ServiceDetails.Size = new System.Drawing.Size(926, 389);
+            this.PL_ServiceDetails.Size = new System.Drawing.Size(954, 389);
             this.PL_ServiceDetails.TabIndex = 11;
             // 
             // DGV_Maintenance
@@ -267,7 +267,7 @@
             this.DGV_Maintenance.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.DGV_Maintenance.Location = new System.Drawing.Point(34, 54);
             this.DGV_Maintenance.Name = "DGV_Maintenance";
-            this.DGV_Maintenance.Size = new System.Drawing.Size(861, 284);
+            this.DGV_Maintenance.Size = new System.Drawing.Size(883, 284);
             this.DGV_Maintenance.TabIndex = 8;
             this.DGV_Maintenance.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGV_Maintenance_CellClick);
             // 
@@ -347,10 +347,19 @@
             this.PL_TotalCost.Controls.Add(this.label1);
             this.PL_TotalCost.Controls.Add(this.LB_TotalCostAmount);
             this.PL_TotalCost.Controls.Add(this.LB_TotalCost);
-            this.PL_TotalCost.Location = new System.Drawing.Point(578, 237);
+            this.PL_TotalCost.Location = new System.Drawing.Point(696, 237);
             this.PL_TotalCost.Name = "PL_TotalCost";
             this.PL_TotalCost.Size = new System.Drawing.Size(223, 66);
             this.PL_TotalCost.TabIndex = 21;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(15, 27);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(38, 13);
+            this.label1.TabIndex = 3;
+            this.label1.Text = "$JMD:";
             // 
             // LB_TotalCostAmount
             // 
@@ -374,7 +383,7 @@
             // 
             this.PL_VehiclesServiced.Controls.Add(this.LB_ServicedAmount);
             this.PL_VehiclesServiced.Controls.Add(this.LB_VehiclesServiced);
-            this.PL_VehiclesServiced.Location = new System.Drawing.Point(318, 237);
+            this.PL_VehiclesServiced.Location = new System.Drawing.Point(388, 237);
             this.PL_VehiclesServiced.Name = "PL_VehiclesServiced";
             this.PL_VehiclesServiced.Size = new System.Drawing.Size(223, 66);
             this.PL_VehiclesServiced.TabIndex = 22;
@@ -401,7 +410,7 @@
             // 
             this.PL_ServiceRecords.Controls.Add(this.LB_ServiceRecordsAmount);
             this.PL_ServiceRecords.Controls.Add(this.LB_ServiceRecords);
-            this.PL_ServiceRecords.Location = new System.Drawing.Point(61, 237);
+            this.PL_ServiceRecords.Location = new System.Drawing.Point(78, 237);
             this.PL_ServiceRecords.Name = "PL_ServiceRecords";
             this.PL_ServiceRecords.Size = new System.Drawing.Size(223, 66);
             this.PL_ServiceRecords.TabIndex = 20;
@@ -432,15 +441,6 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(992, 70);
             this.panel1.TabIndex = 23;
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(15, 27);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(38, 13);
-            this.label1.TabIndex = 3;
-            this.label1.Text = "$JMD:";
             // 
             // UC_Maintenance
             // 
