@@ -63,9 +63,19 @@ namespace OneFiDiRoad_Fleet_System.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap User_Icon {
+        internal static System.Drawing.Bitmap Icon_Drivers {
             get {
-                object obj = ResourceManager.GetObject("User-Icon", resourceCulture);
+                object obj = ResourceManager.GetObject("Icon-Drivers", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Icon_User1 {
+            get {
+                object obj = ResourceManager.GetObject("Icon-User1", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

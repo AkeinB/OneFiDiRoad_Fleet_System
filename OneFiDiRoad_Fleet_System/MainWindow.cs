@@ -114,8 +114,8 @@ namespace OneFiDiRoad_Fleet_System
             LB_DisplayUserRoles.Text = _userinfo.Role;
 
             LB_Reports.Visible = false;
-            TLP_Navigation.RowStyles[11].SizeType = SizeType.Absolute;
-            TLP_Navigation.RowStyles[11].Height = 0;
+            TLP_Navigation.RowStyles[10].SizeType = SizeType.Absolute;
+            TLP_Navigation.RowStyles[10].Height = 0;
 
             if (_userinfo.Role == "Staff")
             {
