@@ -41,6 +41,7 @@
             this.BTN_ReactivateUser = new System.Windows.Forms.Button();
             this.BTN_AddUser = new System.Windows.Forms.Button();
             this.PL_AccessPermissons = new System.Windows.Forms.Panel();
+            this.CB_AccountStatus = new System.Windows.Forms.ComboBox();
             this.CB_Role = new System.Windows.Forms.ComboBox();
             this.LB_AccountActive = new System.Windows.Forms.Label();
             this.LB_Role = new System.Windows.Forms.Label();
@@ -60,18 +61,17 @@
             this.TB_Username = new System.Windows.Forms.TextBox();
             this.TB_FirstName = new System.Windows.Forms.TextBox();
             this.PL_ActiveUsers = new System.Windows.Forms.Panel();
+            this.LB_ActiveUsersAmount = new System.Windows.Forms.Label();
             this.LB_ActiveUsers = new System.Windows.Forms.Label();
             this.PL_InactiveUsers = new System.Windows.Forms.Panel();
+            this.LB_InactiveUsersAmount = new System.Windows.Forms.Label();
             this.LB_InactiveUsers = new System.Windows.Forms.Label();
             this.PL_TotalUsers = new System.Windows.Forms.Panel();
-            this.LB_TotalUsers = new System.Windows.Forms.Label();
             this.LB_TotalUsersAmount = new System.Windows.Forms.Label();
-            this.LB_ActiveUsersAmount = new System.Windows.Forms.Label();
-            this.LB_InactiveUsersAmount = new System.Windows.Forms.Label();
+            this.LB_TotalUsers = new System.Windows.Forms.Label();
             this.PL_ManageUserHead = new System.Windows.Forms.Panel();
             this.LB_UserAccountsandPermissions = new System.Windows.Forms.Label();
             this.LB_UserManagment = new System.Windows.Forms.Label();
-            this.CB_AccountStatus = new System.Windows.Forms.ComboBox();
             this.PL_UserBar.SuspendLayout();
             this.PL_UserDetails.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
@@ -210,6 +210,14 @@
             this.PL_AccessPermissons.Name = "PL_AccessPermissons";
             this.PL_AccessPermissons.Size = new System.Drawing.Size(940, 171);
             this.PL_AccessPermissons.TabIndex = 18;
+            // 
+            // CB_AccountStatus
+            // 
+            this.CB_AccountStatus.FormattingEnabled = true;
+            this.CB_AccountStatus.Location = new System.Drawing.Point(547, 86);
+            this.CB_AccountStatus.Name = "CB_AccountStatus";
+            this.CB_AccountStatus.Size = new System.Drawing.Size(340, 21);
+            this.CB_AccountStatus.TabIndex = 4;
             // 
             // CB_Role
             // 
@@ -381,6 +389,15 @@
             this.PL_ActiveUsers.Size = new System.Drawing.Size(305, 66);
             this.PL_ActiveUsers.TabIndex = 15;
             // 
+            // LB_ActiveUsersAmount
+            // 
+            this.LB_ActiveUsersAmount.AutoSize = true;
+            this.LB_ActiveUsersAmount.Location = new System.Drawing.Point(20, 27);
+            this.LB_ActiveUsersAmount.Name = "LB_ActiveUsersAmount";
+            this.LB_ActiveUsersAmount.Size = new System.Drawing.Size(13, 13);
+            this.LB_ActiveUsersAmount.TabIndex = 1;
+            this.LB_ActiveUsersAmount.Text = "0";
+            // 
             // LB_ActiveUsers
             // 
             this.LB_ActiveUsers.AutoSize = true;
@@ -398,6 +415,15 @@
             this.PL_InactiveUsers.Name = "PL_InactiveUsers";
             this.PL_InactiveUsers.Size = new System.Drawing.Size(305, 66);
             this.PL_InactiveUsers.TabIndex = 16;
+            // 
+            // LB_InactiveUsersAmount
+            // 
+            this.LB_InactiveUsersAmount.AutoSize = true;
+            this.LB_InactiveUsersAmount.Location = new System.Drawing.Point(20, 27);
+            this.LB_InactiveUsersAmount.Name = "LB_InactiveUsersAmount";
+            this.LB_InactiveUsersAmount.Size = new System.Drawing.Size(13, 13);
+            this.LB_InactiveUsersAmount.TabIndex = 1;
+            this.LB_InactiveUsersAmount.Text = "0";
             // 
             // LB_InactiveUsers
             // 
@@ -417,15 +443,6 @@
             this.PL_TotalUsers.Size = new System.Drawing.Size(305, 66);
             this.PL_TotalUsers.TabIndex = 14;
             // 
-            // LB_TotalUsers
-            // 
-            this.LB_TotalUsers.AutoSize = true;
-            this.LB_TotalUsers.Location = new System.Drawing.Point(0, 0);
-            this.LB_TotalUsers.Name = "LB_TotalUsers";
-            this.LB_TotalUsers.Size = new System.Drawing.Size(61, 13);
-            this.LB_TotalUsers.TabIndex = 1;
-            this.LB_TotalUsers.Text = "Total Users";
-            // 
             // LB_TotalUsersAmount
             // 
             this.LB_TotalUsersAmount.AutoSize = true;
@@ -435,23 +452,14 @@
             this.LB_TotalUsersAmount.TabIndex = 2;
             this.LB_TotalUsersAmount.Text = "0";
             // 
-            // LB_ActiveUsersAmount
+            // LB_TotalUsers
             // 
-            this.LB_ActiveUsersAmount.AutoSize = true;
-            this.LB_ActiveUsersAmount.Location = new System.Drawing.Point(20, 27);
-            this.LB_ActiveUsersAmount.Name = "LB_ActiveUsersAmount";
-            this.LB_ActiveUsersAmount.Size = new System.Drawing.Size(13, 13);
-            this.LB_ActiveUsersAmount.TabIndex = 1;
-            this.LB_ActiveUsersAmount.Text = "0";
-            // 
-            // LB_InactiveUsersAmount
-            // 
-            this.LB_InactiveUsersAmount.AutoSize = true;
-            this.LB_InactiveUsersAmount.Location = new System.Drawing.Point(20, 27);
-            this.LB_InactiveUsersAmount.Name = "LB_InactiveUsersAmount";
-            this.LB_InactiveUsersAmount.Size = new System.Drawing.Size(13, 13);
-            this.LB_InactiveUsersAmount.TabIndex = 1;
-            this.LB_InactiveUsersAmount.Text = "0";
+            this.LB_TotalUsers.AutoSize = true;
+            this.LB_TotalUsers.Location = new System.Drawing.Point(0, 0);
+            this.LB_TotalUsers.Name = "LB_TotalUsers";
+            this.LB_TotalUsers.Size = new System.Drawing.Size(61, 13);
+            this.LB_TotalUsers.TabIndex = 1;
+            this.LB_TotalUsers.Text = "Total Users";
             // 
             // PL_ManageUserHead
             // 
@@ -479,14 +487,6 @@
             this.LB_UserManagment.Size = new System.Drawing.Size(88, 13);
             this.LB_UserManagment.TabIndex = 29;
             this.LB_UserManagment.Text = "User Managment";
-            // 
-            // CB_AccountStatus
-            // 
-            this.CB_AccountStatus.FormattingEnabled = true;
-            this.CB_AccountStatus.Location = new System.Drawing.Point(547, 86);
-            this.CB_AccountStatus.Name = "CB_AccountStatus";
-            this.CB_AccountStatus.Size = new System.Drawing.Size(340, 21);
-            this.CB_AccountStatus.TabIndex = 4;
             // 
             // UC_ManageUsers
             // 
