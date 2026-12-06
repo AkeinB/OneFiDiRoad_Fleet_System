@@ -32,7 +32,7 @@
             this.LB_DisplayUserName = new System.Windows.Forms.Label();
             this.PL_UserDetails = new System.Windows.Forms.Panel();
             this.LB_UserDetails = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
+            this.DVG_UserList = new System.Windows.Forms.DataGridView();
             this.BTN_ClearUser = new System.Windows.Forms.Button();
             this.BTN_ResetPassword = new System.Windows.Forms.Button();
             this.BTN_RefreshUser = new System.Windows.Forms.Button();
@@ -74,7 +74,7 @@
             this.LB_UserManagment = new System.Windows.Forms.Label();
             this.PL_UserBar.SuspendLayout();
             this.PL_UserDetails.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.DGV_UserList)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DVG_UserList)).BeginInit();
             this.PL_AccessPermissons.SuspendLayout();
             this.PL_AccountInformation.SuspendLayout();
             this.PL_ActiveUsers.SuspendLayout();
@@ -106,22 +106,13 @@
             // PL_UserDetails
             // 
             this.PL_UserDetails.Controls.Add(this.LB_UserDetails);
-            this.PL_UserDetails.Controls.Add(this.dataGridView1);
+            this.PL_UserDetails.Controls.Add(this.DVG_UserList);
             this.PL_UserDetails.Location = new System.Drawing.Point(31, 1064);
             this.PL_UserDetails.Name = "PL_UserDetails";
-            this.PL_UserDetails.Size = new System.Drawing.Size(940, 518);
+            this.PL_UserDetails.Size = new System.Drawing.Size(940, 478);
             this.PL_UserDetails.TabIndex = 26;
             // 
             // LB_UserDetails
-            // 
-            this.LB_UserDetails.AutoSize = true;
-            this.LB_UserDetails.Location = new System.Drawing.Point(420, 10);
-            this.LB_UserDetails.Name = "LB_UserDetails";
-            this.LB_UserDetails.Size = new System.Drawing.Size(64, 13);
-            this.LB_UserDetails.TabIndex = 1;
-            this.LB_UserDetails.Text = "User Details";
-            // 
-            // dataGridView1
             // 
             this.LB_UserDetails.AutoSize = true;
             this.LB_UserDetails.Location = new System.Drawing.Point(416, 30);
@@ -130,14 +121,13 @@
             this.LB_UserDetails.TabIndex = 1;
             this.LB_UserDetails.Text = "User Details";
             // 
-            // DGV_UserList
+            // DVG_UserList
             // 
-            this.DGV_UserList.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.DGV_UserList.Location = new System.Drawing.Point(36, 80);
-            this.DGV_UserList.Name = "DGV_UserList";
-            this.DGV_UserList.Size = new System.Drawing.Size(815, 406);
-            this.DGV_UserList.TabIndex = 0;
-            this.DGV_UserList.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGV_UserList_CellClick);
+            this.DVG_UserList.Location = new System.Drawing.Point(30, 75);
+            this.DVG_UserList.Name = "DVG_UserList";
+            this.DVG_UserList.Size = new System.Drawing.Size(898, 374);
+            this.DVG_UserList.TabIndex = 2;
+            this.DVG_UserList.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DVG_UserList_CellClick);
             // 
             // BTN_ClearUser
             // 
@@ -148,6 +138,7 @@
             this.BTN_ClearUser.TabIndex = 25;
             this.BTN_ClearUser.Text = "Clear";
             this.BTN_ClearUser.UseVisualStyleBackColor = true;
+            this.BTN_ClearUser.Click += new System.EventHandler(this.BTN_ClearUser_Click);
             // 
             // BTN_ResetPassword
             // 
@@ -158,6 +149,7 @@
             this.BTN_ResetPassword.TabIndex = 24;
             this.BTN_ResetPassword.Text = "Reset Password";
             this.BTN_ResetPassword.UseVisualStyleBackColor = true;
+            this.BTN_ResetPassword.Click += new System.EventHandler(this.BTN_ResetPassword_Click);
             // 
             // BTN_RefreshUser
             // 
@@ -168,6 +160,7 @@
             this.BTN_RefreshUser.TabIndex = 23;
             this.BTN_RefreshUser.Text = "Refresh";
             this.BTN_RefreshUser.UseVisualStyleBackColor = true;
+            this.BTN_RefreshUser.Click += new System.EventHandler(this.BTN_RefreshUser_Click);
             // 
             // BTN_DeactivateUser
             // 
@@ -178,6 +171,7 @@
             this.BTN_DeactivateUser.TabIndex = 22;
             this.BTN_DeactivateUser.Text = "Deactivate User";
             this.BTN_DeactivateUser.UseVisualStyleBackColor = true;
+            this.BTN_DeactivateUser.Click += new System.EventHandler(this.BTN_DeactivateUser_Click);
             // 
             // BTN_UpdateUser
             // 
@@ -188,6 +182,7 @@
             this.BTN_UpdateUser.TabIndex = 21;
             this.BTN_UpdateUser.Text = "Update User";
             this.BTN_UpdateUser.UseVisualStyleBackColor = true;
+            this.BTN_UpdateUser.Click += new System.EventHandler(this.BTN_UpdateUser_Click);
             // 
             // BTN_ReactivateUser
             // 
@@ -198,6 +193,7 @@
             this.BTN_ReactivateUser.TabIndex = 20;
             this.BTN_ReactivateUser.Text = "Reactivate User";
             this.BTN_ReactivateUser.UseVisualStyleBackColor = true;
+            this.BTN_ReactivateUser.Click += new System.EventHandler(this.BTN_ReactivateUser_Click);
             // 
             // BTN_AddUser
             // 
@@ -208,6 +204,7 @@
             this.BTN_AddUser.TabIndex = 19;
             this.BTN_AddUser.Text = "+ Add User";
             this.BTN_AddUser.UseVisualStyleBackColor = true;
+            this.BTN_AddUser.Click += new System.EventHandler(this.BTN_AddUser_Click);
             // 
             // PL_AccessPermissons
             // 
@@ -518,13 +515,13 @@
             this.Controls.Add(this.PL_TotalUsers);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_ManageUsers";
-            this.Size = new System.Drawing.Size(1010, 1700);
+            this.Size = new System.Drawing.Size(1010, 1563);
             this.Load += new System.EventHandler(this.UC_ManageUsers_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
             this.PL_UserDetails.ResumeLayout(false);
             this.PL_UserDetails.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.DGV_UserList)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.DVG_UserList)).EndInit();
             this.PL_AccessPermissons.ResumeLayout(false);
             this.PL_AccessPermissons.PerformLayout();
             this.PL_AccountInformation.ResumeLayout(false);
@@ -547,7 +544,7 @@
         private System.Windows.Forms.Label LB_DisplayUserName;
         private System.Windows.Forms.Panel PL_UserDetails;
         private System.Windows.Forms.Label LB_UserDetails;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView DVG_UserList;
         private System.Windows.Forms.Button BTN_ClearUser;
         private System.Windows.Forms.Button BTN_ResetPassword;
         private System.Windows.Forms.Button BTN_RefreshUser;
@@ -574,6 +571,7 @@
         private System.Windows.Forms.TextBox TB_Email;
         private System.Windows.Forms.TextBox TB_Username;
         private System.Windows.Forms.TextBox TB_FirstName;
+
         private System.Windows.Forms.Panel PL_ActiveUsers;
         private System.Windows.Forms.Label LB_ActiveUsers;
         private System.Windows.Forms.Panel PL_InactiveUsers;
@@ -584,6 +582,7 @@
         private System.Windows.Forms.Label LB_InactiveUsersAmount;
         private System.Windows.Forms.Label LB_TotalUsersAmount;
         private System.Windows.Forms.Panel PL_ManageUserHead;
+
         private System.Windows.Forms.Label LB_UserAccountsandPermissions;
         private System.Windows.Forms.Label LB_UserManagment;
         private System.Windows.Forms.ComboBox CB_AccountStatus;

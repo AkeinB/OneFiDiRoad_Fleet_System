@@ -183,7 +183,7 @@ namespace OneFiDiRoad_Fleet_System
 
             // TRIP COUNT
 
-            LB_TripCount.Text = "Total Trips: 0";
+            //LB_TripCount.Text = "Total Trips: 0";
 
 
             // RESET SELECTED TRIP
@@ -572,22 +572,22 @@ namespace OneFiDiRoad_Fleet_System
 
                 // UPDATE TRIP COUNT
 
-                if (string.IsNullOrEmpty(searchText))
-                {
-                    LB_TripCount.Text =
-                        $"Total Trips: {trips.Count}";
-                }
-                else
-                {
-                    LB_TripCount.Text =
-                        $"Showing {trips.Count} Trip(s)";
-                }
+                //if (string.IsNullOrEmpty(searchText))
+                //{
+                //    LB_TripCount.Text =
+                //        $"Total Trips: {trips.Count}";
+                //}
+                //else
+                //{
+                //    LB_TripCount.Text =
+                //        $"Showing {trips.Count} Trip(s)";
+                //}
             }
             catch (Exception ex)
             {
                 DGV_Trips.DataSource = null;
 
-                LB_TripCount.Text = "Unable to load trips";
+                //LB_TripCount.Text = "Unable to load trips";
 
                 MessageBox.Show(
                     "Error loading trips:\n" +

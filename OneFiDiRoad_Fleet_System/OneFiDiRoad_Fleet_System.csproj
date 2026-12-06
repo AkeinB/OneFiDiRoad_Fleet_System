@@ -401,8 +401,7 @@
       <DependentUpon>OneFiDiRoad_Fleet_SystemDB.edmx</DependentUpon>
       <LastGenOutput>OneFiDiRoad_Fleet_SystemDB.cs</LastGenOutput>
     </Content>
-    <None Include="Resources\Icon-Drivers.png" />
-    <None Include="Resources\Icon-User1.png" />
+    <None Include="Resources\User-Icon.png" />
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
