@@ -54,17 +54,17 @@
             this.LB_Vehicle = new System.Windows.Forms.Label();
             this.LB_AssignmentInformation = new System.Windows.Forms.Label();
             this.panel4 = new System.Windows.Forms.Panel();
+            this.LB_EndedAssignmentsAmount = new System.Windows.Forms.Label();
             this.LB_EndedAssignments = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
+            this.LB_OpenAssignmentsAmount = new System.Windows.Forms.Label();
             this.LB_OpenAssignments = new System.Windows.Forms.Label();
             this.panel2 = new System.Windows.Forms.Panel();
+            this.LB_TotalAssignmentsAmount = new System.Windows.Forms.Label();
             this.LB_TotalAssignments = new System.Windows.Forms.Label();
             this.PL_AssignmentHead = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.LB_AssignmentsManagement = new System.Windows.Forms.Label();
-            this.LB_TotalAssignmentsAmount = new System.Windows.Forms.Label();
-            this.LB_OpenAssignmentsAmount = new System.Windows.Forms.Label();
-            this.LB_EndedAssignmentsAmount = new System.Windows.Forms.Label();
             this.PL_UserBar.SuspendLayout();
             this.panel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DGV_Assignments)).BeginInit();
@@ -150,7 +150,7 @@
             this.DGV_Assignments.ReadOnly = true;
             this.DGV_Assignments.RowHeadersVisible = false;
             this.DGV_Assignments.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DGV_Assignments.Size = new System.Drawing.Size(835, 189);
+            this.DGV_Assignments.Size = new System.Drawing.Size(904, 200);
             this.DGV_Assignments.TabIndex = 1;
             this.DGV_Assignments.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGV_Assignments_CellClick);
             this.DGV_Assignments.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.DGV_Assignments_CellFormatting);
@@ -381,6 +381,15 @@
             this.panel4.Size = new System.Drawing.Size(305, 66);
             this.panel4.TabIndex = 29;
             // 
+            // LB_EndedAssignmentsAmount
+            // 
+            this.LB_EndedAssignmentsAmount.AutoSize = true;
+            this.LB_EndedAssignmentsAmount.Location = new System.Drawing.Point(20, 27);
+            this.LB_EndedAssignmentsAmount.Name = "LB_EndedAssignmentsAmount";
+            this.LB_EndedAssignmentsAmount.Size = new System.Drawing.Size(13, 13);
+            this.LB_EndedAssignmentsAmount.TabIndex = 5;
+            this.LB_EndedAssignmentsAmount.Text = "0";
+            // 
             // LB_EndedAssignments
             // 
             this.LB_EndedAssignments.AutoSize = true;
@@ -399,6 +408,15 @@
             this.panel3.Size = new System.Drawing.Size(305, 66);
             this.panel3.TabIndex = 30;
             // 
+            // LB_OpenAssignmentsAmount
+            // 
+            this.LB_OpenAssignmentsAmount.AutoSize = true;
+            this.LB_OpenAssignmentsAmount.Location = new System.Drawing.Point(20, 27);
+            this.LB_OpenAssignmentsAmount.Name = "LB_OpenAssignmentsAmount";
+            this.LB_OpenAssignmentsAmount.Size = new System.Drawing.Size(13, 13);
+            this.LB_OpenAssignmentsAmount.TabIndex = 6;
+            this.LB_OpenAssignmentsAmount.Text = "0";
+            // 
             // LB_OpenAssignments
             // 
             this.LB_OpenAssignments.AutoSize = true;
@@ -416,6 +434,15 @@
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(305, 66);
             this.panel2.TabIndex = 28;
+            // 
+            // LB_TotalAssignmentsAmount
+            // 
+            this.LB_TotalAssignmentsAmount.AutoSize = true;
+            this.LB_TotalAssignmentsAmount.Location = new System.Drawing.Point(20, 27);
+            this.LB_TotalAssignmentsAmount.Name = "LB_TotalAssignmentsAmount";
+            this.LB_TotalAssignmentsAmount.Size = new System.Drawing.Size(13, 13);
+            this.LB_TotalAssignmentsAmount.TabIndex = 4;
+            this.LB_TotalAssignmentsAmount.Text = "0";
             // 
             // LB_TotalAssignments
             // 
@@ -452,33 +479,6 @@
             this.LB_AssignmentsManagement.Size = new System.Drawing.Size(131, 13);
             this.LB_AssignmentsManagement.TabIndex = 33;
             this.LB_AssignmentsManagement.Text = "Assignments Management";
-            // 
-            // LB_TotalAssignmentsAmount
-            // 
-            this.LB_TotalAssignmentsAmount.AutoSize = true;
-            this.LB_TotalAssignmentsAmount.Location = new System.Drawing.Point(20, 27);
-            this.LB_TotalAssignmentsAmount.Name = "LB_TotalAssignmentsAmount";
-            this.LB_TotalAssignmentsAmount.Size = new System.Drawing.Size(13, 13);
-            this.LB_TotalAssignmentsAmount.TabIndex = 4;
-            this.LB_TotalAssignmentsAmount.Text = "0";
-            // 
-            // LB_OpenAssignmentsAmount
-            // 
-            this.LB_OpenAssignmentsAmount.AutoSize = true;
-            this.LB_OpenAssignmentsAmount.Location = new System.Drawing.Point(20, 27);
-            this.LB_OpenAssignmentsAmount.Name = "LB_OpenAssignmentsAmount";
-            this.LB_OpenAssignmentsAmount.Size = new System.Drawing.Size(13, 13);
-            this.LB_OpenAssignmentsAmount.TabIndex = 6;
-            this.LB_OpenAssignmentsAmount.Text = "0";
-            // 
-            // LB_EndedAssignmentsAmount
-            // 
-            this.LB_EndedAssignmentsAmount.AutoSize = true;
-            this.LB_EndedAssignmentsAmount.Location = new System.Drawing.Point(20, 27);
-            this.LB_EndedAssignmentsAmount.Name = "LB_EndedAssignmentsAmount";
-            this.LB_EndedAssignmentsAmount.Size = new System.Drawing.Size(13, 13);
-            this.LB_EndedAssignmentsAmount.TabIndex = 5;
-            this.LB_EndedAssignmentsAmount.Text = "0";
             // 
             // UC_Assignments
             // 

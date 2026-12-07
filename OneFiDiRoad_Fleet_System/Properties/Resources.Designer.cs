@@ -63,9 +63,59 @@ namespace OneFiDiRoad_Fleet_System.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap User_Icon {
+        internal static System.Drawing.Bitmap Icon_car0001 {
             get {
-                object obj = ResourceManager.GetObject("User-Icon", resourceCulture);
+                object obj = ResourceManager.GetObject("Icon-car0001", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Icon_driver20001 {
+            get {
+                object obj = ResourceManager.GetObject("Icon-driver20001", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Icon_Fuel20001 {
+            get {
+                object obj = ResourceManager.GetObject("Icon-Fuel20001", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Icon_Service0001 {
+            get {
+                object obj = ResourceManager.GetObject("Icon-Service0001", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Icon_trip0001 {
+            get {
+                object obj = ResourceManager.GetObject("Icon-trip0001", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Icon_User {
+            get {
+                object obj = ResourceManager.GetObject("Icon-User", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

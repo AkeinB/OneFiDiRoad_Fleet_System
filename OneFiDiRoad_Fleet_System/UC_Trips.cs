@@ -49,6 +49,7 @@ namespace OneFiDiRoad_Fleet_System
             Theme.ApplyTheme(this);
 
             Theme.StyleDataGridView(DGV_Trips);
+            PanelBorderStyle();
 
             this.BackColor =
                 Theme.ColorTheme.SecondaryBackground2;
@@ -2347,5 +2348,15 @@ private void NUD_EndOdometerKm_ValueChanged(
                     current.EndOdometerKm;
         }
 
+        private void PanelBorderStyle()
+        {
+            Theme.StylePanelBorders(panel1);
+            Theme.StylePanelBorders(panel2);
+            Theme.StylePanelBorders(panel3);
+            Theme.StylePanelBorders(panel4);
+            Theme.StylePanelBorders(panel5);
+            Theme.StylePanelBorders(panel6);
+
+        }
     }
 }

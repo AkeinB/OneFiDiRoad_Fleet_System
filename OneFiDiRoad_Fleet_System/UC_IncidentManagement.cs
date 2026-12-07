@@ -22,7 +22,7 @@ namespace OneFiDiRoad_Fleet_System
 
             Theme.ApplyTheme(this);
             Theme.StyleDataGridView(DGV_Incidents);
-
+            PanelBorderStyle();
             this.BackColor = Theme.ColorTheme.SecondaryBackground2;
         }
 
@@ -482,6 +482,16 @@ namespace OneFiDiRoad_Fleet_System
             LB_ReportedIncidentsAmounts.Text = OneFiDiRoad.Incidents.Count(i => i.Status == "Reported").ToString();
         }
 
-        
+        private void PanelBorderStyle()
+        {
+            Theme.StylePanelBorders(PL_IncidentHead);
+            Theme.StylePanelBorders(panel2);
+            Theme.StylePanelBorders(PL_IncidentInfo);
+            Theme.StylePanelBorders(PL_IncidentDetails);
+            Theme.StylePanelBorders(PL_ReportedIncidents);
+            Theme.StylePanelBorders(PL_TotalIncidents);
+            Theme.StylePanelBorders(PL_Resolved);
+
+        }
     }
 }
