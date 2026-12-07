@@ -41,18 +41,18 @@
             this.LB_Incidents = new System.Windows.Forms.Label();
             this.LB_AccountInfo = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.PB_Logo = new System.Windows.Forms.PictureBox();
             this.PL_MainContent = new System.Windows.Forms.Panel();
             this.PL_UserBar = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.LB_DisplayUserRoles = new System.Windows.Forms.Label();
-            this.PB_DisplayUserIcon = new System.Windows.Forms.PictureBox();
             this.LB_DisplayUserName = new System.Windows.Forms.Label();
+            this.PB_DisplayUserIcon = new System.Windows.Forms.PictureBox();
+            this.PB_Logo = new System.Windows.Forms.PictureBox();
             this.TLP_Navigation.SuspendLayout();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PB_Logo)).BeginInit();
             this.PL_UserBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PB_DisplayUserIcon)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.PB_Logo)).BeginInit();
             this.SuspendLayout();
             // 
             // TLP_Navigation
@@ -232,26 +232,20 @@
             this.panel1.Size = new System.Drawing.Size(222, 155);
             this.panel1.TabIndex = 11;
             // 
-            // PB_Logo
-            // 
-            this.PB_Logo.Location = new System.Drawing.Point(38, 19);
-            this.PB_Logo.Name = "PB_Logo";
-            this.PB_Logo.Size = new System.Drawing.Size(138, 109);
-            this.PB_Logo.TabIndex = 0;
-            this.PB_Logo.TabStop = false;
-            // 
             // PL_MainContent
             // 
             this.PL_MainContent.AutoScroll = true;
             this.PL_MainContent.BackColor = System.Drawing.SystemColors.ActiveBorder;
+            this.PL_MainContent.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PL_MainContent.Dock = System.Windows.Forms.DockStyle.Fill;
             this.PL_MainContent.Location = new System.Drawing.Point(228, 0);
             this.PL_MainContent.Name = "PL_MainContent";
-            this.PL_MainContent.Size = new System.Drawing.Size(1036, 681);
+            this.PL_MainContent.Size = new System.Drawing.Size(1056, 681);
             this.PL_MainContent.TabIndex = 1;
             // 
             // PL_UserBar
             // 
+            this.PL_UserBar.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.PL_UserBar.Controls.Add(this.label1);
             this.PL_UserBar.Controls.Add(this.LB_DisplayUserRoles);
             this.PL_UserBar.Controls.Add(this.PB_DisplayUserIcon);
@@ -259,7 +253,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(228, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(1036, 111);
+            this.PL_UserBar.Size = new System.Drawing.Size(1056, 103);
             this.PL_UserBar.TabIndex = 2;
             // 
             // label1
@@ -282,16 +276,6 @@
             this.LB_DisplayUserRoles.TabIndex = 5;
             this.LB_DisplayUserRoles.Text = "Display User Role";
             // 
-            // PB_DisplayUserIcon
-            // 
-            this.PB_DisplayUserIcon.Image = global::OneFiDiRoad_Fleet_System.Properties.Resources.Icon_User;
-            this.PB_DisplayUserIcon.Location = new System.Drawing.Point(721, 12);
-            this.PB_DisplayUserIcon.Name = "PB_DisplayUserIcon";
-            this.PB_DisplayUserIcon.Size = new System.Drawing.Size(105, 81);
-            this.PB_DisplayUserIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.PB_DisplayUserIcon.TabIndex = 3;
-            this.PB_DisplayUserIcon.TabStop = false;
-            // 
             // LB_DisplayUserName
             // 
             this.LB_DisplayUserName.AutoSize = true;
@@ -302,12 +286,30 @@
             this.LB_DisplayUserName.TabIndex = 4;
             this.LB_DisplayUserName.Text = "Display User Name";
             // 
+            // PB_DisplayUserIcon
+            // 
+            this.PB_DisplayUserIcon.Image = global::OneFiDiRoad_Fleet_System.Properties.Resources.Icon_User;
+            this.PB_DisplayUserIcon.Location = new System.Drawing.Point(721, 12);
+            this.PB_DisplayUserIcon.Name = "PB_DisplayUserIcon";
+            this.PB_DisplayUserIcon.Size = new System.Drawing.Size(105, 81);
+            this.PB_DisplayUserIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.PB_DisplayUserIcon.TabIndex = 3;
+            this.PB_DisplayUserIcon.TabStop = false;
+            // 
+            // PB_Logo
+            // 
+            this.PB_Logo.Location = new System.Drawing.Point(38, 19);
+            this.PB_Logo.Name = "PB_Logo";
+            this.PB_Logo.Size = new System.Drawing.Size(138, 109);
+            this.PB_Logo.TabIndex = 0;
+            this.PB_Logo.TabStop = false;
+            // 
             // MainWindow
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
-            this.ClientSize = new System.Drawing.Size(1264, 681);
+            this.ClientSize = new System.Drawing.Size(1284, 681);
             this.Controls.Add(this.PL_UserBar);
             this.Controls.Add(this.PL_MainContent);
             this.Controls.Add(this.TLP_Navigation);
@@ -318,10 +320,10 @@
             this.TLP_Navigation.ResumeLayout(false);
             this.TLP_Navigation.PerformLayout();
             this.panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.PB_Logo)).EndInit();
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PB_DisplayUserIcon)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.PB_Logo)).EndInit();
             this.ResumeLayout(false);
 
         }

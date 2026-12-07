@@ -36,6 +36,7 @@
             this.TB_Search = new System.Windows.Forms.TextBox();
             this.DGV_Vehicles = new System.Windows.Forms.DataGridView();
             this.PL_VehicleDetails = new System.Windows.Forms.Panel();
+            this.LB_VehicleDetails = new System.Windows.Forms.Label();
             this.CB_VehicleCategory = new System.Windows.Forms.ComboBox();
             this.DTP_InsuranceExpiryDate = new System.Windows.Forms.DateTimePicker();
             this.BTN_ReactivateVehicle = new System.Windows.Forms.Button();
@@ -65,7 +66,6 @@
             this.TB_VINNumber = new System.Windows.Forms.TextBox();
             this.PL_VehicleHead = new System.Windows.Forms.Panel();
             this.label_VehicleManagement = new System.Windows.Forms.Label();
-            this.LB_VehicleDetails = new System.Windows.Forms.Label();
             this.PL_UserBar.SuspendLayout();
             this.panel3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DGV_Vehicles)).BeginInit();
@@ -81,7 +81,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(0, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(1010, 118);
+            this.PL_UserBar.Size = new System.Drawing.Size(1025, 118);
             this.PL_UserBar.TabIndex = 8;
             this.PL_UserBar.Visible = false;
             // 
@@ -189,6 +189,15 @@
             this.PL_VehicleDetails.Name = "PL_VehicleDetails";
             this.PL_VehicleDetails.Size = new System.Drawing.Size(940, 587);
             this.PL_VehicleDetails.TabIndex = 10;
+            // 
+            // LB_VehicleDetails
+            // 
+            this.LB_VehicleDetails.AutoSize = true;
+            this.LB_VehicleDetails.Location = new System.Drawing.Point(27, 10);
+            this.LB_VehicleDetails.Name = "LB_VehicleDetails";
+            this.LB_VehicleDetails.Size = new System.Drawing.Size(77, 13);
+            this.LB_VehicleDetails.TabIndex = 44;
+            this.LB_VehicleDetails.Text = "Vehicle Details";
             // 
             // CB_VehicleCategory
             // 
@@ -502,15 +511,6 @@
             this.label_VehicleManagement.TabIndex = 0;
             this.label_VehicleManagement.Text = "Vehicle Management";
             // 
-            // LB_VehicleDetails
-            // 
-            this.LB_VehicleDetails.AutoSize = true;
-            this.LB_VehicleDetails.Location = new System.Drawing.Point(27, 10);
-            this.LB_VehicleDetails.Name = "LB_VehicleDetails";
-            this.LB_VehicleDetails.Size = new System.Drawing.Size(77, 13);
-            this.LB_VehicleDetails.TabIndex = 44;
-            this.LB_VehicleDetails.Text = "Vehicle Details";
-            // 
             // UC_Vehicles
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -520,7 +520,7 @@
             this.Controls.Add(this.PL_VehicleHead);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_Vehicles";
-            this.Size = new System.Drawing.Size(1010, 1250);
+            this.Size = new System.Drawing.Size(1025, 1250);
             this.Load += new System.EventHandler(this.UC_Vehicles_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();

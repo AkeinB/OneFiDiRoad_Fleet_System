@@ -77,7 +77,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(0, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(1010, 140);
+            this.PL_UserBar.Size = new System.Drawing.Size(1025, 140);
             this.PL_UserBar.TabIndex = 8;
             this.PL_UserBar.Visible = false;
             // 
@@ -385,7 +385,7 @@
             this.Controls.Add(this.PL_ServiceDetails);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_ServiceShedule";
-            this.Size = new System.Drawing.Size(1010, 1029);
+            this.Size = new System.Drawing.Size(1025, 1029);
             this.Load += new System.EventHandler(this.UC_ServiceShedule_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
