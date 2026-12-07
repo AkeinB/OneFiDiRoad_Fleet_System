@@ -24,6 +24,7 @@ namespace OneFiDiRoad_Fleet_System
 
             Theme.ApplyTheme(this);
             Theme.StyleDataGridView(DGV_Vehicles);
+            PanelBorderStyle();
             this.BackColor = Theme.ColorTheme.SecondaryBackground2;
 
             InitializeVehicleControls();
@@ -628,6 +629,15 @@ namespace OneFiDiRoad_Fleet_System
             BTN_Clear.Enabled = true;
             BTN_Refresh.Enabled = true;
         }
+
+        private void PanelBorderStyle()
+        {
+            Theme.StylePanelBorders(PL_VehicleHead);
+            Theme.StylePanelBorders(PL_VehicleDetails);
+            Theme.StylePanelBorders(PL_UserBar);
+            Theme.StylePanelBorders(panel3);
+        }
+
 
 
         //private void DGV_Vehicles_CellFormatting(

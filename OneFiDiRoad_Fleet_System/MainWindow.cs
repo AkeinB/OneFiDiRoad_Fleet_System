@@ -25,15 +25,7 @@ namespace OneFiDiRoad_Fleet_System
         public Label FuelLabel => LB_Fuel;
         public Label ServiceScheduleLabel => LB_ServiceSchedule;
 
-
-        [DllImport("dwmapi.dll")]
-        private static extern int DwmSetWindowAttribute(
-        IntPtr hwnd,
-        int attr,
-        ref int attrValue,
-        int attrSize);
-
-        private const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
+       
 
         public MainWindow(Login loginForm, User userinfo)
         {
@@ -42,6 +34,7 @@ namespace OneFiDiRoad_Fleet_System
             OneFiDiRoad = new ONE_FI_DI_ROAD_DBEntities();
             ShowScreen(new HomeScreen1(this), LB_Home);
             Theme.ApplyTheme(this);
+            Theme.EnableDarkTitleBar(this);
             _loginForm = loginForm;
             _userinfo = userinfo;
 
@@ -97,8 +90,8 @@ namespace OneFiDiRoad_Fleet_System
             LB_Incidents.MouseLeave += (E, S) => Utils.RestoreLabel(LB_Incidents);
 
             //
-            LB_Reports.MouseEnter += (e, s) => Utils.HighlightLabel(LB_Reports);
-            LB_Reports.MouseLeave += (e, s) => Utils.RestoreLabel(LB_Reports);
+            LB_AccountInfo.MouseEnter += (e, s) => Utils.HighlightLabel(LB_AccountInfo);
+            LB_AccountInfo.MouseLeave += (e, s) => Utils.RestoreLabel(LB_AccountInfo);
 
             //
             LB_ManageUsers.MouseEnter += (e, s) => Utils.HighlightLabel(LB_ManageUsers);
@@ -113,9 +106,9 @@ namespace OneFiDiRoad_Fleet_System
             LB_DisplayUserName.Text = _userinfo.FirstName + " " + _userinfo.LastName;
             LB_DisplayUserRoles.Text = _userinfo.Role;
 
-            LB_Reports.Visible = false;
-            TLP_Navigation.RowStyles[10].SizeType = SizeType.Absolute;
-            TLP_Navigation.RowStyles[10].Height = 0;
+            //LB_AccountInfo.Visible = false;
+            //TLP_Navigation.RowStyles[10].SizeType = SizeType.Absolute;
+            //TLP_Navigation.RowStyles[10].Height = 0;
 
             if (_userinfo.Role == "Staff")
             {
@@ -225,7 +218,7 @@ namespace OneFiDiRoad_Fleet_System
 
         private void LB_Reports_Click(object sender, EventArgs e)
         {
-            ShowScreen(new UC_Reports(), LB_Reports);
+            ShowScreen(new UC_AccountInformation(_userinfo), LB_AccountInfo);
             
         }
 
@@ -272,17 +265,6 @@ namespace OneFiDiRoad_Fleet_System
             
 
         }
-        //protected override void OnHandleCreated(EventArgs e)
-        //{
-        //    base.OnHandleCreated(e);
-
-        //    int useDarkMode = 1;
-
-        //    DwmSetWindowAttribute(
-        //        this.Handle,
-        //        DWMWA_USE_IMMERSIVE_DARK_MODE,
-        //        ref useDarkMode,
-        //        sizeof(int));
-        //}
+        
     }
 }

@@ -18,8 +18,8 @@ namespace OneFiDiRoad_Fleet_System
         {
             InitializeComponent();
             OneFiDiRoad = new ONE_FI_DI_ROAD_DBEntities();
-            //Theme.ApplyTheme(this);
-
+            Theme.ApplyTheme(this);
+            this.BackColor = Theme.ColorTheme.SecondaryBackground2;
         }
 
         private void BTN_Login_Click(object sender, EventArgs e)

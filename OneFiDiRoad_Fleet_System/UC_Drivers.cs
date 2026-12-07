@@ -31,6 +31,7 @@ namespace OneFiDiRoad_Fleet_System
 
             Theme.ApplyTheme(this);
             Theme.StyleDataGridView(DGV_Drivers);
+            PanelBorderStyle();
 
             this.BackColor =
                 Theme.ColorTheme.SecondaryBackground2;
@@ -1307,5 +1308,13 @@ namespace OneFiDiRoad_Fleet_System
             SearchDrivers(TB_Search.Text);
         }
 
+        private void PanelBorderStyle()
+        {
+            Theme.StylePanelBorders(PL_DriversHead);
+            Theme.StylePanelBorders(panel1);
+            Theme.StylePanelBorders(panel2);
+            Theme.StylePanelBorders(panel3);
+            Theme.StylePanelBorders(panel4);
+        }
     }
 }

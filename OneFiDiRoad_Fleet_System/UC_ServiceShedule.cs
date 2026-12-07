@@ -22,6 +22,7 @@ namespace OneFiDiRoad_Fleet_System
 
             Theme.ApplyTheme(this);
             Theme.StyleDataGridView(DGV_ServiceSchedule);
+            PanelBorderStyle();
 
             this.BackColor = Theme.ColorTheme.SecondaryBackground2;
         }
@@ -348,6 +349,17 @@ namespace OneFiDiRoad_Fleet_System
             LB_DueForServiceAmount.Text = OneFiDiRoad.ServiceSchedules
                 .Where(s => s.NextServiceDate >= DateTime.Today)
                 .Count().ToString();
+        }
+
+        private void PanelBorderStyle()
+        {
+            Theme.StylePanelBorders(PL_ScheduleHead);
+            Theme.StylePanelBorders(PL_DueForService);
+            Theme.StylePanelBorders(PL_ScheduledServices);
+            Theme.StylePanelBorders(PL_ServiceDetails);
+            Theme.StylePanelBorders(PL_MaintenanceInfo);
+           
+
         }
     }
 }

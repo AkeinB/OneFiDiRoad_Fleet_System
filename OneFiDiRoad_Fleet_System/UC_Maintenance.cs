@@ -23,6 +23,7 @@ namespace OneFiDiRoad_Fleet_System
 
             Theme.ApplyTheme(this);
             Theme.StyleDataGridView(DGV_Maintenance);
+            PanelBorderStyle();
             this.BackColor = Theme.ColorTheme.SecondaryBackground2;
         }
         // form loader 
@@ -393,6 +394,15 @@ namespace OneFiDiRoad_Fleet_System
             LB_ServiceRecordsAmount.Text = OneFiDiRoad.Maintenances.Count().ToString();
         }
 
+        private void PanelBorderStyle()
+        {
+            Theme.StylePanelBorders(PL_MaintenanceHead);
+            Theme.StylePanelBorders(PL_MaintenanceInfo);
+            Theme.StylePanelBorders(PL_ServiceDetails);
+            Theme.StylePanelBorders(PL_ServiceRecords);
+            Theme.StylePanelBorders(PL_TotalCost);
+            Theme.StylePanelBorders(PL_VehiclesServiced);
 
+        }
     }
 }

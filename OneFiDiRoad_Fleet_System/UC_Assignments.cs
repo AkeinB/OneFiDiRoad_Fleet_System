@@ -31,7 +31,7 @@ namespace OneFiDiRoad_Fleet_System
 
             // Apply shared application theme
             Theme.ApplyTheme(this);
-
+            PanelBorderStyle();
             Theme.StyleDataGridView(DGV_Assignments);
 
             this.BackColor =
@@ -1996,5 +1996,15 @@ namespace OneFiDiRoad_Fleet_System
             RefreshAssignments();
         }
 
+        private void PanelBorderStyle()
+        {
+            Theme.StylePanelBorders(PL_AssignmentHead);
+            Theme.StylePanelBorders(panel1);
+            Theme.StylePanelBorders(panel2);
+            Theme.StylePanelBorders(panel3);
+            Theme.StylePanelBorders(panel5);
+            Theme.StylePanelBorders(panel6);
+
+        }
     }
 }

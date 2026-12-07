@@ -227,6 +227,12 @@
     <Compile Include="Trip.cs">
       <DependentUpon>OneFiDiRoad_Fleet_SystemDB.tt</DependentUpon>
     </Compile>
+    <Compile Include="UC_AccountInformation.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="UC_AccountInformation.Designer.cs">
+      <DependentUpon>UC_AccountInformation.cs</DependentUpon>
+    </Compile>
     <Compile Include="UC_Assignments.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -401,7 +407,12 @@
       <DependentUpon>OneFiDiRoad_Fleet_SystemDB.edmx</DependentUpon>
       <LastGenOutput>OneFiDiRoad_Fleet_SystemDB.cs</LastGenOutput>
     </Content>
-    <None Include="Resources\User-Icon.png" />
+    <None Include="Resources\Icon-car0001.png" />
+    <None Include="Resources\Icon-trip0001.png" />
+    <None Include="Resources\Icon-driver20001.png" />
+    <None Include="Resources\Icon-Fuel20001.png" />
+    <None Include="Resources\Icon-Service0001.png" />
+    <None Include="Resources\Icon-User.png" />
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

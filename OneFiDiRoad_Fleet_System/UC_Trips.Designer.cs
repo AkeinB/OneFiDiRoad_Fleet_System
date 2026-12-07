@@ -32,9 +32,6 @@
             this.LB_DisplayUserName = new System.Windows.Forms.Label();
             this.LB_TripsManagement = new System.Windows.Forms.Label();
             this.LB_Recordvehiclejourneys = new System.Windows.Forms.Label();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.panel3 = new System.Windows.Forms.Panel();
             this.panel4 = new System.Windows.Forms.Panel();
             this.TB_Purpose = new System.Windows.Forms.TextBox();
             this.TB_Destination = new System.Windows.Forms.TextBox();
@@ -65,6 +62,12 @@
             this.DGV_Trips = new System.Windows.Forms.DataGridView();
             this.TB_Search = new System.Windows.Forms.TextBox();
             this.LB_TripCount = new System.Windows.Forms.Label();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
             this.PL_UserBar.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel5.SuspendLayout();
@@ -72,6 +75,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.NUD_StartOdometerKm)).BeginInit();
             this.panel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DGV_Trips)).BeginInit();
+            this.panel1.SuspendLayout();
+            this.panel2.SuspendLayout();
+            this.panel3.SuspendLayout();
             this.SuspendLayout();
             // 
             // PL_UserBar
@@ -97,41 +103,22 @@
             // LB_TripsManagement
             // 
             this.LB_TripsManagement.AutoSize = true;
-            this.LB_TripsManagement.Location = new System.Drawing.Point(43, 153);
+            this.LB_TripsManagement.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LB_TripsManagement.Location = new System.Drawing.Point(43, 139);
             this.LB_TripsManagement.Name = "LB_TripsManagement";
-            this.LB_TripsManagement.Size = new System.Drawing.Size(95, 13);
+            this.LB_TripsManagement.Size = new System.Drawing.Size(120, 16);
             this.LB_TripsManagement.TabIndex = 9;
             this.LB_TripsManagement.Text = "Trips Management";
             // 
             // LB_Recordvehiclejourneys
             // 
             this.LB_Recordvehiclejourneys.AutoSize = true;
-            this.LB_Recordvehiclejourneys.Location = new System.Drawing.Point(43, 175);
+            this.LB_Recordvehiclejourneys.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LB_Recordvehiclejourneys.Location = new System.Drawing.Point(68, 164);
             this.LB_Recordvehiclejourneys.Name = "LB_Recordvehiclejourneys";
-            this.LB_Recordvehiclejourneys.Size = new System.Drawing.Size(258, 13);
+            this.LB_Recordvehiclejourneys.Size = new System.Drawing.Size(322, 16);
             this.LB_Recordvehiclejourneys.TabIndex = 10;
             this.LB_Recordvehiclejourneys.Text = "Record vehicle journeys and track distance travelled.";
-            // 
-            // panel1
-            // 
-            this.panel1.Location = new System.Drawing.Point(46, 206);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(243, 92);
-            this.panel1.TabIndex = 11;
-            // 
-            // panel2
-            // 
-            this.panel2.Location = new System.Drawing.Point(731, 206);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(243, 92);
-            this.panel2.TabIndex = 12;
-            // 
-            // panel3
-            // 
-            this.panel3.Location = new System.Drawing.Point(367, 206);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(243, 92);
-            this.panel3.TabIndex = 12;
             // 
             // panel4
             // 
@@ -457,10 +444,64 @@
             this.LB_TripCount.TabIndex = 0;
             this.LB_TripCount.Text = "Total Trip: 0";
             // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.label1);
+            this.panel1.Location = new System.Drawing.Point(48, 195);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(271, 90);
+            this.panel1.TabIndex = 33;
+            // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.label3);
+            this.panel2.Location = new System.Drawing.Point(706, 195);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(268, 90);
+            this.panel2.TabIndex = 34;
+            // 
+            // panel3
+            // 
+            this.panel3.Controls.Add(this.label2);
+            this.panel3.Location = new System.Drawing.Point(383, 195);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(268, 90);
+            this.panel3.TabIndex = 34;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(3, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(35, 13);
+            this.label1.TabIndex = 0;
+            this.label1.Text = "label1";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(3, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(35, 13);
+            this.label2.TabIndex = 1;
+            this.label2.Text = "label2";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(3, 0);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(35, 13);
+            this.label3.TabIndex = 2;
+            this.label3.Text = "label3";
+            // 
             // UC_Trips
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.panel2);
+            this.Controls.Add(this.panel3);
+            this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel6);
             this.Controls.Add(this.BTN_UpdateTrip);
             this.Controls.Add(this.BTN_Clear);
@@ -468,9 +509,6 @@
             this.Controls.Add(this.BTN_AddTrip);
             this.Controls.Add(this.panel5);
             this.Controls.Add(this.panel4);
-            this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panel3);
-            this.Controls.Add(this.panel1);
             this.Controls.Add(this.LB_Recordvehiclejourneys);
             this.Controls.Add(this.LB_TripsManagement);
             this.Controls.Add(this.PL_UserBar);
@@ -488,6 +526,12 @@
             this.panel6.ResumeLayout(false);
             this.panel6.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DGV_Trips)).EndInit();
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
+            this.panel3.ResumeLayout(false);
+            this.panel3.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -499,9 +543,6 @@
         private System.Windows.Forms.Label LB_DisplayUserName;
         private System.Windows.Forms.Label LB_TripsManagement;
         private System.Windows.Forms.Label LB_Recordvehiclejourneys;
-        private System.Windows.Forms.Panel panel1;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Label LB_TripInformation;
         private System.Windows.Forms.TextBox TB_Destination;
@@ -532,5 +573,11 @@
         private System.Windows.Forms.TextBox TB_Search;
         private System.Windows.Forms.TextBox TB_DistanceKm;
         private System.Windows.Forms.Label LB_TripCount;
+        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Panel panel3;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label2;
     }
 }

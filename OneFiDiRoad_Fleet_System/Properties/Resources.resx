@@ -118,7 +118,22 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="User-Icon" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\User-Icon.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Icon-trip0001" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Icon-trip0001.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Icon-driver20001" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Icon-driver20001.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Icon-User" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Icon-User.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Icon-Fuel20001" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Icon-Fuel20001.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Icon-Service0001" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Icon-Service0001.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Icon-car0001" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Icon-car0001.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

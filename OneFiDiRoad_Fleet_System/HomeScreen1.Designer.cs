@@ -28,19 +28,17 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(HomeScreen1));
             this.GB_VehiclesDueForService = new System.Windows.Forms.GroupBox();
-            this.PB_ServiceDue = new System.Windows.Forms.PictureBox();
             this.TLP_ServiceDue = new System.Windows.Forms.TableLayoutPanel();
             this.LB_VehicleServiceAmount = new System.Windows.Forms.Label();
             this.LB_TitleServiceDue = new System.Windows.Forms.Label();
             this.GB_FuelCostThisMonth = new System.Windows.Forms.GroupBox();
-            this.PB_FuelCost = new System.Windows.Forms.PictureBox();
             this.TLP_FuelCostMonth = new System.Windows.Forms.TableLayoutPanel();
             this.LB_JMD = new System.Windows.Forms.Label();
             this.LB_Cost = new System.Windows.Forms.Label();
             this.LB_TitleFuelCostMonth = new System.Windows.Forms.Label();
             this.GB_TripsThisMonth = new System.Windows.Forms.GroupBox();
-            this.PB_Trips = new System.Windows.Forms.PictureBox();
             this.TLP_TripsMonth = new System.Windows.Forms.TableLayoutPanel();
             this.LB_MonthAmount = new System.Windows.Forms.Label();
             this.LB_Month = new System.Windows.Forms.Label();
@@ -52,8 +50,6 @@
             this.LB_TotalDrivers = new System.Windows.Forms.Label();
             this.LB_AvailableDrivers = new System.Windows.Forms.Label();
             this.LB_TitleDrivers = new System.Windows.Forms.Label();
-            this.PB_Drivers = new System.Windows.Forms.PictureBox();
-            this.PB_Vehicles = new System.Windows.Forms.PictureBox();
             this.TLP_Vehicles = new System.Windows.Forms.TableLayoutPanel();
             this.LB_AvailableVehicleAmount = new System.Windows.Forms.Label();
             this.LB_TotalVehicles = new System.Windows.Forms.Label();
@@ -63,22 +59,27 @@
             this.PL_UserBar = new System.Windows.Forms.Panel();
             this.LB_DisplayUserName = new System.Windows.Forms.Label();
             this.GB_Vehicles = new System.Windows.Forms.GroupBox();
+            this.PB_Vehicles = new System.Windows.Forms.PictureBox();
+            this.PB_ServiceDue = new System.Windows.Forms.PictureBox();
+            this.PB_FuelCost = new System.Windows.Forms.PictureBox();
+            this.PB_Trips = new System.Windows.Forms.PictureBox();
+            this.PB_Drivers = new System.Windows.Forms.PictureBox();
             this.GB_VehiclesDueForService.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PB_ServiceDue)).BeginInit();
             this.TLP_ServiceDue.SuspendLayout();
             this.GB_FuelCostThisMonth.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PB_FuelCost)).BeginInit();
             this.TLP_FuelCostMonth.SuspendLayout();
             this.GB_TripsThisMonth.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PB_Trips)).BeginInit();
             this.TLP_TripsMonth.SuspendLayout();
             this.GB_Drivers.SuspendLayout();
             this.TLP_Drivers.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PB_Drivers)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.PB_Vehicles)).BeginInit();
             this.TLP_Vehicles.SuspendLayout();
             this.PL_UserBar.SuspendLayout();
             this.GB_Vehicles.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.PB_Vehicles)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.PB_ServiceDue)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.PB_FuelCost)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.PB_Trips)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.PB_Drivers)).BeginInit();
             this.SuspendLayout();
             // 
             // GB_VehiclesDueForService
@@ -91,14 +92,6 @@
             this.GB_VehiclesDueForService.Size = new System.Drawing.Size(462, 145);
             this.GB_VehiclesDueForService.TabIndex = 11;
             this.GB_VehiclesDueForService.TabStop = false;
-            // 
-            // PB_ServiceDue
-            // 
-            this.PB_ServiceDue.Location = new System.Drawing.Point(20, 19);
-            this.PB_ServiceDue.Name = "PB_ServiceDue";
-            this.PB_ServiceDue.Size = new System.Drawing.Size(140, 111);
-            this.PB_ServiceDue.TabIndex = 4;
-            this.PB_ServiceDue.TabStop = false;
             // 
             // TLP_ServiceDue
             // 
@@ -142,14 +135,6 @@
             this.GB_FuelCostThisMonth.Size = new System.Drawing.Size(462, 145);
             this.GB_FuelCostThisMonth.TabIndex = 10;
             this.GB_FuelCostThisMonth.TabStop = false;
-            // 
-            // PB_FuelCost
-            // 
-            this.PB_FuelCost.Location = new System.Drawing.Point(20, 19);
-            this.PB_FuelCost.Name = "PB_FuelCost";
-            this.PB_FuelCost.Size = new System.Drawing.Size(140, 111);
-            this.PB_FuelCost.TabIndex = 4;
-            this.PB_FuelCost.TabStop = false;
             // 
             // TLP_FuelCostMonth
             // 
@@ -204,14 +189,6 @@
             this.GB_TripsThisMonth.Size = new System.Drawing.Size(462, 145);
             this.GB_TripsThisMonth.TabIndex = 9;
             this.GB_TripsThisMonth.TabStop = false;
-            // 
-            // PB_Trips
-            // 
-            this.PB_Trips.Location = new System.Drawing.Point(20, 19);
-            this.PB_Trips.Name = "PB_Trips";
-            this.PB_Trips.Size = new System.Drawing.Size(140, 111);
-            this.PB_Trips.TabIndex = 4;
-            this.PB_Trips.TabStop = false;
             // 
             // TLP_TripsMonth
             // 
@@ -330,22 +307,6 @@
             this.LB_TitleDrivers.TabIndex = 1;
             this.LB_TitleDrivers.Text = "Drivers";
             // 
-            // PB_Drivers
-            // 
-            this.PB_Drivers.Location = new System.Drawing.Point(19, 19);
-            this.PB_Drivers.Name = "PB_Drivers";
-            this.PB_Drivers.Size = new System.Drawing.Size(140, 111);
-            this.PB_Drivers.TabIndex = 0;
-            this.PB_Drivers.TabStop = false;
-            // 
-            // PB_Vehicles
-            // 
-            this.PB_Vehicles.Location = new System.Drawing.Point(20, 19);
-            this.PB_Vehicles.Name = "PB_Vehicles";
-            this.PB_Vehicles.Size = new System.Drawing.Size(140, 111);
-            this.PB_Vehicles.TabIndex = 3;
-            this.PB_Vehicles.TabStop = false;
-            // 
             // TLP_Vehicles
             // 
             this.TLP_Vehicles.ColumnCount = 2;
@@ -440,6 +401,56 @@
             this.GB_Vehicles.TabIndex = 13;
             this.GB_Vehicles.TabStop = false;
             // 
+            // PB_Vehicles
+            // 
+            this.PB_Vehicles.Image = global::OneFiDiRoad_Fleet_System.Properties.Resources.Icon_car0001;
+            this.PB_Vehicles.Location = new System.Drawing.Point(20, 19);
+            this.PB_Vehicles.Name = "PB_Vehicles";
+            this.PB_Vehicles.Size = new System.Drawing.Size(140, 111);
+            this.PB_Vehicles.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.PB_Vehicles.TabIndex = 3;
+            this.PB_Vehicles.TabStop = false;
+            // 
+            // PB_ServiceDue
+            // 
+            this.PB_ServiceDue.Image = global::OneFiDiRoad_Fleet_System.Properties.Resources.Icon_Service0001;
+            this.PB_ServiceDue.Location = new System.Drawing.Point(20, 19);
+            this.PB_ServiceDue.Name = "PB_ServiceDue";
+            this.PB_ServiceDue.Size = new System.Drawing.Size(140, 111);
+            this.PB_ServiceDue.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.PB_ServiceDue.TabIndex = 4;
+            this.PB_ServiceDue.TabStop = false;
+            // 
+            // PB_FuelCost
+            // 
+            this.PB_FuelCost.Image = global::OneFiDiRoad_Fleet_System.Properties.Resources.Icon_Fuel20001;
+            this.PB_FuelCost.Location = new System.Drawing.Point(20, 19);
+            this.PB_FuelCost.Name = "PB_FuelCost";
+            this.PB_FuelCost.Size = new System.Drawing.Size(140, 111);
+            this.PB_FuelCost.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.PB_FuelCost.TabIndex = 4;
+            this.PB_FuelCost.TabStop = false;
+            // 
+            // PB_Trips
+            // 
+            this.PB_Trips.Image = global::OneFiDiRoad_Fleet_System.Properties.Resources.Icon_trip0001;
+            this.PB_Trips.Location = new System.Drawing.Point(20, 19);
+            this.PB_Trips.Name = "PB_Trips";
+            this.PB_Trips.Size = new System.Drawing.Size(140, 111);
+            this.PB_Trips.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.PB_Trips.TabIndex = 4;
+            this.PB_Trips.TabStop = false;
+            // 
+            // PB_Drivers
+            // 
+            this.PB_Drivers.Image = ((System.Drawing.Image)(resources.GetObject("PB_Drivers.Image")));
+            this.PB_Drivers.Location = new System.Drawing.Point(19, 19);
+            this.PB_Drivers.Name = "PB_Drivers";
+            this.PB_Drivers.Size = new System.Drawing.Size(140, 111);
+            this.PB_Drivers.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.PB_Drivers.TabIndex = 0;
+            this.PB_Drivers.TabStop = false;
+            // 
             // HomeScreen1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -455,31 +466,31 @@
             this.Load += new System.EventHandler(this.HomeScreen1_Load);
             this.GB_VehiclesDueForService.ResumeLayout(false);
             this.GB_VehiclesDueForService.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PB_ServiceDue)).EndInit();
             this.TLP_ServiceDue.ResumeLayout(false);
             this.TLP_ServiceDue.PerformLayout();
             this.GB_FuelCostThisMonth.ResumeLayout(false);
             this.GB_FuelCostThisMonth.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PB_FuelCost)).EndInit();
             this.TLP_FuelCostMonth.ResumeLayout(false);
             this.TLP_FuelCostMonth.PerformLayout();
             this.GB_TripsThisMonth.ResumeLayout(false);
             this.GB_TripsThisMonth.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PB_Trips)).EndInit();
             this.TLP_TripsMonth.ResumeLayout(false);
             this.TLP_TripsMonth.PerformLayout();
             this.GB_Drivers.ResumeLayout(false);
             this.GB_Drivers.PerformLayout();
             this.TLP_Drivers.ResumeLayout(false);
             this.TLP_Drivers.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PB_Drivers)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.PB_Vehicles)).EndInit();
             this.TLP_Vehicles.ResumeLayout(false);
             this.TLP_Vehicles.PerformLayout();
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
             this.GB_Vehicles.ResumeLayout(false);
             this.GB_Vehicles.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.PB_Vehicles)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.PB_ServiceDue)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.PB_FuelCost)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.PB_Trips)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.PB_Drivers)).EndInit();
             this.ResumeLayout(false);
 
         }

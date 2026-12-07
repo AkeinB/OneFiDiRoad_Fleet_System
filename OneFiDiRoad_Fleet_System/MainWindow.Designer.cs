@@ -39,11 +39,12 @@
             this.LB_Maintenance = new System.Windows.Forms.Label();
             this.LB_ServiceSchedule = new System.Windows.Forms.Label();
             this.LB_Incidents = new System.Windows.Forms.Label();
-            this.LB_Reports = new System.Windows.Forms.Label();
+            this.LB_AccountInfo = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.PB_Logo = new System.Windows.Forms.PictureBox();
             this.PL_MainContent = new System.Windows.Forms.Panel();
             this.PL_UserBar = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
             this.LB_DisplayUserRoles = new System.Windows.Forms.Label();
             this.PB_DisplayUserIcon = new System.Windows.Forms.PictureBox();
             this.LB_DisplayUserName = new System.Windows.Forms.Label();
@@ -68,7 +69,7 @@
             this.TLP_Navigation.Controls.Add(this.LB_Maintenance, 0, 7);
             this.TLP_Navigation.Controls.Add(this.LB_ServiceSchedule, 0, 8);
             this.TLP_Navigation.Controls.Add(this.LB_Incidents, 0, 9);
-            this.TLP_Navigation.Controls.Add(this.LB_Reports, 0, 10);
+            this.TLP_Navigation.Controls.Add(this.LB_AccountInfo, 0, 10);
             this.TLP_Navigation.Controls.Add(this.panel1, 0, 0);
             this.TLP_Navigation.Dock = System.Windows.Forms.DockStyle.Left;
             this.TLP_Navigation.Location = new System.Drawing.Point(0, 0);
@@ -211,17 +212,17 @@
             this.LB_Incidents.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.LB_Incidents.Click += new System.EventHandler(this.LB_Incidents_Click);
             // 
-            // LB_Reports
+            // LB_AccountInfo
             // 
-            this.LB_Reports.AutoSize = true;
-            this.LB_Reports.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LB_Reports.Location = new System.Drawing.Point(3, 423);
-            this.LB_Reports.Name = "LB_Reports";
-            this.LB_Reports.Size = new System.Drawing.Size(222, 29);
-            this.LB_Reports.TabIndex = 10;
-            this.LB_Reports.Text = "Reports";
-            this.LB_Reports.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.LB_Reports.Click += new System.EventHandler(this.LB_Reports_Click);
+            this.LB_AccountInfo.AutoSize = true;
+            this.LB_AccountInfo.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.LB_AccountInfo.Location = new System.Drawing.Point(3, 423);
+            this.LB_AccountInfo.Name = "LB_AccountInfo";
+            this.LB_AccountInfo.Size = new System.Drawing.Size(222, 29);
+            this.LB_AccountInfo.TabIndex = 10;
+            this.LB_AccountInfo.Text = "Account Information";
+            this.LB_AccountInfo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.LB_AccountInfo.Click += new System.EventHandler(this.LB_Reports_Click);
             // 
             // panel1
             // 
@@ -251,6 +252,7 @@
             // 
             // PL_UserBar
             // 
+            this.PL_UserBar.Controls.Add(this.label1);
             this.PL_UserBar.Controls.Add(this.LB_DisplayUserRoles);
             this.PL_UserBar.Controls.Add(this.PB_DisplayUserIcon);
             this.PL_UserBar.Controls.Add(this.LB_DisplayUserName);
@@ -259,6 +261,16 @@
             this.PL_UserBar.Name = "PL_UserBar";
             this.PL_UserBar.Size = new System.Drawing.Size(1036, 111);
             this.PL_UserBar.TabIndex = 2;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Location = new System.Drawing.Point(20, 42);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(264, 25);
+            this.label1.TabIndex = 6;
+            this.label1.Text = "One Fi Di Road Fleet System";
             // 
             // LB_DisplayUserRoles
             // 
@@ -272,10 +284,11 @@
             // 
             // PB_DisplayUserIcon
             // 
-            this.PB_DisplayUserIcon.Image = global::OneFiDiRoad_Fleet_System.Properties.Resources.User_Icon;
-            this.PB_DisplayUserIcon.Location = new System.Drawing.Point(688, 12);
+            this.PB_DisplayUserIcon.Image = global::OneFiDiRoad_Fleet_System.Properties.Resources.Icon_User;
+            this.PB_DisplayUserIcon.Location = new System.Drawing.Point(721, 12);
             this.PB_DisplayUserIcon.Name = "PB_DisplayUserIcon";
-            this.PB_DisplayUserIcon.Size = new System.Drawing.Size(138, 75);
+            this.PB_DisplayUserIcon.Size = new System.Drawing.Size(105, 81);
+            this.PB_DisplayUserIcon.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.PB_DisplayUserIcon.TabIndex = 3;
             this.PB_DisplayUserIcon.TabStop = false;
             // 
@@ -328,11 +341,12 @@
         private System.Windows.Forms.Label LB_Maintenance;
         private System.Windows.Forms.Label LB_ServiceSchedule;
         private System.Windows.Forms.Label LB_Incidents;
-        private System.Windows.Forms.Label LB_Reports;
+        private System.Windows.Forms.Label LB_AccountInfo;
         private System.Windows.Forms.Label LB_DisplayUserRoles;
         private System.Windows.Forms.Label LB_DisplayUserName;
         private System.Windows.Forms.PictureBox PB_DisplayUserIcon;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label LB_ManageUsers;
+        private System.Windows.Forms.Label label1;
     }
 }
