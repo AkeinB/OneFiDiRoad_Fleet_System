@@ -62,6 +62,8 @@ namespace OneFiDiRoad_Fleet_System
             // INITIALIZE BUTTON STATES
 
             UpdateButtonStates();
+
+            BTN_UpdateTrip.Location = new Point(512, 715);
         }
 
         //================================================================

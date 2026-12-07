@@ -156,7 +156,7 @@
             this.TB_Purpose.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.TB_Purpose.Location = new System.Drawing.Point(23, 198);
             this.TB_Purpose.Name = "TB_Purpose";
-            this.TB_Purpose.Size = new System.Drawing.Size(748, 20);
+            this.TB_Purpose.Size = new System.Drawing.Size(748, 25);
             this.TB_Purpose.TabIndex = 10;
             // 
             // TB_Destination
@@ -337,7 +337,7 @@
             this.BTN_UpdateTrip.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_UpdateTrip.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_UpdateTrip.ForeColor = System.Drawing.Color.White;
-            this.BTN_UpdateTrip.Location = new System.Drawing.Point(352, 785);
+            this.BTN_UpdateTrip.Location = new System.Drawing.Point(512, 715);
             this.BTN_UpdateTrip.Name = "BTN_UpdateTrip";
             this.BTN_UpdateTrip.Size = new System.Drawing.Size(305, 23);
             this.BTN_UpdateTrip.TabIndex = 31;
