@@ -69,10 +69,10 @@
             this.panel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DGV_Assignments)).BeginInit();
             this.panel5.SuspendLayout();
-            this.PL_AssignmentHead.SuspendLayout();
-            this.panel1.SuspendLayout();
-            this.panel2.SuspendLayout();
+            this.panel4.SuspendLayout();
             this.panel3.SuspendLayout();
+            this.panel2.SuspendLayout();
+            this.PL_AssignmentHead.SuspendLayout();
             this.SuspendLayout();
             // 
             // PL_UserBar
@@ -465,20 +465,18 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.Location = new System.Drawing.Point(55, 40);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(248, 16);
+            this.label1.Size = new System.Drawing.Size(197, 13);
             this.label1.TabIndex = 34;
             this.label1.Text = "Manage vehicle and driver assignments.";
             // 
             // LB_AssignmentsManagement
             // 
             this.LB_AssignmentsManagement.AutoSize = true;
-            this.LB_AssignmentsManagement.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LB_AssignmentsManagement.Location = new System.Drawing.Point(27, 10);
             this.LB_AssignmentsManagement.Name = "LB_AssignmentsManagement";
-            this.LB_AssignmentsManagement.Size = new System.Drawing.Size(166, 16);
+            this.LB_AssignmentsManagement.Size = new System.Drawing.Size(131, 13);
             this.LB_AssignmentsManagement.TabIndex = 33;
             this.LB_AssignmentsManagement.Text = "Assignments Management";
             // 
@@ -486,9 +484,6 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panel3);
-            this.Controls.Add(this.panel1);
             this.Controls.Add(this.PL_AssignmentHead);
             this.Controls.Add(this.panel6);
             this.Controls.Add(this.BTN_UpdateAssignment);
@@ -497,6 +492,9 @@
             this.Controls.Add(this.BTN_Refresh);
             this.Controls.Add(this.BTN_AssignDriver);
             this.Controls.Add(this.panel5);
+            this.Controls.Add(this.panel4);
+            this.Controls.Add(this.panel3);
+            this.Controls.Add(this.panel2);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_Assignments";
             this.Size = new System.Drawing.Size(1025, 1064);
@@ -508,14 +506,14 @@
             ((System.ComponentModel.ISupportInitialize)(this.DGV_Assignments)).EndInit();
             this.panel5.ResumeLayout(false);
             this.panel5.PerformLayout();
-            this.PL_AssignmentHead.ResumeLayout(false);
-            this.PL_AssignmentHead.PerformLayout();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
-            this.panel2.ResumeLayout(false);
-            this.panel2.PerformLayout();
+            this.panel4.ResumeLayout(false);
+            this.panel4.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
+            this.PL_AssignmentHead.ResumeLayout(false);
+            this.PL_AssignmentHead.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -547,14 +545,17 @@
         private System.Windows.Forms.ComboBox CB_Vehicle;
         private System.Windows.Forms.Label LB_Vehicle;
         private System.Windows.Forms.Label LB_AssignmentInformation;
-        private System.Windows.Forms.Panel PL_AssignmentHead;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label LB_AssignmentsManagement;
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Label LB_EndedAssignments;
+        private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Label LB_OpenAssignments;
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Label LB_TotalAssignments;
-        private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Label LB_EndedAssignments;
+        private System.Windows.Forms.Panel PL_AssignmentHead;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label LB_AssignmentsManagement;
+        private System.Windows.Forms.Label LB_TotalAssignmentsAmount;
+        private System.Windows.Forms.Label LB_EndedAssignmentsAmount;
+        private System.Windows.Forms.Label LB_OpenAssignmentsAmount;
     }
 }
