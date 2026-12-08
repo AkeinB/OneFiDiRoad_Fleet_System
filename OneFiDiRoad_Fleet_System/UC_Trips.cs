@@ -1,14 +1,15 @@
-﻿using System;
+﻿using OneFiDiRoad_Fleet_System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.Entity;
+using System.Data.Entity.Infrastructure;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data.Entity;
-using System.Data.Entity.Infrastructure;
 
 namespace OneFiDiRoad_Fleet_System
 {
@@ -32,12 +33,19 @@ namespace OneFiDiRoad_Fleet_System
         {
             InitializeComponent();
 
+            // PREVENT DATABASE ACCESS IN DESIGNER
+
+            if (LicenseManager.UsageMode ==
+                LicenseUsageMode.Designtime || DesignMode)
+            {
+                return;
+            }
 
             // INITIALIZE ENTITY FRAMEWORK
 
             OneFiDiRoad = new ONE_FI_DI_ROAD_DBEntities();
 
-            // DISPOSE DATABASE CONTEXT WITH USERCONTROL
+            // DISPOSE DATABASE CONTEXT
 
             this.Disposed += (sender, e) =>
             {
@@ -49,16 +57,15 @@ namespace OneFiDiRoad_Fleet_System
             Theme.ApplyTheme(this);
 
             Theme.StyleDataGridView(DGV_Trips);
+
             PanelBorderStyle();
 
             this.BackColor =
                 Theme.ColorTheme.SecondaryBackground2;
 
-
             // INITIALIZE TRIP CONTROLS
 
             InitializeTripControls();
-
 
             // INITIALIZE BUTTON STATES
 
@@ -245,6 +252,9 @@ namespace OneFiDiRoad_Fleet_System
         private void LoadAvailableVehicles(
             int? includedVehicleID = null)
         {
+            bool previousLoadingState =
+             isLoadingTripOptions;
+
             isLoadingTripOptions = true;
 
             try
@@ -321,7 +331,8 @@ namespace OneFiDiRoad_Fleet_System
             }
             finally
             {
-                isLoadingTripOptions = false;
+                isLoadingTripOptions =
+                   previousLoadingState;
             }
 
 
@@ -1118,14 +1129,116 @@ namespace OneFiDiRoad_Fleet_System
             }
 
 
+            // CHECK PREVIOUS FUEL RECORDS
+
+            bool previousFuelConflict = OneFiDiRoad.Fuels
+
+                .AsNoTracking()
+
+                .Any(f =>
+                    f.VehicleID == vehicleID &&
+                    f.FuelDate < tripDate &&
+                    f.OdometerKm > startOdometer);
+
+            if (previousFuelConflict)
+            {
+                MessageBox.Show(
+                    "The starting odometer is lower than " +
+                    "the odometer of a previous fuel record.",
+
+                    "Fuel Odometer Conflict",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return false;
+            }
+
+
+            // CHECK LATER FUEL RECORDS
+
+            bool laterFuelConflict = OneFiDiRoad.Fuels
+
+                .AsNoTracking()
+
+                .Any(f =>
+                    f.VehicleID == vehicleID &&
+                    f.FuelDate > tripDate &&
+                    f.OdometerKm < endOdometer);
+
+            if (laterFuelConflict)
+            {
+                MessageBox.Show(
+                    "The ending odometer is higher than " +
+                    "the odometer of a later fuel record.",
+
+                    "Fuel Odometer Conflict",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return false;
+            }
+
+
+            // CHECK PREVIOUS MAINTENANCE RECORDS
+
+            bool previousMaintenanceConflict =
+                OneFiDiRoad.Maintenances
+
+                .AsNoTracking()
+
+                .Any(m =>
+                    m.VehicleID == vehicleID &&
+                    m.ServiceDate < tripDate &&
+                    m.OdometerKm > startOdometer);
+
+            if (previousMaintenanceConflict)
+            {
+                MessageBox.Show(
+                    "The starting odometer is lower than " +
+                    "the odometer of a previous maintenance record.",
+
+                    "Maintenance Odometer Conflict",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return false;
+            }
+
+
+            // CHECK LATER MAINTENANCE RECORDS
+
+            bool laterMaintenanceConflict =
+                OneFiDiRoad.Maintenances
+
+                .AsNoTracking()
+
+                .Any(m =>
+                    m.VehicleID == vehicleID &&
+                    m.ServiceDate > tripDate &&
+                    m.OdometerKm < endOdometer);
+
+            if (laterMaintenanceConflict)
+            {
+                MessageBox.Show(
+                    "The ending odometer is higher than " +
+                    "the odometer of a later maintenance record.",
+
+                    "Maintenance Odometer Conflict",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return false;
+            }
+
+
             return true;
         }
 
-        //================================================================
-        // VALIDATE TRIP BEFORE SAVING
-        //================================================================
+//================================================================
+// VALIDATE TRIP BEFORE SAVING
+//================================================================
 
-        private bool ValidateTripBeforeSave(
+private bool ValidateTripBeforeSave(
             int excludedTripID = 0)
         {
             // VALIDATE INPUT FIELDS
@@ -1405,29 +1518,32 @@ private void NUD_EndOdometerKm_ValueChanged(
             LoadAvailableVehicles();
         }
 
-
         private void UC_Trips_Load(
-            object sender, EventArgs e)
+    object sender, EventArgs e)
         {
+            if (LicenseManager.UsageMode ==
+                LicenseUsageMode.Designtime ||
+                DesignMode ||
+                OneFiDiRoad == null)
+            {
+                return;
+            }
+
             // LOAD VEHICLES
 
             LoadAvailableVehicles();
-
 
             // LOAD TRIP RECORDS
 
             PopulateDataGrid();
 
-
             // UPDATE MANAGEMENT BUTTONS
 
             UpdateButtonStates();
 
-
             // ENABLE CONTROL EVENTS
 
             tripControlsReady = true;
-
 
             // INITIALIZE DISTANCE CALCULATION
 
@@ -1643,17 +1759,8 @@ private void NUD_EndOdometerKm_ValueChanged(
 
             // RESET SEARCH AND REFRESH RECORDS
 
-            if (!string.IsNullOrEmpty(TB_Search.Text))
-            {
-                TB_Search.Clear();
+                RefreshTripRecords();
             }
-            else
-            {
-                PopulateDataGrid();
-
-                ClearTripFields();
-            }
-        }
 
 
         //================================================================
@@ -2147,68 +2254,73 @@ private void NUD_EndOdometerKm_ValueChanged(
                 MessageBoxIcon.Information);
 
 
-            // RESET SEARCH AND REFRESH RECORDS
 
-            if (!string.IsNullOrEmpty(TB_Search.Text))
-            {
-                TB_Search.Clear();
-            }
-            else
-            {
-                PopulateDataGrid();
+             // RESET SEARCH AND REFRESH RECORDS
 
-                ClearTripFields();
-            }
-        }
+             RefreshTripRecords();
+             }
 
-        //================================================================
-        // SEARCH TRIPS
-        //================================================================
+            //================================================================
+            // SEARCH TRIPS
+            //================================================================
 
-        private void TB_Search_TextChanged(
+            private void TB_Search_TextChanged(
             object sender, EventArgs e)
-        {
-            // PREVENT SEARCH DURING INITIALIZATION
-
-            if (!tripControlsReady)
             {
-                return;
+                if (!tripControlsReady ||
+                    isLoadingTripOptions ||
+                    OneFiDiRoad == null)
+                {
+                    return;
+                }
+
+                // CLEAR SELECTED TRIP IF NECESSARY
+
+                if (selectedTripID > 0 ||
+                    originalSelectedTrip != null)
+                {
+                    ClearTripFields(false);
+                }
+
+                // RETRIEVE MATCHING TRIPS
+
+                PopulateDataGrid(TB_Search.Text.Trim());
             }
 
+                private void RefreshTripRecords(
+                bool focusVehicle = true)
+                {
+                    // RESET TRIP INPUT FIELDS
 
-            // CLEAR PREVIOUS TRIP SELECTION
+                    ClearTripFields(false);
 
-            ClearTripFields(false);
+                    // RESET SEARCH AND RELOAD RECORDS
 
+                    if (!string.IsNullOrEmpty(TB_Search.Text))
+                    {
+                        TB_Search.Clear();
+                    }
+                    else
+                    {
+                        PopulateDataGrid();
+                    }
 
-            // RETRIEVE MATCHING TRIP RECORDS
-
-            PopulateDataGrid(TB_Search.Text);
-        }
+                    if (focusVehicle)
+                    {
+                        CB_Vehicle.Focus();
+                    }
+                }
 
 
         //================================================================
         // CLEAR TRIP INFORMATION
         //================================================================
 
-        private void BTN_Clear_Click(
-            object sender, EventArgs e)
-        {
-            // CLEAR ACTIVE SEARCH FILTER
-
-            if (!string.IsNullOrEmpty(TB_Search.Text))
-            {
-                TB_Search.Clear();
-
-                CB_Vehicle.Focus();
-            }
-            else
-            {
-                // CLEAR TRIP INPUT FIELDS
-
-                ClearTripFields();
-            }
-        }
+                private void BTN_Clear_Click(
+                    object sender, EventArgs e)
+                {
+                    RefreshTripRecords();
+                }
 
         //================================================================
         // REFRESH TRIP RECORDS
@@ -2217,25 +2329,9 @@ private void NUD_EndOdometerKm_ValueChanged(
         private void BTN_Refresh_Click(
             object sender, EventArgs e)
         {
-            // CLEAR ACTIVE SEARCH FILTER
+         // RESET SEARCH AND REFRESH RECORDS
 
-            if (!string.IsNullOrEmpty(TB_Search.Text))
-            {
-                TB_Search.Clear();
-
-                CB_Vehicle.Focus();
-            }
-            else
-            {
-                // RELOAD TRIP RECORDS FROM DATABASE
-
-                PopulateDataGrid();
-
-
-                // RESET INPUT FIELDS AND RELOAD VEHICLES
-
-                ClearTripFields();
-            }
+             RefreshTripRecords();
         }
 
         //================================================================
