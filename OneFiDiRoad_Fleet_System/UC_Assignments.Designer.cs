@@ -53,15 +53,18 @@
             this.CB_Vehicle = new System.Windows.Forms.ComboBox();
             this.LB_Vehicle = new System.Windows.Forms.Label();
             this.LB_AssignmentInformation = new System.Windows.Forms.Label();
+            this.panel4 = new System.Windows.Forms.Panel();
+            this.LB_EndedAssignmentsAmount = new System.Windows.Forms.Label();
+            this.LB_EndedAssignments = new System.Windows.Forms.Label();
+            this.panel3 = new System.Windows.Forms.Panel();
+            this.LB_OpenAssignmentsAmount = new System.Windows.Forms.Label();
+            this.LB_OpenAssignments = new System.Windows.Forms.Label();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.LB_TotalAssignmentsAmount = new System.Windows.Forms.Label();
+            this.LB_TotalAssignments = new System.Windows.Forms.Label();
             this.PL_AssignmentHead = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.LB_AssignmentsManagement = new System.Windows.Forms.Label();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
-            this.panel3 = new System.Windows.Forms.Panel();
-            this.LB_OpenAssignments = new System.Windows.Forms.Label();
-            this.LB_TotalAssignments = new System.Windows.Forms.Label();
-            this.LB_EndedAssignments = new System.Windows.Forms.Label();
             this.PL_UserBar.SuspendLayout();
             this.panel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DGV_Assignments)).BeginInit();
@@ -78,7 +81,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(0, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(1010, 118);
+            this.PL_UserBar.Size = new System.Drawing.Size(1025, 118);
             this.PL_UserBar.TabIndex = 8;
             this.PL_UserBar.Visible = false;
             // 
@@ -369,6 +372,87 @@
             this.LB_AssignmentInformation.TabIndex = 4;
             this.LB_AssignmentInformation.Text = "Assignment Information";
             // 
+            // panel4
+            // 
+            this.panel4.Controls.Add(this.LB_EndedAssignmentsAmount);
+            this.panel4.Controls.Add(this.LB_EndedAssignments);
+            this.panel4.Location = new System.Drawing.Point(670, 219);
+            this.panel4.Name = "panel4";
+            this.panel4.Size = new System.Drawing.Size(305, 66);
+            this.panel4.TabIndex = 29;
+            // 
+            // LB_EndedAssignmentsAmount
+            // 
+            this.LB_EndedAssignmentsAmount.AutoSize = true;
+            this.LB_EndedAssignmentsAmount.Location = new System.Drawing.Point(3, 0);
+            this.LB_EndedAssignmentsAmount.Name = "LB_EndedAssignmentsAmount";
+            this.LB_EndedAssignmentsAmount.Size = new System.Drawing.Size(100, 13);
+            this.LB_EndedAssignmentsAmount.TabIndex = 5;
+            this.LB_EndedAssignmentsAmount.Text = "Ended Assignments";
+            // 
+            // LB_EndedAssignments
+            // 
+            this.LB_EndedAssignments.AutoSize = true;
+            this.LB_EndedAssignments.Location = new System.Drawing.Point(13, 27);
+            this.LB_EndedAssignments.Name = "LB_EndedAssignments";
+            this.LB_EndedAssignments.Size = new System.Drawing.Size(100, 13);
+            this.LB_EndedAssignments.TabIndex = 4;
+            this.LB_EndedAssignments.Text = "Ended Assignments";
+            // 
+            // panel3
+            // 
+            this.panel3.Controls.Add(this.LB_OpenAssignmentsAmount);
+            this.panel3.Controls.Add(this.LB_OpenAssignments);
+            this.panel3.Location = new System.Drawing.Point(353, 219);
+            this.panel3.Name = "panel3";
+            this.panel3.Size = new System.Drawing.Size(305, 66);
+            this.panel3.TabIndex = 30;
+            // 
+            // LB_OpenAssignmentsAmount
+            // 
+            this.LB_OpenAssignmentsAmount.AutoSize = true;
+            this.LB_OpenAssignmentsAmount.Location = new System.Drawing.Point(3, 0);
+            this.LB_OpenAssignmentsAmount.Name = "LB_OpenAssignmentsAmount";
+            this.LB_OpenAssignmentsAmount.Size = new System.Drawing.Size(95, 13);
+            this.LB_OpenAssignmentsAmount.TabIndex = 6;
+            this.LB_OpenAssignmentsAmount.Text = "Open Assignments";
+            // 
+            // LB_OpenAssignments
+            // 
+            this.LB_OpenAssignments.AutoSize = true;
+            this.LB_OpenAssignments.Location = new System.Drawing.Point(3, 27);
+            this.LB_OpenAssignments.Name = "LB_OpenAssignments";
+            this.LB_OpenAssignments.Size = new System.Drawing.Size(95, 13);
+            this.LB_OpenAssignments.TabIndex = 5;
+            this.LB_OpenAssignments.Text = "Open Assignments";
+            // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.LB_TotalAssignmentsAmount);
+            this.panel2.Controls.Add(this.LB_TotalAssignments);
+            this.panel2.Location = new System.Drawing.Point(35, 219);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(305, 66);
+            this.panel2.TabIndex = 28;
+            // 
+            // LB_TotalAssignmentsAmount
+            // 
+            this.LB_TotalAssignmentsAmount.AutoSize = true;
+            this.LB_TotalAssignmentsAmount.Location = new System.Drawing.Point(3, 0);
+            this.LB_TotalAssignmentsAmount.Name = "LB_TotalAssignmentsAmount";
+            this.LB_TotalAssignmentsAmount.Size = new System.Drawing.Size(93, 13);
+            this.LB_TotalAssignmentsAmount.TabIndex = 4;
+            this.LB_TotalAssignmentsAmount.Text = "Total Assignments";
+            // 
+            // LB_TotalAssignments
+            // 
+            this.LB_TotalAssignments.AutoSize = true;
+            this.LB_TotalAssignments.Location = new System.Drawing.Point(15, 27);
+            this.LB_TotalAssignments.Name = "LB_TotalAssignments";
+            this.LB_TotalAssignments.Size = new System.Drawing.Size(93, 13);
+            this.LB_TotalAssignments.TabIndex = 3;
+            this.LB_TotalAssignments.Text = "Total Assignments";
+            // 
             // PL_AssignmentHead
             // 
             this.PL_AssignmentHead.Controls.Add(this.label1);
@@ -398,57 +482,6 @@
             this.LB_AssignmentsManagement.TabIndex = 33;
             this.LB_AssignmentsManagement.Text = "Assignments Management";
             // 
-            // panel1
-            // 
-            this.panel1.Controls.Add(this.LB_OpenAssignments);
-            this.panel1.Location = new System.Drawing.Point(35, 218);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(277, 77);
-            this.panel1.TabIndex = 41;
-            // 
-            // panel2
-            // 
-            this.panel2.Controls.Add(this.LB_TotalAssignments);
-            this.panel2.Location = new System.Drawing.Point(368, 218);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(277, 77);
-            this.panel2.TabIndex = 42;
-            // 
-            // panel3
-            // 
-            this.panel3.Controls.Add(this.LB_EndedAssignments);
-            this.panel3.Location = new System.Drawing.Point(698, 218);
-            this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(277, 77);
-            this.panel3.TabIndex = 42;
-            // 
-            // LB_OpenAssignments
-            // 
-            this.LB_OpenAssignments.AutoSize = true;
-            this.LB_OpenAssignments.Location = new System.Drawing.Point(3, 0);
-            this.LB_OpenAssignments.Name = "LB_OpenAssignments";
-            this.LB_OpenAssignments.Size = new System.Drawing.Size(90, 13);
-            this.LB_OpenAssignments.TabIndex = 0;
-            this.LB_OpenAssignments.Text = "Open Assignment";
-            // 
-            // LB_TotalAssignments
-            // 
-            this.LB_TotalAssignments.AutoSize = true;
-            this.LB_TotalAssignments.Location = new System.Drawing.Point(3, 0);
-            this.LB_TotalAssignments.Name = "LB_TotalAssignments";
-            this.LB_TotalAssignments.Size = new System.Drawing.Size(88, 13);
-            this.LB_TotalAssignments.TabIndex = 1;
-            this.LB_TotalAssignments.Text = "Total Assignment";
-            // 
-            // LB_EndedAssignments
-            // 
-            this.LB_EndedAssignments.AutoSize = true;
-            this.LB_EndedAssignments.Location = new System.Drawing.Point(3, 0);
-            this.LB_EndedAssignments.Name = "LB_EndedAssignments";
-            this.LB_EndedAssignments.Size = new System.Drawing.Size(95, 13);
-            this.LB_EndedAssignments.TabIndex = 2;
-            this.LB_EndedAssignments.Text = "Ended Assignment";
-            // 
             // UC_Assignments
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -466,7 +499,7 @@
             this.Controls.Add(this.panel5);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_Assignments";
-            this.Size = new System.Drawing.Size(1010, 1064);
+            this.Size = new System.Drawing.Size(1025, 1064);
             this.Load += new System.EventHandler(this.UC_Assignments_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();

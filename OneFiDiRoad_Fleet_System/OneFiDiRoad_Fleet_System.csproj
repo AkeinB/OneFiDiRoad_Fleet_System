@@ -328,6 +328,9 @@
     <EmbeddedResource Include="HomeScreen.resx">
       <DependentUpon>HomeScreen.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="UC_AccountInformation.resx">
+      <DependentUpon>UC_AccountInformation.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="UC_Assignments.resx">
       <DependentUpon>UC_Assignments.cs</DependentUpon>
     </EmbeddedResource>

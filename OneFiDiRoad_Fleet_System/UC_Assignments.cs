@@ -1999,9 +1999,9 @@ namespace OneFiDiRoad_Fleet_System
         private void PanelBorderStyle()
         {
             Theme.StylePanelBorders(PL_AssignmentHead);
-            Theme.StylePanelBorders(panel1);
             Theme.StylePanelBorders(panel2);
             Theme.StylePanelBorders(panel3);
+            Theme.StylePanelBorders(panel4);
             Theme.StylePanelBorders(panel5);
             Theme.StylePanelBorders(panel6);
 

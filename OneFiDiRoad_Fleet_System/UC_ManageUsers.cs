@@ -23,6 +23,7 @@ namespace OneFiDiRoad_Fleet_System
             
             Theme.ApplyTheme(this);
             Theme.StyleDataGridView(DVG_UserList);
+            PanelBorderStyle();
             this.BackColor = ColorTheme.SecondaryBackground2;
           
         }
@@ -448,6 +449,16 @@ namespace OneFiDiRoad_Fleet_System
             LB_ActiveUsersAmount.Text = OneFiDiRoad.Users.Count(u => u.IsActive == true).ToString();
         }
 
-        
+        private void PanelBorderStyle()
+        {
+            Theme.StylePanelBorders(PL_ManageUserHead);
+            Theme.StylePanelBorders(PL_ActiveUsers);
+            Theme.StylePanelBorders(PL_InactiveUsers);
+            Theme.StylePanelBorders(PL_TotalUsers);
+            Theme.StylePanelBorders(PL_AccessPermissons);
+            Theme.StylePanelBorders(PL_AccountInformation);
+            Theme.StylePanelBorders(PL_UserDetails);
+
+        }
     }
 }

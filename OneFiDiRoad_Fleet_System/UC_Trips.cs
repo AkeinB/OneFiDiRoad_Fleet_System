@@ -57,6 +57,7 @@ namespace OneFiDiRoad_Fleet_System
             Theme.ApplyTheme(this);
 
             Theme.StyleDataGridView(DGV_Trips);
+            PanelBorderStyle();
 
             PanelBorderStyle();
 

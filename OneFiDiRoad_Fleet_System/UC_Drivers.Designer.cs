@@ -90,7 +90,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(0, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(1010, 118);
+            this.PL_UserBar.Size = new System.Drawing.Size(1025, 118);
             this.PL_UserBar.TabIndex = 8;
             this.PL_UserBar.Visible = false;
             // 
@@ -588,7 +588,7 @@
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_Drivers";
-            this.Size = new System.Drawing.Size(1010, 1300);
+            this.Size = new System.Drawing.Size(1025, 1300);
             this.Load += new System.EventHandler(this.UC_Drivers_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();

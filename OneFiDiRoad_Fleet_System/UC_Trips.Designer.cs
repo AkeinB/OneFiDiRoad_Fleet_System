@@ -86,7 +86,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(0, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(1036, 118);
+            this.PL_UserBar.Size = new System.Drawing.Size(1025, 118);
             this.PL_UserBar.TabIndex = 8;
             this.PL_UserBar.Visible = false;
             // 
@@ -513,7 +513,7 @@
             this.Controls.Add(this.LB_TripsManagement);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_Trips";
-            this.Size = new System.Drawing.Size(1036, 1092);
+            this.Size = new System.Drawing.Size(1025, 1092);
             this.Load += new System.EventHandler(this.UC_Trips_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();

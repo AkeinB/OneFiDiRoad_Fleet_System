@@ -87,7 +87,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(0, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(1010, 140);
+            this.PL_UserBar.Size = new System.Drawing.Size(1025, 140);
             this.PL_UserBar.TabIndex = 8;
             this.PL_UserBar.Visible = false;
             // 
@@ -488,7 +488,7 @@
             this.Controls.Add(this.BTN_AddIncidentReport);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "DUD_DamageCost";
-            this.Size = new System.Drawing.Size(1010, 1350);
+            this.Size = new System.Drawing.Size(1025, 1350);
             this.Load += new System.EventHandler(this.DUD_DamageCost_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
