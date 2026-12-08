@@ -410,6 +410,7 @@
       <DependentUpon>OneFiDiRoad_Fleet_SystemDB.edmx</DependentUpon>
       <LastGenOutput>OneFiDiRoad_Fleet_SystemDB.cs</LastGenOutput>
     </Content>
+    <None Include="Resources\Icon-truck0001.png" />
     <None Include="Resources\Icon-car0001.png" />
     <None Include="Resources\Icon-trip0001.png" />
     <None Include="Resources\Icon-driver20001.png" />

@@ -113,6 +113,16 @@ namespace OneFiDiRoad_Fleet_System.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Icon_truck0001 {
+            get {
+                object obj = ResourceManager.GetObject("Icon-truck0001", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Icon_User {
             get {
                 object obj = ResourceManager.GetObject("Icon-User", resourceCulture);

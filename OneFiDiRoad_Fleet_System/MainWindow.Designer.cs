@@ -42,18 +42,18 @@
             this.LB_Incidents = new System.Windows.Forms.Label();
             this.LB_AccountInfo = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.PB_Logo = new System.Windows.Forms.PictureBox();
             this.PL_MainContent = new System.Windows.Forms.Panel();
             this.PL_UserBar = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.LB_DisplayUserRoles = new System.Windows.Forms.Label();
-            this.PB_DisplayUserIcon = new System.Windows.Forms.PictureBox();
             this.LB_DisplayUserName = new System.Windows.Forms.Label();
+            this.PB_DisplayUserIcon = new System.Windows.Forms.PictureBox();
+            this.PB_Logo = new System.Windows.Forms.PictureBox();
             this.TLP_Navigation.SuspendLayout();
             this.panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.PB_Logo)).BeginInit();
             this.PL_UserBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PB_DisplayUserIcon)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.PB_Logo)).BeginInit();
             this.SuspendLayout();
             // 
             // TLP_Navigation
@@ -77,18 +77,18 @@
             this.TLP_Navigation.Name = "TLP_Navigation";
             this.TLP_Navigation.RowCount = 13;
             this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 161F));
-            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.094427F));
-            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090516F));
-            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
-            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
-            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
-            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
-            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
-            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
-            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
-            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090518F));
-            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 9.090909F));
-            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 190F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 5.36228F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 5.359974F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 5.359975F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 5.359975F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 5.359975F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 5.359975F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 5.359975F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 5.359975F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 5.359975F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 5.359975F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 5.360206F));
+            this.TLP_Navigation.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 41.03773F));
             this.TLP_Navigation.Size = new System.Drawing.Size(228, 681);
             this.TLP_Navigation.TabIndex = 0;
             // 
@@ -96,9 +96,9 @@
             // 
             this.LB_ManageUsers.AutoSize = true;
             this.LB_ManageUsers.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LB_ManageUsers.Location = new System.Drawing.Point(3, 452);
+            this.LB_ManageUsers.Location = new System.Drawing.Point(3, 431);
             this.LB_ManageUsers.Name = "LB_ManageUsers";
-            this.LB_ManageUsers.Size = new System.Drawing.Size(222, 30);
+            this.LB_ManageUsers.Size = new System.Drawing.Size(222, 27);
             this.LB_ManageUsers.TabIndex = 12;
             this.LB_ManageUsers.Text = "Manage Users";
             this.LB_ManageUsers.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -111,7 +111,7 @@
             this.LB_Home.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LB_Home.Location = new System.Drawing.Point(3, 161);
             this.LB_Home.Name = "LB_Home";
-            this.LB_Home.Size = new System.Drawing.Size(222, 30);
+            this.LB_Home.Size = new System.Drawing.Size(222, 27);
             this.LB_Home.TabIndex = 1;
             this.LB_Home.Text = "Home";
             this.LB_Home.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -121,9 +121,9 @@
             // 
             this.LB_Vehicles.AutoSize = true;
             this.LB_Vehicles.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LB_Vehicles.Location = new System.Drawing.Point(3, 191);
+            this.LB_Vehicles.Location = new System.Drawing.Point(3, 188);
             this.LB_Vehicles.Name = "LB_Vehicles";
-            this.LB_Vehicles.Size = new System.Drawing.Size(222, 29);
+            this.LB_Vehicles.Size = new System.Drawing.Size(222, 27);
             this.LB_Vehicles.TabIndex = 2;
             this.LB_Vehicles.Text = "Vehicles";
             this.LB_Vehicles.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -133,9 +133,9 @@
             // 
             this.LB_Drivers.AutoSize = true;
             this.LB_Drivers.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LB_Drivers.Location = new System.Drawing.Point(3, 220);
+            this.LB_Drivers.Location = new System.Drawing.Point(3, 215);
             this.LB_Drivers.Name = "LB_Drivers";
-            this.LB_Drivers.Size = new System.Drawing.Size(222, 29);
+            this.LB_Drivers.Size = new System.Drawing.Size(222, 27);
             this.LB_Drivers.TabIndex = 3;
             this.LB_Drivers.Text = "Drivers";
             this.LB_Drivers.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -145,9 +145,9 @@
             // 
             this.LB_Assignments.AutoSize = true;
             this.LB_Assignments.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LB_Assignments.Location = new System.Drawing.Point(3, 249);
+            this.LB_Assignments.Location = new System.Drawing.Point(3, 242);
             this.LB_Assignments.Name = "LB_Assignments";
-            this.LB_Assignments.Size = new System.Drawing.Size(222, 29);
+            this.LB_Assignments.Size = new System.Drawing.Size(222, 27);
             this.LB_Assignments.TabIndex = 4;
             this.LB_Assignments.Text = "Assignments";
             this.LB_Assignments.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -157,9 +157,9 @@
             // 
             this.LB_Trips.AutoSize = true;
             this.LB_Trips.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LB_Trips.Location = new System.Drawing.Point(3, 278);
+            this.LB_Trips.Location = new System.Drawing.Point(3, 269);
             this.LB_Trips.Name = "LB_Trips";
-            this.LB_Trips.Size = new System.Drawing.Size(222, 29);
+            this.LB_Trips.Size = new System.Drawing.Size(222, 27);
             this.LB_Trips.TabIndex = 5;
             this.LB_Trips.Text = "Trips";
             this.LB_Trips.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -169,9 +169,9 @@
             // 
             this.LB_Fuel.AutoSize = true;
             this.LB_Fuel.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LB_Fuel.Location = new System.Drawing.Point(3, 307);
+            this.LB_Fuel.Location = new System.Drawing.Point(3, 296);
             this.LB_Fuel.Name = "LB_Fuel";
-            this.LB_Fuel.Size = new System.Drawing.Size(222, 29);
+            this.LB_Fuel.Size = new System.Drawing.Size(222, 27);
             this.LB_Fuel.TabIndex = 6;
             this.LB_Fuel.Text = "Fuel";
             this.LB_Fuel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -181,9 +181,9 @@
             // 
             this.LB_Maintenance.AutoSize = true;
             this.LB_Maintenance.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LB_Maintenance.Location = new System.Drawing.Point(3, 336);
+            this.LB_Maintenance.Location = new System.Drawing.Point(3, 323);
             this.LB_Maintenance.Name = "LB_Maintenance";
-            this.LB_Maintenance.Size = new System.Drawing.Size(222, 29);
+            this.LB_Maintenance.Size = new System.Drawing.Size(222, 27);
             this.LB_Maintenance.TabIndex = 7;
             this.LB_Maintenance.Text = "Maintenance";
             this.LB_Maintenance.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -193,9 +193,9 @@
             // 
             this.LB_ServiceSchedule.AutoSize = true;
             this.LB_ServiceSchedule.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LB_ServiceSchedule.Location = new System.Drawing.Point(3, 365);
+            this.LB_ServiceSchedule.Location = new System.Drawing.Point(3, 350);
             this.LB_ServiceSchedule.Name = "LB_ServiceSchedule";
-            this.LB_ServiceSchedule.Size = new System.Drawing.Size(222, 29);
+            this.LB_ServiceSchedule.Size = new System.Drawing.Size(222, 27);
             this.LB_ServiceSchedule.TabIndex = 8;
             this.LB_ServiceSchedule.Text = "Service Schedule";
             this.LB_ServiceSchedule.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -205,9 +205,9 @@
             // 
             this.LB_Incidents.AutoSize = true;
             this.LB_Incidents.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LB_Incidents.Location = new System.Drawing.Point(3, 394);
+            this.LB_Incidents.Location = new System.Drawing.Point(3, 377);
             this.LB_Incidents.Name = "LB_Incidents";
-            this.LB_Incidents.Size = new System.Drawing.Size(222, 29);
+            this.LB_Incidents.Size = new System.Drawing.Size(222, 27);
             this.LB_Incidents.TabIndex = 9;
             this.LB_Incidents.Text = "Incidents";
             this.LB_Incidents.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -217,9 +217,9 @@
             // 
             this.LB_AccountInfo.AutoSize = true;
             this.LB_AccountInfo.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.LB_AccountInfo.Location = new System.Drawing.Point(3, 423);
+            this.LB_AccountInfo.Location = new System.Drawing.Point(3, 404);
             this.LB_AccountInfo.Name = "LB_AccountInfo";
-            this.LB_AccountInfo.Size = new System.Drawing.Size(222, 29);
+            this.LB_AccountInfo.Size = new System.Drawing.Size(222, 27);
             this.LB_AccountInfo.TabIndex = 10;
             this.LB_AccountInfo.Text = "Account Information";
             this.LB_AccountInfo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -232,14 +232,6 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(222, 155);
             this.panel1.TabIndex = 11;
-            // 
-            // PB_Logo
-            // 
-            this.PB_Logo.Location = new System.Drawing.Point(38, 19);
-            this.PB_Logo.Name = "PB_Logo";
-            this.PB_Logo.Size = new System.Drawing.Size(138, 109);
-            this.PB_Logo.TabIndex = 0;
-            this.PB_Logo.TabStop = false;
             // 
             // PL_MainContent
             // 
@@ -285,6 +277,16 @@
             this.LB_DisplayUserRoles.TabIndex = 5;
             this.LB_DisplayUserRoles.Text = "Display User Role";
             // 
+            // LB_DisplayUserName
+            // 
+            this.LB_DisplayUserName.AutoSize = true;
+            this.LB_DisplayUserName.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LB_DisplayUserName.Location = new System.Drawing.Point(832, 25);
+            this.LB_DisplayUserName.Name = "LB_DisplayUserName";
+            this.LB_DisplayUserName.Size = new System.Drawing.Size(179, 25);
+            this.LB_DisplayUserName.TabIndex = 4;
+            this.LB_DisplayUserName.Text = "Display User Name";
+            // 
             // PB_DisplayUserIcon
             // 
             this.PB_DisplayUserIcon.Image = global::OneFiDiRoad_Fleet_System.Properties.Resources.Icon_User;
@@ -295,15 +297,13 @@
             this.PB_DisplayUserIcon.TabIndex = 3;
             this.PB_DisplayUserIcon.TabStop = false;
             // 
-            // LB_DisplayUserName
+            // PB_Logo
             // 
-            this.LB_DisplayUserName.AutoSize = true;
-            this.LB_DisplayUserName.Font = new System.Drawing.Font("Microsoft Sans Serif", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LB_DisplayUserName.Location = new System.Drawing.Point(832, 25);
-            this.LB_DisplayUserName.Name = "LB_DisplayUserName";
-            this.LB_DisplayUserName.Size = new System.Drawing.Size(179, 25);
-            this.LB_DisplayUserName.TabIndex = 4;
-            this.LB_DisplayUserName.Text = "Display User Name";
+            this.PB_Logo.Location = new System.Drawing.Point(38, 19);
+            this.PB_Logo.Name = "PB_Logo";
+            this.PB_Logo.Size = new System.Drawing.Size(138, 109);
+            this.PB_Logo.TabIndex = 0;
+            this.PB_Logo.TabStop = false;
             // 
             // MainWindow
             // 
@@ -322,10 +322,10 @@
             this.TLP_Navigation.ResumeLayout(false);
             this.TLP_Navigation.PerformLayout();
             this.panel1.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.PB_Logo)).EndInit();
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.PB_DisplayUserIcon)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.PB_Logo)).EndInit();
             this.ResumeLayout(false);
 
         }

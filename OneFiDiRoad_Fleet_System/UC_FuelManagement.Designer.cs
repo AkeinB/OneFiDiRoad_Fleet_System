@@ -70,12 +70,15 @@
             this.PL_FuelHead = new System.Windows.Forms.Panel();
             this.LB_Managefuelpurchases = new System.Windows.Forms.Label();
             this.LB_FuelManagement = new System.Windows.Forms.Label();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.GB_FuelInformation = new System.Windows.Forms.GroupBox();
             this.LB_TotalFuelRecords = new System.Windows.Forms.Label();
             this.LB_TotalLitres = new System.Windows.Forms.Label();
             this.LB_TotalFuelCost = new System.Windows.Forms.Label();
+            this.PL_InactiveUsers = new System.Windows.Forms.Panel();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
             this.PL_UserBar.SuspendLayout();
             this.panel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DGV_Fuel)).BeginInit();
@@ -85,9 +88,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.NUD_OdometerKm)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.NUD_Litres)).BeginInit();
             this.PL_FuelHead.SuspendLayout();
-            this.groupBox1.SuspendLayout();
-            this.groupBox2.SuspendLayout();
-            this.GB_FuelInformation.SuspendLayout();
+            this.PL_InactiveUsers.SuspendLayout();
+            this.panel1.SuspendLayout();
+            this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // PL_UserBar
@@ -119,7 +122,7 @@
             this.panel6.Controls.Add(this.TB_Search);
             this.panel6.Location = new System.Drawing.Point(38, 944);
             this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(940, 224);
+            this.panel6.Size = new System.Drawing.Size(940, 281);
             this.panel6.TabIndex = 56;
             // 
             // LB_Records
@@ -134,7 +137,7 @@
             // LB_FuelCount
             // 
             this.LB_FuelCount.AutoSize = true;
-            this.LB_FuelCount.Location = new System.Drawing.Point(27, 202);
+            this.LB_FuelCount.Location = new System.Drawing.Point(15, 257);
             this.LB_FuelCount.Name = "LB_FuelCount";
             this.LB_FuelCount.Size = new System.Drawing.Size(70, 13);
             this.LB_FuelCount.TabIndex = 3;
@@ -164,7 +167,7 @@
             this.DGV_Fuel.ReadOnly = true;
             this.DGV_Fuel.RowHeadersVisible = false;
             this.DGV_Fuel.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DGV_Fuel.Size = new System.Drawing.Size(890, 162);
+            this.DGV_Fuel.Size = new System.Drawing.Size(890, 215);
             this.DGV_Fuel.TabIndex = 1;
             this.DGV_Fuel.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGV_Fuel_CellClick);
             this.DGV_Fuel.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.DGV_Fuel_CellFormatting);
@@ -524,73 +527,94 @@
             this.LB_FuelManagement.TabIndex = 47;
             this.LB_FuelManagement.Text = "Fuel Management";
             // 
-            // groupBox1
-            // 
-            this.groupBox1.Controls.Add(this.LB_TotalFuelRecords);
-            this.groupBox1.ForeColor = System.Drawing.Color.White;
-            this.groupBox1.Location = new System.Drawing.Point(38, 242);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(249, 69);
-            this.groupBox1.TabIndex = 58;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Fuel Information";
-            // 
-            // groupBox2
-            // 
-            this.groupBox2.Controls.Add(this.LB_TotalLitres);
-            this.groupBox2.ForeColor = System.Drawing.Color.White;
-            this.groupBox2.Location = new System.Drawing.Point(384, 246);
-            this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(249, 65);
-            this.groupBox2.TabIndex = 59;
-            this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Fuel Information";
-            // 
-            // GB_FuelInformation
-            // 
-            this.GB_FuelInformation.Controls.Add(this.LB_TotalFuelCost);
-            this.GB_FuelInformation.ForeColor = System.Drawing.Color.White;
-            this.GB_FuelInformation.Location = new System.Drawing.Point(726, 248);
-            this.GB_FuelInformation.Name = "GB_FuelInformation";
-            this.GB_FuelInformation.Size = new System.Drawing.Size(249, 63);
-            this.GB_FuelInformation.TabIndex = 60;
-            this.GB_FuelInformation.TabStop = false;
-            this.GB_FuelInformation.Text = "Fuel Information";
-            // 
             // LB_TotalFuelRecords
             // 
             this.LB_TotalFuelRecords.AutoSize = true;
-            this.LB_TotalFuelRecords.Location = new System.Drawing.Point(34, 33);
+            this.LB_TotalFuelRecords.Location = new System.Drawing.Point(27, 33);
             this.LB_TotalFuelRecords.Name = "LB_TotalFuelRecords";
-            this.LB_TotalFuelRecords.Size = new System.Drawing.Size(97, 13);
+            this.LB_TotalFuelRecords.Size = new System.Drawing.Size(13, 13);
             this.LB_TotalFuelRecords.TabIndex = 0;
-            this.LB_TotalFuelRecords.Text = "Total Fuel Records";
+            this.LB_TotalFuelRecords.Text = "0";
             // 
             // LB_TotalLitres
             // 
             this.LB_TotalLitres.AutoSize = true;
-            this.LB_TotalLitres.Location = new System.Drawing.Point(18, 29);
+            this.LB_TotalLitres.Location = new System.Drawing.Point(27, 33);
             this.LB_TotalLitres.Name = "LB_TotalLitres";
-            this.LB_TotalLitres.Size = new System.Drawing.Size(59, 13);
+            this.LB_TotalLitres.Size = new System.Drawing.Size(13, 13);
             this.LB_TotalLitres.TabIndex = 1;
-            this.LB_TotalLitres.Text = "Total Litres";
+            this.LB_TotalLitres.Text = "0";
             // 
             // LB_TotalFuelCost
             // 
             this.LB_TotalFuelCost.AutoSize = true;
-            this.LB_TotalFuelCost.Location = new System.Drawing.Point(20, 27);
+            this.LB_TotalFuelCost.Location = new System.Drawing.Point(15, 33);
             this.LB_TotalFuelCost.Name = "LB_TotalFuelCost";
-            this.LB_TotalFuelCost.Size = new System.Drawing.Size(78, 13);
+            this.LB_TotalFuelCost.Size = new System.Drawing.Size(13, 13);
             this.LB_TotalFuelCost.TabIndex = 2;
-            this.LB_TotalFuelCost.Text = "Total Fuel Cost";
+            this.LB_TotalFuelCost.Text = "0";
+            // 
+            // PL_InactiveUsers
+            // 
+            this.PL_InactiveUsers.Controls.Add(this.label1);
+            this.PL_InactiveUsers.Controls.Add(this.LB_TotalFuelRecords);
+            this.PL_InactiveUsers.Location = new System.Drawing.Point(38, 233);
+            this.PL_InactiveUsers.Name = "PL_InactiveUsers";
+            this.PL_InactiveUsers.Size = new System.Drawing.Size(305, 66);
+            this.PL_InactiveUsers.TabIndex = 58;
+            // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.label2);
+            this.panel1.Controls.Add(this.LB_TotalLitres);
+            this.panel1.Location = new System.Drawing.Point(356, 233);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(305, 66);
+            this.panel1.TabIndex = 17;
+            // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.label3);
+            this.panel2.Controls.Add(this.LB_TotalFuelCost);
+            this.panel2.Location = new System.Drawing.Point(675, 233);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(305, 66);
+            this.panel2.TabIndex = 17;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(3, 4);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(97, 13);
+            this.label1.TabIndex = 1;
+            this.label1.Text = "Total Fuel Records";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(6, 4);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(59, 13);
+            this.label2.TabIndex = 2;
+            this.label2.Text = "Total Litres";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(4, 4);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(78, 13);
+            this.label3.TabIndex = 3;
+            this.label3.Text = "Total Fuel Cost";
             // 
             // UC_FuelManagement
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.Controls.Add(this.GB_FuelInformation);
-            this.Controls.Add(this.groupBox2);
-            this.Controls.Add(this.groupBox1);
+            this.Controls.Add(this.panel2);
+            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.PL_InactiveUsers);
             this.Controls.Add(this.PL_FuelHead);
             this.Controls.Add(this.panel6);
             this.Controls.Add(this.BTN_UpdateFuel);
@@ -601,7 +625,7 @@
             this.Controls.Add(this.PL_FuelInformation);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_FuelManagement";
-            this.Size = new System.Drawing.Size(1010, 1200);
+            this.Size = new System.Drawing.Size(1010, 1248);
             this.Load += new System.EventHandler(this.UC_Fuel_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
@@ -617,12 +641,12 @@
             ((System.ComponentModel.ISupportInitialize)(this.NUD_Litres)).EndInit();
             this.PL_FuelHead.ResumeLayout(false);
             this.PL_FuelHead.PerformLayout();
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
-            this.groupBox2.ResumeLayout(false);
-            this.groupBox2.PerformLayout();
-            this.GB_FuelInformation.ResumeLayout(false);
-            this.GB_FuelInformation.PerformLayout();
+            this.PL_InactiveUsers.ResumeLayout(false);
+            this.PL_InactiveUsers.PerformLayout();
+            this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -671,11 +695,14 @@
         private System.Windows.Forms.Panel PL_FuelHead;
         private System.Windows.Forms.Label LB_Managefuelpurchases;
         private System.Windows.Forms.Label LB_FuelManagement;
-        private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.GroupBox GB_FuelInformation;
         private System.Windows.Forms.Label LB_TotalFuelRecords;
         private System.Windows.Forms.Label LB_TotalLitres;
         private System.Windows.Forms.Label LB_TotalFuelCost;
+        private System.Windows.Forms.Panel PL_InactiveUsers;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Label label3;
     }
 }

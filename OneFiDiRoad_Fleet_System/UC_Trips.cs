@@ -2447,9 +2447,7 @@ private void NUD_EndOdometerKm_ValueChanged(
 
         private void PanelBorderStyle()
         {
-            Theme.StylePanelBorders(panel1);
-            Theme.StylePanelBorders(panel2);
-            Theme.StylePanelBorders(panel3);
+            Theme.StylePanelBorders(PL_TripsUserHead);
             Theme.StylePanelBorders(panel4);
             Theme.StylePanelBorders(panel5);
             Theme.StylePanelBorders(panel6);
