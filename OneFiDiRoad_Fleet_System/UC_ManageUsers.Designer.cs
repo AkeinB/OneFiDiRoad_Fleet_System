@@ -368,6 +368,7 @@
             // BTN_AddUser
             // 
             this.BTN_AddUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_AddUser.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_AddUser.Location = new System.Drawing.Point(31, 877);
             this.BTN_AddUser.Name = "BTN_AddUser";
             this.BTN_AddUser.Size = new System.Drawing.Size(273, 38);
@@ -379,6 +380,7 @@
             // BTN_ReactivateUser
             // 
             this.BTN_ReactivateUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_ReactivateUser.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_ReactivateUser.Location = new System.Drawing.Point(369, 937);
             this.BTN_ReactivateUser.Name = "BTN_ReactivateUser";
             this.BTN_ReactivateUser.Size = new System.Drawing.Size(273, 38);
@@ -390,6 +392,7 @@
             // BTN_UpdateUser
             // 
             this.BTN_UpdateUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_UpdateUser.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_UpdateUser.Location = new System.Drawing.Point(369, 877);
             this.BTN_UpdateUser.Name = "BTN_UpdateUser";
             this.BTN_UpdateUser.Size = new System.Drawing.Size(273, 38);
@@ -401,6 +404,7 @@
             // BTN_DeactivateUser
             // 
             this.BTN_DeactivateUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_DeactivateUser.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_DeactivateUser.Location = new System.Drawing.Point(31, 937);
             this.BTN_DeactivateUser.Name = "BTN_DeactivateUser";
             this.BTN_DeactivateUser.Size = new System.Drawing.Size(273, 38);
@@ -412,6 +416,7 @@
             // BTN_RefreshUser
             // 
             this.BTN_RefreshUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_RefreshUser.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_RefreshUser.Location = new System.Drawing.Point(369, 999);
             this.BTN_RefreshUser.Name = "BTN_RefreshUser";
             this.BTN_RefreshUser.Size = new System.Drawing.Size(273, 38);
@@ -423,6 +428,7 @@
             // BTN_ResetPassword
             // 
             this.BTN_ResetPassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_ResetPassword.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_ResetPassword.Location = new System.Drawing.Point(698, 877);
             this.BTN_ResetPassword.Name = "BTN_ResetPassword";
             this.BTN_ResetPassword.Size = new System.Drawing.Size(273, 38);
@@ -434,6 +440,7 @@
             // BTN_ClearUser
             // 
             this.BTN_ClearUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_ClearUser.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_ClearUser.Location = new System.Drawing.Point(698, 937);
             this.BTN_ClearUser.Name = "BTN_ClearUser";
             this.BTN_ClearUser.Size = new System.Drawing.Size(273, 38);
@@ -473,7 +480,7 @@
             this.LB_UserManagment.AutoSize = true;
             this.LB_UserManagment.Location = new System.Drawing.Point(27, 10);
             this.LB_UserManagment.Name = "LB_UserManagment";
-            this.LB_UserManagment.Size = new System.Drawing.Size(88, 13);
+            this.LB_UserManagment.Size = new System.Drawing.Size(113, 17);
             this.LB_UserManagment.TabIndex = 29;
             this.LB_UserManagment.Text = "User Managment";
             // 
@@ -482,7 +489,7 @@
             this.LB_UserAccountsandPermissions.AutoSize = true;
             this.LB_UserAccountsandPermissions.Location = new System.Drawing.Point(55, 40);
             this.LB_UserAccountsandPermissions.Name = "LB_UserAccountsandPermissions";
-            this.LB_UserAccountsandPermissions.Size = new System.Drawing.Size(246, 13);
+            this.LB_UserAccountsandPermissions.Size = new System.Drawing.Size(313, 17);
             this.LB_UserAccountsandPermissions.TabIndex = 30;
             this.LB_UserAccountsandPermissions.Text = "Manage system accounts and access permissions.";
             // 
@@ -490,6 +497,7 @@
             // 
             this.PL_ManageUserHead.Controls.Add(this.LB_UserAccountsandPermissions);
             this.PL_ManageUserHead.Controls.Add(this.LB_UserManagment);
+            this.PL_ManageUserHead.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PL_ManageUserHead.Location = new System.Drawing.Point(31, 146);
             this.PL_ManageUserHead.Name = "PL_ManageUserHead";
             this.PL_ManageUserHead.Size = new System.Drawing.Size(940, 70);

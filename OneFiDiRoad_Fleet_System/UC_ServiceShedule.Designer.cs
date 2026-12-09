@@ -111,6 +111,7 @@
             // BTN_ClearSchedule
             // 
             this.BTN_ClearSchedule.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_ClearSchedule.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_ClearSchedule.Location = new System.Drawing.Point(699, 515);
             this.BTN_ClearSchedule.Name = "BTN_ClearSchedule";
             this.BTN_ClearSchedule.Size = new System.Drawing.Size(273, 38);
@@ -122,6 +123,7 @@
             // BTN_RecordService
             // 
             this.BTN_RecordService.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_RecordService.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_RecordService.Location = new System.Drawing.Point(32, 574);
             this.BTN_RecordService.Name = "BTN_RecordService";
             this.BTN_RecordService.Size = new System.Drawing.Size(273, 38);
@@ -133,6 +135,7 @@
             // BTN_UpdateSchedule
             // 
             this.BTN_UpdateSchedule.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_UpdateSchedule.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_UpdateSchedule.Location = new System.Drawing.Point(367, 515);
             this.BTN_UpdateSchedule.Name = "BTN_UpdateSchedule";
             this.BTN_UpdateSchedule.Size = new System.Drawing.Size(273, 38);
@@ -144,6 +147,7 @@
             // BTN_AddSchedule
             // 
             this.BTN_AddSchedule.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_AddSchedule.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_AddSchedule.Location = new System.Drawing.Point(32, 515);
             this.BTN_AddSchedule.Name = "BTN_AddSchedule";
             this.BTN_AddSchedule.Size = new System.Drawing.Size(273, 38);
@@ -182,6 +186,7 @@
             // BTN_RefreshSchedule
             // 
             this.BTN_RefreshSchedule.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_RefreshSchedule.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_RefreshSchedule.Location = new System.Drawing.Point(367, 574);
             this.BTN_RefreshSchedule.Name = "BTN_RefreshSchedule";
             this.BTN_RefreshSchedule.Size = new System.Drawing.Size(273, 38);
@@ -195,7 +200,7 @@
             this.LB_Track.AutoSize = true;
             this.LB_Track.Location = new System.Drawing.Point(55, 40);
             this.LB_Track.Name = "LB_Track";
-            this.LB_Track.Size = new System.Drawing.Size(346, 13);
+            this.LB_Track.Size = new System.Drawing.Size(453, 17);
             this.LB_Track.TabIndex = 24;
             this.LB_Track.Text = "Plan and manage upcoming servicing and prevent missed maintenance.";
             // 
@@ -204,7 +209,7 @@
             this.LB_ScheduleManagement.AutoSize = true;
             this.LB_ScheduleManagement.Location = new System.Drawing.Point(27, 10);
             this.LB_ScheduleManagement.Name = "LB_ScheduleManagement";
-            this.LB_ScheduleManagement.Size = new System.Drawing.Size(159, 13);
+            this.LB_ScheduleManagement.Size = new System.Drawing.Size(200, 17);
             this.LB_ScheduleManagement.TabIndex = 23;
             this.LB_ScheduleManagement.Text = "Service Schedule Management ";
             // 
@@ -364,6 +369,7 @@
             // 
             this.PL_ScheduleHead.Controls.Add(this.LB_ScheduleManagement);
             this.PL_ScheduleHead.Controls.Add(this.LB_Track);
+            this.PL_ScheduleHead.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PL_ScheduleHead.Location = new System.Drawing.Point(32, 146);
             this.PL_ScheduleHead.Name = "PL_ScheduleHead";
             this.PL_ScheduleHead.Size = new System.Drawing.Size(940, 70);

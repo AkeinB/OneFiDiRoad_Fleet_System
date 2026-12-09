@@ -457,6 +457,7 @@
             // 
             this.PL_AssignmentHead.Controls.Add(this.label1);
             this.PL_AssignmentHead.Controls.Add(this.LB_AssignmentsManagement);
+            this.PL_AssignmentHead.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PL_AssignmentHead.Location = new System.Drawing.Point(35, 122);
             this.PL_AssignmentHead.Name = "PL_AssignmentHead";
             this.PL_AssignmentHead.Size = new System.Drawing.Size(940, 70);
@@ -467,7 +468,7 @@
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(55, 40);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(197, 13);
+            this.label1.Size = new System.Drawing.Size(256, 17);
             this.label1.TabIndex = 34;
             this.label1.Text = "Manage vehicle and driver assignments.";
             // 
@@ -476,7 +477,7 @@
             this.LB_AssignmentsManagement.AutoSize = true;
             this.LB_AssignmentsManagement.Location = new System.Drawing.Point(27, 10);
             this.LB_AssignmentsManagement.Name = "LB_AssignmentsManagement";
-            this.LB_AssignmentsManagement.Size = new System.Drawing.Size(131, 13);
+            this.LB_AssignmentsManagement.Size = new System.Drawing.Size(172, 17);
             this.LB_AssignmentsManagement.TabIndex = 33;
             this.LB_AssignmentsManagement.Text = "Assignments Management";
             // 
