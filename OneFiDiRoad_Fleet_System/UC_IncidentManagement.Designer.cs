@@ -104,6 +104,7 @@
             // BTN_RefreshIncident
             // 
             this.BTN_RefreshIncident.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_RefreshIncident.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_RefreshIncident.Location = new System.Drawing.Point(364, 919);
             this.BTN_RefreshIncident.Name = "BTN_RefreshIncident";
             this.BTN_RefreshIncident.Size = new System.Drawing.Size(273, 38);
@@ -115,6 +116,7 @@
             // BTN_ClearIncident
             // 
             this.BTN_ClearIncident.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_ClearIncident.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_ClearIncident.Location = new System.Drawing.Point(30, 919);
             this.BTN_ClearIncident.Name = "BTN_ClearIncident";
             this.BTN_ClearIncident.Size = new System.Drawing.Size(273, 38);
@@ -126,6 +128,7 @@
             // BTN_CloseIncident
             // 
             this.BTN_CloseIncident.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_CloseIncident.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_CloseIncident.Location = new System.Drawing.Point(697, 853);
             this.BTN_CloseIncident.Name = "BTN_CloseIncident";
             this.BTN_CloseIncident.Size = new System.Drawing.Size(273, 38);
@@ -137,6 +140,7 @@
             // BTN_UpdateIncident
             // 
             this.BTN_UpdateIncident.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_UpdateIncident.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_UpdateIncident.Location = new System.Drawing.Point(364, 853);
             this.BTN_UpdateIncident.Name = "BTN_UpdateIncident";
             this.BTN_UpdateIncident.Size = new System.Drawing.Size(273, 38);
@@ -148,6 +152,7 @@
             // BTN_AddIncidentReport
             // 
             this.BTN_AddIncidentReport.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_AddIncidentReport.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_AddIncidentReport.Location = new System.Drawing.Point(30, 853);
             this.BTN_AddIncidentReport.Name = "BTN_AddIncidentReport";
             this.BTN_AddIncidentReport.Size = new System.Drawing.Size(273, 38);
@@ -447,6 +452,7 @@
             // 
             this.PL_IncidentHead.Controls.Add(this.LB_Track);
             this.PL_IncidentHead.Controls.Add(this.LB_IncidentsManagement);
+            this.PL_IncidentHead.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PL_IncidentHead.Location = new System.Drawing.Point(30, 144);
             this.PL_IncidentHead.Name = "PL_IncidentHead";
             this.PL_IncidentHead.Size = new System.Drawing.Size(940, 70);
@@ -457,7 +463,7 @@
             this.LB_Track.AutoSize = true;
             this.LB_Track.Location = new System.Drawing.Point(55, 40);
             this.LB_Track.Name = "LB_Track";
-            this.LB_Track.Size = new System.Drawing.Size(272, 13);
+            this.LB_Track.Size = new System.Drawing.Size(350, 17);
             this.LB_Track.TabIndex = 31;
             this.LB_Track.Text = "Manage accidents, vehicle damages and investigations.";
             // 
@@ -466,7 +472,7 @@
             this.LB_IncidentsManagement.AutoSize = true;
             this.LB_IncidentsManagement.Location = new System.Drawing.Point(27, 10);
             this.LB_IncidentsManagement.Name = "LB_IncidentsManagement";
-            this.LB_IncidentsManagement.Size = new System.Drawing.Size(118, 13);
+            this.LB_IncidentsManagement.Size = new System.Drawing.Size(153, 17);
             this.LB_IncidentsManagement.TabIndex = 30;
             this.LB_IncidentsManagement.Text = "Incidents Management ";
             // 

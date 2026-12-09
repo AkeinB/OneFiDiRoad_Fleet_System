@@ -82,6 +82,7 @@
             // 
             this.PL_ManageUserHead.Controls.Add(this.LB_UserAccountsandPermissions);
             this.PL_ManageUserHead.Controls.Add(this.LB_UserManagment);
+            this.PL_ManageUserHead.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PL_ManageUserHead.Location = new System.Drawing.Point(38, 162);
             this.PL_ManageUserHead.Name = "PL_ManageUserHead";
             this.PL_ManageUserHead.Size = new System.Drawing.Size(940, 70);
@@ -92,7 +93,7 @@
             this.LB_UserAccountsandPermissions.AutoSize = true;
             this.LB_UserAccountsandPermissions.Location = new System.Drawing.Point(55, 40);
             this.LB_UserAccountsandPermissions.Name = "LB_UserAccountsandPermissions";
-            this.LB_UserAccountsandPermissions.Size = new System.Drawing.Size(259, 13);
+            this.LB_UserAccountsandPermissions.Size = new System.Drawing.Size(337, 17);
             this.LB_UserAccountsandPermissions.TabIndex = 30;
             this.LB_UserAccountsandPermissions.Text = "Manage User accounts and and edit User information";
             // 
@@ -101,13 +102,14 @@
             this.LB_UserManagment.AutoSize = true;
             this.LB_UserManagment.Location = new System.Drawing.Point(27, 10);
             this.LB_UserManagment.Name = "LB_UserManagment";
-            this.LB_UserManagment.Size = new System.Drawing.Size(102, 13);
+            this.LB_UserManagment.Size = new System.Drawing.Size(136, 17);
             this.LB_UserManagment.TabIndex = 29;
             this.LB_UserManagment.Text = "Account Information";
             // 
             // BTN_UpdateUser
             // 
             this.BTN_UpdateUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_UpdateUser.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_UpdateUser.Location = new System.Drawing.Point(215, 675);
             this.BTN_UpdateUser.Name = "BTN_UpdateUser";
             this.BTN_UpdateUser.Size = new System.Drawing.Size(273, 38);
@@ -269,6 +271,7 @@
             // BTN_ChangePassword
             // 
             this.BTN_ChangePassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_ChangePassword.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_ChangePassword.Location = new System.Drawing.Point(522, 675);
             this.BTN_ChangePassword.Name = "BTN_ChangePassword";
             this.BTN_ChangePassword.Size = new System.Drawing.Size(273, 38);

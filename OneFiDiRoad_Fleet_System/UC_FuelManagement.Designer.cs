@@ -74,10 +74,10 @@
             this.LB_TotalLitres = new System.Windows.Forms.Label();
             this.LB_TotalFuelCost = new System.Windows.Forms.Label();
             this.PL_InactiveUsers = new System.Windows.Forms.Panel();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
+            this.panel1 = new System.Windows.Forms.Panel();
             this.label2 = new System.Windows.Forms.Label();
+            this.panel2 = new System.Windows.Forms.Panel();
             this.label3 = new System.Windows.Forms.Label();
             this.PL_UserBar.SuspendLayout();
             this.panel6.SuspendLayout();
@@ -296,7 +296,7 @@
             // CB_PaymentMethod
             // 
             this.CB_PaymentMethod.FormattingEnabled = true;
-            this.CB_PaymentMethod.Location = new System.Drawing.Point(94, 59);
+            this.CB_PaymentMethod.Location = new System.Drawing.Point(80, 59);
             this.CB_PaymentMethod.Name = "CB_PaymentMethod";
             this.CB_PaymentMethod.Size = new System.Drawing.Size(340, 21);
             this.CB_PaymentMethod.TabIndex = 18;
@@ -313,7 +313,7 @@
             // LB_PaymentMethod
             // 
             this.LB_PaymentMethod.AutoSize = true;
-            this.LB_PaymentMethod.Location = new System.Drawing.Point(89, 43);
+            this.LB_PaymentMethod.Location = new System.Drawing.Point(77, 43);
             this.LB_PaymentMethod.Name = "LB_PaymentMethod";
             this.LB_PaymentMethod.Size = new System.Drawing.Size(87, 13);
             this.LB_PaymentMethod.TabIndex = 12;
@@ -440,7 +440,7 @@
             // CB_Vehicle
             // 
             this.CB_Vehicle.FormattingEnabled = true;
-            this.CB_Vehicle.Location = new System.Drawing.Point(78, 55);
+            this.CB_Vehicle.Location = new System.Drawing.Point(80, 55);
             this.CB_Vehicle.Name = "CB_Vehicle";
             this.CB_Vehicle.Size = new System.Drawing.Size(340, 21);
             this.CB_Vehicle.TabIndex = 6;
@@ -503,7 +503,7 @@
             // 
             this.PL_FuelHead.Controls.Add(this.LB_Managefuelpurchases);
             this.PL_FuelHead.Controls.Add(this.LB_FuelManagement);
-            this.PL_FuelHead.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.PL_FuelHead.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PL_FuelHead.Location = new System.Drawing.Point(36, 146);
             this.PL_FuelHead.Name = "PL_FuelHead";
             this.PL_FuelHead.Size = new System.Drawing.Size(940, 70);
@@ -514,7 +514,7 @@
             this.LB_Managefuelpurchases.AutoSize = true;
             this.LB_Managefuelpurchases.Location = new System.Drawing.Point(55, 40);
             this.LB_Managefuelpurchases.Name = "LB_Managefuelpurchases";
-            this.LB_Managefuelpurchases.Size = new System.Drawing.Size(321, 16);
+            this.LB_Managefuelpurchases.Size = new System.Drawing.Size(341, 17);
             this.LB_Managefuelpurchases.TabIndex = 48;
             this.LB_Managefuelpurchases.Text = "Manage fuel purchases and monitor fleet expenditure";
             // 
@@ -523,7 +523,7 @@
             this.LB_FuelManagement.AutoSize = true;
             this.LB_FuelManagement.Location = new System.Drawing.Point(27, 10);
             this.LB_FuelManagement.Name = "LB_FuelManagement";
-            this.LB_FuelManagement.Size = new System.Drawing.Size(115, 16);
+            this.LB_FuelManagement.Size = new System.Drawing.Size(119, 17);
             this.LB_FuelManagement.TabIndex = 47;
             this.LB_FuelManagement.Text = "Fuel Management";
             // 
@@ -563,24 +563,6 @@
             this.PL_InactiveUsers.Size = new System.Drawing.Size(305, 66);
             this.PL_InactiveUsers.TabIndex = 58;
             // 
-            // panel1
-            // 
-            this.panel1.Controls.Add(this.label2);
-            this.panel1.Controls.Add(this.LB_TotalLitres);
-            this.panel1.Location = new System.Drawing.Point(356, 233);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(305, 66);
-            this.panel1.TabIndex = 17;
-            // 
-            // panel2
-            // 
-            this.panel2.Controls.Add(this.label3);
-            this.panel2.Controls.Add(this.LB_TotalFuelCost);
-            this.panel2.Location = new System.Drawing.Point(675, 233);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(305, 66);
-            this.panel2.TabIndex = 17;
-            // 
             // label1
             // 
             this.label1.AutoSize = true;
@@ -590,6 +572,15 @@
             this.label1.TabIndex = 1;
             this.label1.Text = "Total Fuel Records";
             // 
+            // panel1
+            // 
+            this.panel1.Controls.Add(this.label2);
+            this.panel1.Controls.Add(this.LB_TotalLitres);
+            this.panel1.Location = new System.Drawing.Point(356, 233);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(305, 66);
+            this.panel1.TabIndex = 17;
+            // 
             // label2
             // 
             this.label2.AutoSize = true;
@@ -598,6 +589,15 @@
             this.label2.Size = new System.Drawing.Size(59, 13);
             this.label2.TabIndex = 2;
             this.label2.Text = "Total Litres";
+            // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.label3);
+            this.panel2.Controls.Add(this.LB_TotalFuelCost);
+            this.panel2.Location = new System.Drawing.Point(675, 233);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(305, 66);
+            this.panel2.TabIndex = 17;
             // 
             // label3
             // 

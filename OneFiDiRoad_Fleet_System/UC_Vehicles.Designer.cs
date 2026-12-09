@@ -496,6 +496,7 @@
             // PL_VehicleHead
             // 
             this.PL_VehicleHead.Controls.Add(this.label_VehicleManagement);
+            this.PL_VehicleHead.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PL_VehicleHead.Location = new System.Drawing.Point(31, 124);
             this.PL_VehicleHead.Name = "PL_VehicleHead";
             this.PL_VehicleHead.Size = new System.Drawing.Size(940, 70);
@@ -507,7 +508,7 @@
             this.label_VehicleManagement.AutoSize = true;
             this.label_VehicleManagement.Location = new System.Drawing.Point(27, 10);
             this.label_VehicleManagement.Name = "label_VehicleManagement";
-            this.label_VehicleManagement.Size = new System.Drawing.Size(107, 13);
+            this.label_VehicleManagement.Size = new System.Drawing.Size(137, 17);
             this.label_VehicleManagement.TabIndex = 0;
             this.label_VehicleManagement.Text = "Vehicle Management";
             // 

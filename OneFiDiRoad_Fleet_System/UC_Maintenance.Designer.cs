@@ -284,6 +284,7 @@
             // BTN_AddMaintenance
             // 
             this.BTN_AddMaintenance.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_AddMaintenance.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_AddMaintenance.Location = new System.Drawing.Point(173, 662);
             this.BTN_AddMaintenance.Name = "BTN_AddMaintenance";
             this.BTN_AddMaintenance.Size = new System.Drawing.Size(273, 38);
@@ -295,6 +296,7 @@
             // BTN_UpdateRecord
             // 
             this.BTN_UpdateRecord.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_UpdateRecord.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_UpdateRecord.Location = new System.Drawing.Point(590, 662);
             this.BTN_UpdateRecord.Name = "BTN_UpdateRecord";
             this.BTN_UpdateRecord.Size = new System.Drawing.Size(273, 38);
@@ -306,6 +308,7 @@
             // BTN_ClearRecord
             // 
             this.BTN_ClearRecord.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_ClearRecord.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_ClearRecord.Location = new System.Drawing.Point(173, 727);
             this.BTN_ClearRecord.Name = "BTN_ClearRecord";
             this.BTN_ClearRecord.Size = new System.Drawing.Size(273, 34);
@@ -317,6 +320,7 @@
             // BTN_RefreshMaintenance
             // 
             this.BTN_RefreshMaintenance.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_RefreshMaintenance.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.BTN_RefreshMaintenance.Location = new System.Drawing.Point(590, 727);
             this.BTN_RefreshMaintenance.Name = "BTN_RefreshMaintenance";
             this.BTN_RefreshMaintenance.Size = new System.Drawing.Size(273, 34);
@@ -330,7 +334,7 @@
             this.LB_MaintenanceManagement.AutoSize = true;
             this.LB_MaintenanceManagement.Location = new System.Drawing.Point(27, 10);
             this.LB_MaintenanceManagement.Name = "LB_MaintenanceManagement";
-            this.LB_MaintenanceManagement.Size = new System.Drawing.Size(137, 13);
+            this.LB_MaintenanceManagement.Size = new System.Drawing.Size(176, 17);
             this.LB_MaintenanceManagement.TabIndex = 16;
             this.LB_MaintenanceManagement.Text = "Maintenance Management ";
             // 
@@ -339,7 +343,7 @@
             this.LB_Track.AutoSize = true;
             this.LB_Track.Location = new System.Drawing.Point(55, 40);
             this.LB_Track.Name = "LB_Track";
-            this.LB_Track.Size = new System.Drawing.Size(270, 13);
+            this.LB_Track.Size = new System.Drawing.Size(346, 17);
             this.LB_Track.TabIndex = 17;
             this.LB_Track.Text = "Track vehicle repairs, servicing and maintenance costs.";
             // 
@@ -438,6 +442,7 @@
             // 
             this.PL_MaintenanceHead.Controls.Add(this.LB_MaintenanceManagement);
             this.PL_MaintenanceHead.Controls.Add(this.LB_Track);
+            this.PL_MaintenanceHead.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PL_MaintenanceHead.Location = new System.Drawing.Point(34, 146);
             this.PL_MaintenanceHead.Name = "PL_MaintenanceHead";
             this.PL_MaintenanceHead.Size = new System.Drawing.Size(940, 70);

@@ -441,6 +441,7 @@
             // 
             this.PL_TripsUserHead.Controls.Add(this.LB_TripsManagement);
             this.PL_TripsUserHead.Controls.Add(this.LB_Recordvehiclejourneys);
+            this.PL_TripsUserHead.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PL_TripsUserHead.Location = new System.Drawing.Point(45, 136);
             this.PL_TripsUserHead.Name = "PL_TripsUserHead";
             this.PL_TripsUserHead.Size = new System.Drawing.Size(947, 70);

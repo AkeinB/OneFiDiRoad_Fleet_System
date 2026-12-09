@@ -548,6 +548,7 @@
             // 
             this.PL_DriversHead.Controls.Add(this.label1);
             this.PL_DriversHead.Controls.Add(this.LB_DriversManagement);
+            this.PL_DriversHead.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.PL_DriversHead.Location = new System.Drawing.Point(39, 124);
             this.PL_DriversHead.Name = "PL_DriversHead";
             this.PL_DriversHead.Size = new System.Drawing.Size(940, 70);
@@ -558,7 +559,7 @@
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(55, 40);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(208, 13);
+            this.label1.Size = new System.Drawing.Size(277, 17);
             this.label1.TabIndex = 24;
             this.label1.Text = "Register, manage and monitor fleet drivers.";
             // 
@@ -567,7 +568,7 @@
             this.LB_DriversManagement.AutoSize = true;
             this.LB_DriversManagement.Location = new System.Drawing.Point(27, 10);
             this.LB_DriversManagement.Name = "LB_DriversManagement";
-            this.LB_DriversManagement.Size = new System.Drawing.Size(105, 13);
+            this.LB_DriversManagement.Size = new System.Drawing.Size(137, 17);
             this.LB_DriversManagement.TabIndex = 23;
             this.LB_DriversManagement.Text = "Drivers Management";
             // 
