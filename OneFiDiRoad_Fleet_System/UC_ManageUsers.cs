@@ -80,6 +80,10 @@ namespace OneFiDiRoad_Fleet_System
                 OneFiDiRoad.Users.Add(user);
                 OneFiDiRoad.SaveChanges();
 
+                MessageBox.Show("User Added Succesfully");
+                MessageBox.Show("New User Accounts are set to Inactive by default," +
+                    "Active the account for it to be accessable ");
+
                 PopulateDataGrid();
                 ClearUserFields();
                 UpdatestatisticsCard();
@@ -92,6 +96,8 @@ namespace OneFiDiRoad_Fleet_System
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
+
+            
             
         }
 

@@ -334,7 +334,7 @@
             this.LB_AccountActive.Name = "LB_AccountActive";
             this.LB_AccountActive.Size = new System.Drawing.Size(80, 13);
             this.LB_AccountActive.TabIndex = 2;
-            this.LB_AccountActive.Text = "Account Active";
+            this.LB_AccountActive.Text = "Account Status";
             // 
             // CB_Role
             // 

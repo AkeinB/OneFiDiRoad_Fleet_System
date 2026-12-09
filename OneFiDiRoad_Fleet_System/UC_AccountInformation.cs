@@ -31,7 +31,9 @@ namespace OneFiDiRoad_Fleet_System
         private void UC_AccountInformation_Load(object sender, EventArgs e)
         {
             PopulateFields();
-            var userInfo = OneFiDiRoad.Users.FirstOrDefault(u => u.UserID == _userinfo.UserID);
+            hidePassword(TB_ConfirmNewPassword);
+            hidePassword(TB_NewPassword);
+            hidePassword(TB_OldPassword);
         }
 
         // ==================================================================================================================
@@ -130,6 +132,7 @@ namespace OneFiDiRoad_Fleet_System
                     // Update password
                     userInfo.PasswordHash = newPassword;
                     OneFiDiRoad.SaveChanges();
+                    ClearPasswordField();
 
                     MessageBox.Show("Password Updated");
                 }
@@ -154,6 +157,18 @@ namespace OneFiDiRoad_Fleet_System
             TB_LastName.Text = userInfo.LastName;
             TB_Email.Text = userInfo.Email;
 
+        }
+
+        private void ClearPasswordField()
+        {
+            TB_ConfirmNewPassword.Text = null;
+            TB_NewPassword.Text = null;
+            TB_OldPassword.Text = null;
+        }
+
+        private void hidePassword(TextBox tb)
+        {
+            tb.PasswordChar = '*';
         }
 
         private void PanelBorderStyle()

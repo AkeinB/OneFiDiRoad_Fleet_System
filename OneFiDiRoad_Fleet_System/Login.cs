@@ -48,7 +48,8 @@ namespace OneFiDiRoad_Fleet_System
 
                 // Check if the password is correct and the user is active
                 bool isLoginValid = (user.PasswordHash == password && user.IsActive == true);
-                
+
+               
                 // Get the user ID of the found user
                 var userId = user.UserID;
 
@@ -62,10 +63,18 @@ namespace OneFiDiRoad_Fleet_System
                 //Add the login history to the database and save changes
                 OneFiDiRoad.LoginHistories.Add(loginhistory);
                 OneFiDiRoad.SaveChanges();
-                
 
+                // if user credentials are right but account is inactive
+                if (user.IsActive == false)
+                {
+                    MessageBox.Show("Access Denied! Please Contact administrator",
+                        "WARNING!",MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    return;
+                }
                 //Block entry if invalid, or proceed if valid
-                if (!isLoginValid)
+                else if (!isLoginValid)
                 {
                     MessageBox.Show("Please provide valid credentials");
                     return;
