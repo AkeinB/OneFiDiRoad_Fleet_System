@@ -331,7 +331,7 @@ namespace OneFiDiRoad_Fleet_System
         //HELPER METHODS
         public void PopulateDataGrid()
         {
-            var user = OneFiDiRoad.Users.Select(u => new
+            var user = OneFiDiRoad.Users.OrderByDescending(u => u.CreatedAt).Select(u => new
             {
                 u.UserID,
                 u.UserName,
@@ -386,7 +386,7 @@ namespace OneFiDiRoad_Fleet_System
             });
 
 
-            
+            CB_AccountStatus.Enabled = false;
             CB_Role.SelectedIndex = -1;
             CB_AccountStatus.SelectedIndex = -1;
            

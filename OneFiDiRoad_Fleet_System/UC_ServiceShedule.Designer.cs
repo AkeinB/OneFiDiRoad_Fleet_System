@@ -96,7 +96,7 @@
             this.PL_Overdue.Controls.Add(this.LB_Overdue);
             this.PL_Overdue.Location = new System.Drawing.Point(95, 16);
             this.PL_Overdue.Name = "PL_Overdue";
-            this.PL_Overdue.Size = new System.Drawing.Size(223, 66);
+            this.PL_Overdue.Size = new System.Drawing.Size(305, 66);
             this.PL_Overdue.TabIndex = 27;
             // 
             // LB_Overdue

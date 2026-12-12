@@ -229,6 +229,9 @@ namespace OneFiDiRoad_Fleet_System
             NUD_Odometer.Value =
                 Convert.ToDecimal(row.Cells["NextServiceOdometerKm"].Value);
 
+            //Populate date time field
+            DTP_NextServiceDate.Value = Convert.ToDateTime("NextServiceDate");
+
             // Populate select vehicle
             CB_SelectVehicle.Text =
                 Convert.ToString(row.Cells["Model"].Value);
@@ -245,7 +248,7 @@ namespace OneFiDiRoad_Fleet_System
 
         private void PopulateDataGrid()
         {
-            var serviceSchedule = OneFiDiRoad.ServiceSchedules.Select(s => new
+            var serviceSchedule = OneFiDiRoad.ServiceSchedules.OrderByDescending(s => s.NextServiceDate).Select(s => new
             {
                 s.ScheduleID,
                 Model = s.Vehicle.Model,

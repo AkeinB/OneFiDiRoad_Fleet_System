@@ -43,13 +43,9 @@
             this.TB_Username = new System.Windows.Forms.TextBox();
             this.TB_Email = new System.Windows.Forms.TextBox();
             this.TB_LastName = new System.Windows.Forms.TextBox();
-            this.TB_Password = new System.Windows.Forms.TextBox();
-            this.TB_ConfirmPassword = new System.Windows.Forms.TextBox();
             this.LB_FirstName = new System.Windows.Forms.Label();
-            this.LB_ConfirmPassword = new System.Windows.Forms.Label();
             this.LB_Email = new System.Windows.Forms.Label();
             this.LB_LastName = new System.Windows.Forms.Label();
-            this.LB_Password = new System.Windows.Forms.Label();
             this.LB_Username = new System.Windows.Forms.Label();
             this.LB_AccountInformation = new System.Windows.Forms.Label();
             this.PL_AccountInformation = new System.Windows.Forms.Panel();
@@ -212,20 +208,6 @@
             this.TB_LastName.Size = new System.Drawing.Size(340, 20);
             this.TB_LastName.TabIndex = 3;
             // 
-            // TB_Password
-            // 
-            this.TB_Password.Location = new System.Drawing.Point(99, 239);
-            this.TB_Password.Name = "TB_Password";
-            this.TB_Password.Size = new System.Drawing.Size(340, 20);
-            this.TB_Password.TabIndex = 4;
-            // 
-            // TB_ConfirmPassword
-            // 
-            this.TB_ConfirmPassword.Location = new System.Drawing.Point(524, 239);
-            this.TB_ConfirmPassword.Name = "TB_ConfirmPassword";
-            this.TB_ConfirmPassword.Size = new System.Drawing.Size(340, 20);
-            this.TB_ConfirmPassword.TabIndex = 5;
-            // 
             // LB_FirstName
             // 
             this.LB_FirstName.AutoSize = true;
@@ -234,15 +216,6 @@
             this.LB_FirstName.Size = new System.Drawing.Size(57, 13);
             this.LB_FirstName.TabIndex = 6;
             this.LB_FirstName.Text = "First Name";
-            // 
-            // LB_ConfirmPassword
-            // 
-            this.LB_ConfirmPassword.AutoSize = true;
-            this.LB_ConfirmPassword.Location = new System.Drawing.Point(521, 223);
-            this.LB_ConfirmPassword.Name = "LB_ConfirmPassword";
-            this.LB_ConfirmPassword.Size = new System.Drawing.Size(91, 13);
-            this.LB_ConfirmPassword.TabIndex = 7;
-            this.LB_ConfirmPassword.Text = "Confirm Password";
             // 
             // LB_Email
             // 
@@ -261,15 +234,6 @@
             this.LB_LastName.Size = new System.Drawing.Size(58, 13);
             this.LB_LastName.TabIndex = 9;
             this.LB_LastName.Text = "Last Name";
-            // 
-            // LB_Password
-            // 
-            this.LB_Password.AutoSize = true;
-            this.LB_Password.Location = new System.Drawing.Point(99, 223);
-            this.LB_Password.Name = "LB_Password";
-            this.LB_Password.Size = new System.Drawing.Size(53, 13);
-            this.LB_Password.TabIndex = 10;
-            this.LB_Password.Text = "Password";
             // 
             // LB_Username
             // 
@@ -293,20 +257,16 @@
             // 
             this.PL_AccountInformation.Controls.Add(this.LB_AccountInformation);
             this.PL_AccountInformation.Controls.Add(this.LB_Username);
-            this.PL_AccountInformation.Controls.Add(this.LB_Password);
             this.PL_AccountInformation.Controls.Add(this.LB_LastName);
             this.PL_AccountInformation.Controls.Add(this.LB_Email);
-            this.PL_AccountInformation.Controls.Add(this.LB_ConfirmPassword);
             this.PL_AccountInformation.Controls.Add(this.LB_FirstName);
-            this.PL_AccountInformation.Controls.Add(this.TB_ConfirmPassword);
-            this.PL_AccountInformation.Controls.Add(this.TB_Password);
             this.PL_AccountInformation.Controls.Add(this.TB_LastName);
             this.PL_AccountInformation.Controls.Add(this.TB_Email);
             this.PL_AccountInformation.Controls.Add(this.TB_Username);
             this.PL_AccountInformation.Controls.Add(this.TB_FirstName);
             this.PL_AccountInformation.Location = new System.Drawing.Point(31, 345);
             this.PL_AccountInformation.Name = "PL_AccountInformation";
-            this.PL_AccountInformation.Size = new System.Drawing.Size(940, 303);
+            this.PL_AccountInformation.Size = new System.Drawing.Size(940, 212);
             this.PL_AccountInformation.TabIndex = 17;
             // 
             // LB_AccessPermissions
@@ -330,7 +290,7 @@
             // LB_AccountActive
             // 
             this.LB_AccountActive.AutoSize = true;
-            this.LB_AccountActive.Location = new System.Drawing.Point(544, 62);
+            this.LB_AccountActive.Location = new System.Drawing.Point(547, 63);
             this.LB_AccountActive.Name = "LB_AccountActive";
             this.LB_AccountActive.Size = new System.Drawing.Size(80, 13);
             this.LB_AccountActive.TabIndex = 2;
@@ -348,7 +308,7 @@
             // CB_AccountStatus
             // 
             this.CB_AccountStatus.FormattingEnabled = true;
-            this.CB_AccountStatus.Location = new System.Drawing.Point(547, 86);
+            this.CB_AccountStatus.Location = new System.Drawing.Point(547, 87);
             this.CB_AccountStatus.Name = "CB_AccountStatus";
             this.CB_AccountStatus.Size = new System.Drawing.Size(340, 21);
             this.CB_AccountStatus.TabIndex = 4;
@@ -360,7 +320,7 @@
             this.PL_AccessPermissons.Controls.Add(this.LB_AccountActive);
             this.PL_AccessPermissons.Controls.Add(this.LB_Role);
             this.PL_AccessPermissons.Controls.Add(this.LB_AccessPermissions);
-            this.PL_AccessPermissons.Location = new System.Drawing.Point(31, 683);
+            this.PL_AccessPermissons.Location = new System.Drawing.Point(31, 583);
             this.PL_AccessPermissons.Name = "PL_AccessPermissons";
             this.PL_AccessPermissons.Size = new System.Drawing.Size(940, 171);
             this.PL_AccessPermissons.TabIndex = 18;
@@ -369,7 +329,7 @@
             // 
             this.BTN_AddUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_AddUser.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BTN_AddUser.Location = new System.Drawing.Point(31, 877);
+            this.BTN_AddUser.Location = new System.Drawing.Point(34, 780);
             this.BTN_AddUser.Name = "BTN_AddUser";
             this.BTN_AddUser.Size = new System.Drawing.Size(273, 38);
             this.BTN_AddUser.TabIndex = 19;
@@ -381,11 +341,11 @@
             // 
             this.BTN_ReactivateUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_ReactivateUser.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BTN_ReactivateUser.Location = new System.Drawing.Point(369, 937);
+            this.BTN_ReactivateUser.Location = new System.Drawing.Point(372, 840);
             this.BTN_ReactivateUser.Name = "BTN_ReactivateUser";
             this.BTN_ReactivateUser.Size = new System.Drawing.Size(273, 38);
             this.BTN_ReactivateUser.TabIndex = 20;
-            this.BTN_ReactivateUser.Text = "Reactivate User";
+            this.BTN_ReactivateUser.Text = "Activate User";
             this.BTN_ReactivateUser.UseVisualStyleBackColor = true;
             this.BTN_ReactivateUser.Click += new System.EventHandler(this.BTN_ReactivateUser_Click);
             // 
@@ -393,7 +353,7 @@
             // 
             this.BTN_UpdateUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_UpdateUser.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BTN_UpdateUser.Location = new System.Drawing.Point(369, 877);
+            this.BTN_UpdateUser.Location = new System.Drawing.Point(372, 780);
             this.BTN_UpdateUser.Name = "BTN_UpdateUser";
             this.BTN_UpdateUser.Size = new System.Drawing.Size(273, 38);
             this.BTN_UpdateUser.TabIndex = 21;
@@ -405,7 +365,7 @@
             // 
             this.BTN_DeactivateUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_DeactivateUser.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BTN_DeactivateUser.Location = new System.Drawing.Point(31, 937);
+            this.BTN_DeactivateUser.Location = new System.Drawing.Point(34, 840);
             this.BTN_DeactivateUser.Name = "BTN_DeactivateUser";
             this.BTN_DeactivateUser.Size = new System.Drawing.Size(273, 38);
             this.BTN_DeactivateUser.TabIndex = 22;
@@ -417,7 +377,7 @@
             // 
             this.BTN_RefreshUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_RefreshUser.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BTN_RefreshUser.Location = new System.Drawing.Point(369, 999);
+            this.BTN_RefreshUser.Location = new System.Drawing.Point(372, 902);
             this.BTN_RefreshUser.Name = "BTN_RefreshUser";
             this.BTN_RefreshUser.Size = new System.Drawing.Size(273, 38);
             this.BTN_RefreshUser.TabIndex = 23;
@@ -429,7 +389,7 @@
             // 
             this.BTN_ResetPassword.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_ResetPassword.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BTN_ResetPassword.Location = new System.Drawing.Point(698, 877);
+            this.BTN_ResetPassword.Location = new System.Drawing.Point(701, 780);
             this.BTN_ResetPassword.Name = "BTN_ResetPassword";
             this.BTN_ResetPassword.Size = new System.Drawing.Size(273, 38);
             this.BTN_ResetPassword.TabIndex = 24;
@@ -441,7 +401,7 @@
             // 
             this.BTN_ClearUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.BTN_ClearUser.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BTN_ClearUser.Location = new System.Drawing.Point(698, 937);
+            this.BTN_ClearUser.Location = new System.Drawing.Point(701, 840);
             this.BTN_ClearUser.Name = "BTN_ClearUser";
             this.BTN_ClearUser.Size = new System.Drawing.Size(273, 38);
             this.BTN_ClearUser.TabIndex = 25;
@@ -451,7 +411,7 @@
             // 
             // DVG_UserList
             // 
-            this.DVG_UserList.Location = new System.Drawing.Point(30, 75);
+            this.DVG_UserList.Location = new System.Drawing.Point(22, 75);
             this.DVG_UserList.Name = "DVG_UserList";
             this.DVG_UserList.Size = new System.Drawing.Size(898, 374);
             this.DVG_UserList.TabIndex = 2;
@@ -460,7 +420,7 @@
             // LB_UserDetails
             // 
             this.LB_UserDetails.AutoSize = true;
-            this.LB_UserDetails.Location = new System.Drawing.Point(416, 30);
+            this.LB_UserDetails.Location = new System.Drawing.Point(434, 32);
             this.LB_UserDetails.Name = "LB_UserDetails";
             this.LB_UserDetails.Size = new System.Drawing.Size(64, 13);
             this.LB_UserDetails.TabIndex = 1;
@@ -470,7 +430,7 @@
             // 
             this.PL_UserDetails.Controls.Add(this.LB_UserDetails);
             this.PL_UserDetails.Controls.Add(this.DVG_UserList);
-            this.PL_UserDetails.Location = new System.Drawing.Point(31, 1064);
+            this.PL_UserDetails.Location = new System.Drawing.Point(34, 990);
             this.PL_UserDetails.Name = "PL_UserDetails";
             this.PL_UserDetails.Size = new System.Drawing.Size(940, 478);
             this.PL_UserDetails.TabIndex = 26;
@@ -523,7 +483,7 @@
             this.Controls.Add(this.PL_TotalUsers);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_ManageUsers";
-            this.Size = new System.Drawing.Size(1025, 1563);
+            this.Size = new System.Drawing.Size(1025, 1495);
             this.Load += new System.EventHandler(this.UC_ManageUsers_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
@@ -563,13 +523,9 @@
         private System.Windows.Forms.TextBox TB_Username;
         private System.Windows.Forms.TextBox TB_Email;
         private System.Windows.Forms.TextBox TB_LastName;
-        private System.Windows.Forms.TextBox TB_Password;
-        private System.Windows.Forms.TextBox TB_ConfirmPassword;
         private System.Windows.Forms.Label LB_FirstName;
-        private System.Windows.Forms.Label LB_ConfirmPassword;
         private System.Windows.Forms.Label LB_Email;
         private System.Windows.Forms.Label LB_LastName;
-        private System.Windows.Forms.Label LB_Password;
         private System.Windows.Forms.Label LB_Username;
         private System.Windows.Forms.Label LB_AccountInformation;
         private System.Windows.Forms.Panel PL_AccountInformation;
