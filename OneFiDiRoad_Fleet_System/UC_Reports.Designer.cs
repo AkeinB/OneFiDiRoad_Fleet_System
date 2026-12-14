@@ -46,11 +46,21 @@
             this.DTP_DateTo = new System.Windows.Forms.DateTimePicker();
             this.DTP_DateFrom = new System.Windows.Forms.DateTimePicker();
             this.CB_ReportType = new System.Windows.Forms.ComboBox();
-            this.PL_ContentPanle3 = new System.Windows.Forms.Panel();
+            this.LB_Reports = new System.Windows.Forms.Label();
+            this.LB_Track = new System.Windows.Forms.Label();
+            this.LB_ScheduleInformation = new System.Windows.Forms.Label();
+            this.BTN_ClearSchedule = new System.Windows.Forms.Button();
+            this.BTN_Search = new System.Windows.Forms.Button();
+            this.BTN_Export = new System.Windows.Forms.Button();
+            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+            this.label1 = new System.Windows.Forms.Label();
+            this.LB_RecordsFoundAmount = new System.Windows.Forms.Label();
             this.PL_UserBar.SuspendLayout();
             this.PL_ContentPanle2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DG_Reports)).BeginInit();
+            this.panel3.SuspendLayout();
             this.PL_ContentPanle1.SuspendLayout();
+            this.tableLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // PL_UserBar
@@ -59,7 +69,7 @@
             this.PL_UserBar.Dock = System.Windows.Forms.DockStyle.Top;
             this.PL_UserBar.Location = new System.Drawing.Point(0, 0);
             this.PL_UserBar.Name = "PL_UserBar";
-            this.PL_UserBar.Size = new System.Drawing.Size(1010, 140);
+            this.PL_UserBar.Size = new System.Drawing.Size(1025, 140);
             this.PL_UserBar.TabIndex = 8;
             this.PL_UserBar.Visible = false;
             // 
@@ -75,11 +85,12 @@
             // 
             // PL_ContentPanle2
             // 
+            this.PL_ContentPanle2.Controls.Add(this.tableLayoutPanel1);
             this.PL_ContentPanle2.Controls.Add(this.button2);
             this.PL_ContentPanle2.Controls.Add(this.DG_Reports);
-            this.PL_ContentPanle2.Location = new System.Drawing.Point(27, 1084);
+            this.PL_ContentPanle2.Location = new System.Drawing.Point(36, 683);
             this.PL_ContentPanle2.Name = "PL_ContentPanle2";
-            this.PL_ContentPanle2.Size = new System.Drawing.Size(956, 479);
+            this.PL_ContentPanle2.Size = new System.Drawing.Size(956, 513);
             this.PL_ContentPanle2.TabIndex = 11;
             // 
             // button2
@@ -94,13 +105,15 @@
             // DG_Reports
             // 
             this.DG_Reports.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.DG_Reports.Location = new System.Drawing.Point(47, 23);
+            this.DG_Reports.Location = new System.Drawing.Point(19, 121);
             this.DG_Reports.Name = "DG_Reports";
-            this.DG_Reports.Size = new System.Drawing.Size(870, 367);
+            this.DG_Reports.Size = new System.Drawing.Size(921, 367);
             this.DG_Reports.TabIndex = 0;
             // 
             // panel3
             // 
+            this.panel3.Controls.Add(this.LB_Reports);
+            this.panel3.Controls.Add(this.LB_Track);
             this.panel3.Location = new System.Drawing.Point(36, 146);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(940, 70);
@@ -108,6 +121,7 @@
             // 
             // PL_ContentPanle1
             // 
+            this.PL_ContentPanle1.Controls.Add(this.LB_ScheduleInformation);
             this.PL_ContentPanle1.Controls.Add(this.LB_Driver);
             this.PL_ContentPanle1.Controls.Add(this.LB_Vehicle);
             this.PL_ContentPanle1.Controls.Add(this.LB_DateTo);
@@ -121,13 +135,13 @@
             this.PL_ContentPanle1.Controls.Add(this.CB_ReportType);
             this.PL_ContentPanle1.Location = new System.Drawing.Point(36, 236);
             this.PL_ContentPanle1.Name = "PL_ContentPanle1";
-            this.PL_ContentPanle1.Size = new System.Drawing.Size(942, 250);
+            this.PL_ContentPanle1.Size = new System.Drawing.Size(942, 286);
             this.PL_ContentPanle1.TabIndex = 9;
             // 
             // LB_Driver
             // 
             this.LB_Driver.AutoSize = true;
-            this.LB_Driver.Location = new System.Drawing.Point(287, 157);
+            this.LB_Driver.Location = new System.Drawing.Point(81, 143);
             this.LB_Driver.Name = "LB_Driver";
             this.LB_Driver.Size = new System.Drawing.Size(35, 13);
             this.LB_Driver.TabIndex = 10;
@@ -136,7 +150,7 @@
             // LB_Vehicle
             // 
             this.LB_Vehicle.AutoSize = true;
-            this.LB_Vehicle.Location = new System.Drawing.Point(106, 157);
+            this.LB_Vehicle.Location = new System.Drawing.Point(81, 220);
             this.LB_Vehicle.Name = "LB_Vehicle";
             this.LB_Vehicle.Size = new System.Drawing.Size(42, 13);
             this.LB_Vehicle.TabIndex = 9;
@@ -145,7 +159,7 @@
             // LB_DateTo
             // 
             this.LB_DateTo.AutoSize = true;
-            this.LB_DateTo.Location = new System.Drawing.Point(539, 61);
+            this.LB_DateTo.Location = new System.Drawing.Point(544, 146);
             this.LB_DateTo.Name = "LB_DateTo";
             this.LB_DateTo.Size = new System.Drawing.Size(46, 13);
             this.LB_DateTo.TabIndex = 8;
@@ -154,7 +168,7 @@
             // LB_DateFrom
             // 
             this.LB_DateFrom.AutoSize = true;
-            this.LB_DateFrom.Location = new System.Drawing.Point(256, 61);
+            this.LB_DateFrom.Location = new System.Drawing.Point(544, 70);
             this.LB_DateFrom.Name = "LB_DateFrom";
             this.LB_DateFrom.Size = new System.Drawing.Size(59, 13);
             this.LB_DateFrom.TabIndex = 7;
@@ -163,7 +177,7 @@
             // LB_ReportType
             // 
             this.LB_ReportType.AutoSize = true;
-            this.LB_ReportType.Location = new System.Drawing.Point(82, 61);
+            this.LB_ReportType.Location = new System.Drawing.Point(83, 68);
             this.LB_ReportType.Name = "LB_ReportType";
             this.LB_ReportType.Size = new System.Drawing.Size(66, 13);
             this.LB_ReportType.TabIndex = 6;
@@ -181,67 +195,159 @@
             // CB_Driver
             // 
             this.CB_Driver.FormattingEnabled = true;
-            this.CB_Driver.Location = new System.Drawing.Point(287, 193);
+            this.CB_Driver.Location = new System.Drawing.Point(81, 166);
             this.CB_Driver.Name = "CB_Driver";
-            this.CB_Driver.Size = new System.Drawing.Size(121, 21);
+            this.CB_Driver.Size = new System.Drawing.Size(340, 21);
             this.CB_Driver.TabIndex = 4;
             this.CB_Driver.Text = "Select Driver";
             // 
             // CB_Vehicle
             // 
             this.CB_Vehicle.FormattingEnabled = true;
-            this.CB_Vehicle.Location = new System.Drawing.Point(106, 191);
+            this.CB_Vehicle.Location = new System.Drawing.Point(81, 242);
             this.CB_Vehicle.Name = "CB_Vehicle";
-            this.CB_Vehicle.Size = new System.Drawing.Size(121, 21);
+            this.CB_Vehicle.Size = new System.Drawing.Size(340, 21);
             this.CB_Vehicle.TabIndex = 3;
             // 
             // DTP_DateTo
             // 
-            this.DTP_DateTo.Location = new System.Drawing.Point(539, 94);
+            this.DTP_DateTo.Location = new System.Drawing.Point(544, 168);
             this.DTP_DateTo.Name = "DTP_DateTo";
-            this.DTP_DateTo.Size = new System.Drawing.Size(200, 20);
+            this.DTP_DateTo.Size = new System.Drawing.Size(340, 20);
             this.DTP_DateTo.TabIndex = 2;
             // 
             // DTP_DateFrom
             // 
-            this.DTP_DateFrom.Location = new System.Drawing.Point(256, 93);
+            this.DTP_DateFrom.Location = new System.Drawing.Point(544, 92);
             this.DTP_DateFrom.Name = "DTP_DateFrom";
-            this.DTP_DateFrom.Size = new System.Drawing.Size(200, 20);
+            this.DTP_DateFrom.Size = new System.Drawing.Size(340, 20);
             this.DTP_DateFrom.TabIndex = 1;
             // 
             // CB_ReportType
             // 
             this.CB_ReportType.FormattingEnabled = true;
-            this.CB_ReportType.Location = new System.Drawing.Point(85, 93);
+            this.CB_ReportType.Location = new System.Drawing.Point(81, 91);
             this.CB_ReportType.Name = "CB_ReportType";
-            this.CB_ReportType.Size = new System.Drawing.Size(121, 21);
+            this.CB_ReportType.Size = new System.Drawing.Size(340, 21);
             this.CB_ReportType.TabIndex = 0;
             // 
-            // PL_ContentPanle3
+            // LB_Reports
             // 
-            this.PL_ContentPanle3.Location = new System.Drawing.Point(27, 549);
-            this.PL_ContentPanle3.Name = "PL_ContentPanle3";
-            this.PL_ContentPanle3.Size = new System.Drawing.Size(940, 513);
-            this.PL_ContentPanle3.TabIndex = 12;
+            this.LB_Reports.AutoSize = true;
+            this.LB_Reports.Location = new System.Drawing.Point(16, 10);
+            this.LB_Reports.Name = "LB_Reports";
+            this.LB_Reports.Size = new System.Drawing.Size(44, 13);
+            this.LB_Reports.TabIndex = 25;
+            this.LB_Reports.Text = "Reports";
+            // 
+            // LB_Track
+            // 
+            this.LB_Track.AutoSize = true;
+            this.LB_Track.Location = new System.Drawing.Point(44, 38);
+            this.LB_Track.Name = "LB_Track";
+            this.LB_Track.Size = new System.Drawing.Size(155, 13);
+            this.LB_Track.TabIndex = 26;
+            this.LB_Track.Text = "Search View and export reports";
+            // 
+            // LB_ScheduleInformation
+            // 
+            this.LB_ScheduleInformation.AutoSize = true;
+            this.LB_ScheduleInformation.Location = new System.Drawing.Point(16, 14);
+            this.LB_ScheduleInformation.Name = "LB_ScheduleInformation";
+            this.LB_ScheduleInformation.Size = new System.Drawing.Size(74, 13);
+            this.LB_ScheduleInformation.TabIndex = 11;
+            this.LB_ScheduleInformation.Text = "Report Details";
+            // 
+            // BTN_ClearSchedule
+            // 
+            this.BTN_ClearSchedule.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_ClearSchedule.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BTN_ClearSchedule.Location = new System.Drawing.Point(580, 574);
+            this.BTN_ClearSchedule.Name = "BTN_ClearSchedule";
+            this.BTN_ClearSchedule.Size = new System.Drawing.Size(273, 38);
+            this.BTN_ClearSchedule.TabIndex = 21;
+            this.BTN_ClearSchedule.Text = "Clear";
+            this.BTN_ClearSchedule.UseVisualStyleBackColor = true;
+            // 
+            // BTN_Search
+            // 
+            this.BTN_Search.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_Search.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BTN_Search.Location = new System.Drawing.Point(153, 574);
+            this.BTN_Search.Name = "BTN_Search";
+            this.BTN_Search.Size = new System.Drawing.Size(273, 38);
+            this.BTN_Search.TabIndex = 22;
+            this.BTN_Search.Text = "Search";
+            this.BTN_Search.UseVisualStyleBackColor = true;
+            // 
+            // BTN_Export
+            // 
+            this.BTN_Export.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_Export.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BTN_Export.Location = new System.Drawing.Point(600, 1232);
+            this.BTN_Export.Name = "BTN_Export";
+            this.BTN_Export.Size = new System.Drawing.Size(273, 38);
+            this.BTN_Export.TabIndex = 23;
+            this.BTN_Export.Text = "Export";
+            this.BTN_Export.UseVisualStyleBackColor = true;
+            // 
+            // tableLayoutPanel1
+            // 
+            this.tableLayoutPanel1.ColumnCount = 2;
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.Controls.Add(this.label1, 0, 0);
+            this.tableLayoutPanel1.Controls.Add(this.LB_RecordsFoundAmount, 1, 0);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(19, 31);
+            this.tableLayoutPanel1.Name = "tableLayoutPanel1";
+            this.tableLayoutPanel1.RowCount = 2;
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(200, 43);
+            this.tableLayoutPanel1.TabIndex = 7;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Location = new System.Drawing.Point(3, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(80, 13);
+            this.label1.TabIndex = 0;
+            this.label1.Text = "Records Found";
+            // 
+            // LB_RecordsFoundAmount
+            // 
+            this.LB_RecordsFoundAmount.AutoSize = true;
+            this.LB_RecordsFoundAmount.Location = new System.Drawing.Point(103, 0);
+            this.LB_RecordsFoundAmount.Name = "LB_RecordsFoundAmount";
+            this.LB_RecordsFoundAmount.Size = new System.Drawing.Size(13, 13);
+            this.LB_RecordsFoundAmount.TabIndex = 1;
+            this.LB_RecordsFoundAmount.Text = "0";
             // 
             // UC_Reports
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.BTN_Export);
+            this.Controls.Add(this.BTN_Search);
+            this.Controls.Add(this.BTN_ClearSchedule);
             this.Controls.Add(this.PL_ContentPanle2);
-            this.Controls.Add(this.PL_ContentPanle3);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.PL_ContentPanle1);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_Reports";
-            this.Size = new System.Drawing.Size(1010, 1600);
+            this.Size = new System.Drawing.Size(1025, 1355);
             this.Load += new System.EventHandler(this.UC_Reports_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
             this.PL_ContentPanle2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.DG_Reports)).EndInit();
+            this.panel3.ResumeLayout(false);
+            this.panel3.PerformLayout();
             this.PL_ContentPanle1.ResumeLayout(false);
             this.PL_ContentPanle1.PerformLayout();
+            this.tableLayoutPanel1.ResumeLayout(false);
+            this.tableLayoutPanel1.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -266,6 +372,14 @@
         private System.Windows.Forms.DateTimePicker DTP_DateTo;
         private System.Windows.Forms.DateTimePicker DTP_DateFrom;
         private System.Windows.Forms.ComboBox CB_ReportType;
-        private System.Windows.Forms.Panel PL_ContentPanle3;
+        private System.Windows.Forms.Label LB_Reports;
+        private System.Windows.Forms.Label LB_Track;
+        private System.Windows.Forms.Label LB_ScheduleInformation;
+        private System.Windows.Forms.Button BTN_ClearSchedule;
+        private System.Windows.Forms.Button BTN_Search;
+        private System.Windows.Forms.Button BTN_Export;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label LB_RecordsFoundAmount;
     }
 }

@@ -95,6 +95,14 @@ namespace OneFiDiRoad_Fleet_System
             LB_AccountInfo.MouseLeave += (e, s) => Utils.RestoreLabel(LB_AccountInfo);
 
             //
+            LB_Reports.MouseEnter += (e, s) => Utils.HighlightLabel(LB_Reports);
+            LB_Reports.MouseLeave += (e, s) => Utils.RestoreLabel(LB_Reports);
+
+            //
+            LB_LogOut.MouseEnter += (e, s) => Utils.HighlightLabel(LB_LogOut);
+            LB_LogOut.MouseLeave += (e, s) => Utils.RestoreLabel(LB_LogOut);
+
+            //
             LB_ManageUsers.MouseEnter += (e, s) => Utils.HighlightLabel(LB_ManageUsers);
             LB_ManageUsers.MouseLeave += (e, s) => Utils.RestoreLabel(LB_ManageUsers);
 
@@ -219,15 +227,17 @@ namespace OneFiDiRoad_Fleet_System
 
         private void LB_Reports_Click(object sender, EventArgs e)
         {
-            ShowScreen(new UC_AccountInformation(_userinfo), LB_AccountInfo);
-            
+            ShowScreen(new UC_Reports(), LB_Reports);
         }
 
         private void LB_ManageUsers_Click(object sender, EventArgs e)
         {
             ShowScreen(new UC_ManageUsers(), LB_ManageUsers);
         }
+        private void LB_LogOut_Click(object sender, EventArgs e)
+        {
 
+        }
         //======================================================================================================================================================
         //helper method to show a new screen in the main content panel
         public void ShowScreen(UserControl newScreen, Label navLabel)
@@ -266,6 +276,7 @@ namespace OneFiDiRoad_Fleet_System
             
 
         }
+
         
     }
 }

@@ -229,8 +229,18 @@ namespace OneFiDiRoad_Fleet_System
             NUD_Odometer.Value =
                 Convert.ToDecimal(row.Cells["NextServiceOdometerKm"].Value);
 
-            //Populate date time field
-            DTP_NextServiceDate.Value = Convert.ToDateTime("NextServiceDate");
+            // Populate date time field
+            object nextServiceDateValue = row.Cells["NextServiceDate"].Value;
+            if (nextServiceDateValue != null &&
+                nextServiceDateValue != DBNull.Value &&
+                DateTime.TryParse(Convert.ToString(nextServiceDateValue), out DateTime nextServiceDate))
+            {
+                DTP_NextServiceDate.Value = nextServiceDate;
+            }
+            else
+            {
+                DTP_NextServiceDate.Value = DateTime.Today;
+            }
 
             // Populate select vehicle
             CB_SelectVehicle.Text =
@@ -280,7 +290,8 @@ namespace OneFiDiRoad_Fleet_System
             // Vehicles types
             CB_SelectVehicle.Items.Clear();
 
-            CB_SelectVehicle.DataSource = OneFiDiRoad.Vehicles.Select(v => v.Model).ToList();
+            List<string>vehicleModel = OneFiDiRoad.Vehicles.Select(v => v.Model).Distinct().ToList();
+            CB_SelectVehicle.DataSource = vehicleModel;
 
 
             // Service types
@@ -349,10 +360,15 @@ namespace OneFiDiRoad_Fleet_System
         private void updatestatisticsCard()
         {
             LB_ScheduleServiceAmount.Text = OneFiDiRoad.ServiceSchedules.Count().ToString();
+
+            DateTime today = DateTime.Today;
+            DateTime serviceDateCheck = today.AddDays(13);
             LB_DueForServiceAmount.Text = OneFiDiRoad.ServiceSchedules
-                .Where(s => s.NextServiceDate >= DateTime.Today)
-                .Count().ToString();
+                .Count(s => s.NextServiceDate >= today && s.NextServiceDate < serviceDateCheck)
+                .ToString();
+
         }
+
 
         private void PanelBorderStyle()
         {
@@ -361,7 +377,6 @@ namespace OneFiDiRoad_Fleet_System
             Theme.StylePanelBorders(PL_ScheduledServices);
             Theme.StylePanelBorders(PL_ServiceDetails);
             Theme.StylePanelBorders(PL_MaintenanceInfo);
-           
 
         }
     }

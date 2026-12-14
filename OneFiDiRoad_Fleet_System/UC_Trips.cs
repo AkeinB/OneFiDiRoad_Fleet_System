@@ -72,7 +72,7 @@ namespace OneFiDiRoad_Fleet_System
 
             UpdateButtonStates();
 
-            BTN_UpdateTrip.Location = new Point(512, 715);
+            
         }
 
         //================================================================
@@ -305,7 +305,8 @@ namespace OneFiDiRoad_Fleet_System
 
                 CB_Vehicle.ValueMember = "VehicleID";
 
-                CB_Vehicle.DataSource = vehicles;
+                List<string> vehicleModel = OneFiDiRoad.Vehicles.Select(v => v.Model).Distinct().ToList();
+                CB_Vehicle.DataSource = vehicleModel;
 
                 CB_Vehicle.SelectedIndex = -1;
 
