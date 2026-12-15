@@ -108,6 +108,7 @@
             this.LB_ManageUsers.TabIndex = 13;
             this.LB_ManageUsers.Text = "Manage Users";
             this.LB_ManageUsers.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.LB_ManageUsers.Click += new System.EventHandler(this.LB_ManageUsers_Click);
             // 
             // LB_Home
             // 
@@ -228,6 +229,7 @@
             this.LB_AccountInfo.TabIndex = 10;
             this.LB_AccountInfo.Text = "Account Information";
             this.LB_AccountInfo.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.LB_AccountInfo.Click += new System.EventHandler(this.LB_AccountInfo_Click);
             // 
             // panel1
             // 

@@ -362,7 +362,7 @@ namespace OneFiDiRoad_Fleet_System
             LB_ScheduleServiceAmount.Text = OneFiDiRoad.ServiceSchedules.Count().ToString();
 
             DateTime today = DateTime.Today;
-            DateTime serviceDateCheck = today.AddDays(13);
+            DateTime serviceDateCheck = today.AddDays(14);
             LB_DueForServiceAmount.Text = OneFiDiRoad.ServiceSchedules
                 .Count(s => s.NextServiceDate >= today && s.NextServiceDate < serviceDateCheck)
                 .ToString();

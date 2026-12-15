@@ -224,16 +224,19 @@ namespace OneFiDiRoad_Fleet_System
             ShowScreen(new DUD_DamageCost(), LB_Incidents);
             
         }
-
+        private void LB_AccountInfo_Click(object sender, EventArgs e)
+        {
+            ShowScreen(new UC_AccountInformation(_userinfo), LB_AccountInfo);
+        }
         private void LB_Reports_Click(object sender, EventArgs e)
         {
             ShowScreen(new UC_Reports(), LB_Reports);
         }
-
         private void LB_ManageUsers_Click(object sender, EventArgs e)
         {
             ShowScreen(new UC_ManageUsers(), LB_ManageUsers);
         }
+
         private void LB_LogOut_Click(object sender, EventArgs e)
         {
 
@@ -277,6 +280,6 @@ namespace OneFiDiRoad_Fleet_System
 
         }
 
-        
+       
     }
 }

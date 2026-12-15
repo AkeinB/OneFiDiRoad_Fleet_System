@@ -165,7 +165,12 @@ namespace OneFiDiRoad_Fleet_System
                 LB_Cost.Text = total.ToString();
 
                 // Update the labels with the counts of total amount of cars due for service
-                LB_VehicleServiceAmount.Text = ForService.Count(s => s.NextServiceDate >= DateTime.Now).ToString();
+                DateTime today = DateTime.Today;
+                DateTime serviceDateCheck = today.AddDays(14);
+                LB_VehicleServiceAmount.Text = OneFiDiRoad.ServiceSchedules
+                    .Count(s => s.NextServiceDate >= today && s.NextServiceDate < serviceDateCheck)
+                    .ToString();
+                
             }
             catch (Exception)
             {
