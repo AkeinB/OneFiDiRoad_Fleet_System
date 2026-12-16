@@ -8,6 +8,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Data.Entity;
 
 namespace OneFiDiRoad_Fleet_System
 {
@@ -20,15 +21,34 @@ namespace OneFiDiRoad_Fleet_System
             OneFiDiRoad = new ONE_FI_DI_ROAD_DBEntities();
             Theme.ApplyTheme(this);
             this.BackColor = Theme.ColorTheme.SecondaryBackground2;
+            this.Disposed += (sender, e) =>
+            {
+                OneFiDiRoad.Dispose();
+            };
+        }
+            public void ResetLoginForm()
+        {
+            // CLEAR PREVIOUS USER CREDENTIALS
+
+            TB_UserName.Clear();
+
+            TB_Password.Clear();
+
+            // RESTORE PASSWORD VISIBILITY SETTINGS
+
+            CHB_ShowPassword.Checked = false;
+
+            TB_Password.PasswordChar = '*';
+
+            // RETURN FOCUS TO USERNAME
+
+            this.ActiveControl = TB_UserName;
         }
 
         private void BTN_Login_Click(object sender, EventArgs e)
         {
             try
             {
-                SHA256 sha = SHA256.Create();// Create a SHA256 hash object
-
-
                 var userName = TB_UserName.Text.Trim();
                 var password = Utils.HashPassword(TB_Password.Text);
 
@@ -37,8 +57,10 @@ namespace OneFiDiRoad_Fleet_System
                 //Query the database to find a user with the provided username, hashed password and active flag
                 //==============================================================================================
                 // Check if the user name exists in the database
-                var user = OneFiDiRoad.Users.FirstOrDefault(u =>
-                    u.UserName == userName);
+                var user = OneFiDiRoad.Users
+                            .AsNoTracking()
+                            .FirstOrDefault(u =>
+                                u.UserName == userName);
 
                 if (user == null)
                 {

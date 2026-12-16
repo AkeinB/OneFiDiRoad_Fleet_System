@@ -262,7 +262,12 @@
             // LB_LogOut
             // 
             this.LB_LogOut.AutoSize = true;
+            this.LB_LogOut.BackColor = System.Drawing.Color.Firebrick;
+            this.LB_LogOut.Cursor = System.Windows.Forms.Cursors.Hand;
             this.LB_LogOut.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.LB_LogOut.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.LB_LogOut.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LB_LogOut.ForeColor = System.Drawing.Color.White;
             this.LB_LogOut.Location = new System.Drawing.Point(3, 639);
             this.LB_LogOut.Name = "LB_LogOut";
             this.LB_LogOut.Size = new System.Drawing.Size(222, 42);

@@ -19,18 +19,19 @@ namespace OneFiDiRoad_Fleet_System
         private readonly Login _loginForm;
         private readonly User _userinfo;
         private UserControl currentScreen;
+        private bool isLoggingOut = false;
         public Label VehiclesLabel => LB_Vehicles;
         public Label DriversLabel => LB_Drivers;
         public Label TripsLabel => LB_Trips;
         public Label FuelLabel => LB_Fuel;
         public Label ServiceScheduleLabel => LB_ServiceSchedule;
-
        
 
         public MainWindow(Login loginForm, User userinfo)
         {
             InitializeComponent();
             this.FormClosing += new FormClosingEventHandler(MainWindow_FormClosing);
+            this.FormClosed += MainWindow_FormClosed;
             OneFiDiRoad = new ONE_FI_DI_ROAD_DBEntities();
             ShowScreen(new HomeScreen1(this), LB_Home);
             Theme.ApplyTheme(this);
@@ -141,33 +142,71 @@ namespace OneFiDiRoad_Fleet_System
         }
 
         // event handler to close open forms when the main window is closed
-        public void MainWindow_FormClosing(object sender, FormClosingEventArgs e)
+        public void MainWindow_FormClosing(
+    object sender, FormClosingEventArgs e)
         {
-            DialogResult result = MessageBox.Show("Are you sure you want to exit?",
-                 "Confirm Exit", MessageBoxButtons.YesNo,
-                 MessageBoxIcon.Question);
+            // SKIP EXIT CONFIRMATION WHEN LOGGING OUT
 
-            if (result == DialogResult.No)
+            if (isLoggingOut)
             {
-                e.Cancel = true; // Prevents closing
                 return;
+            }
+
+            // CONFIRM APPLICATION EXIT
+
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to exit?",
+                "Confirm Exit",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2);
+
+            if (result != DialogResult.Yes)
+            {
+                e.Cancel = true;
+            }
+        }
+
+        private void MainWindow_FormClosed(
+    object sender, FormClosedEventArgs e)
+        {
+            // REMOVE SHARED TIMER EVENT
+
+            Utils.hoverTimer.Tick -= Utils.HoverTimer_TickLabels;
+
+            // DISPOSE CURRENT MANAGEMENT SCREEN
+
+            if (currentScreen != null)
+            {
+                currentScreen.Dispose();
+                currentScreen = null;
+            }
+
+            // DISPOSE DATABASE CONTEXT
+
+            OneFiDiRoad?.Dispose();
+
+            // VERIFY LOGIN FORM EXISTS
+
+            if (_loginForm == null || _loginForm.IsDisposed)
+            {
+                return;
+            }
+
+            // DETERMINE WHETHER LOGGING OUT OR EXITING
+
+            if (isLoggingOut)
+            {
+                _loginForm.ResetLoginForm();
+
+                _loginForm.Show();
+
+                _loginForm.Activate();
             }
             else
             {
-                if (_loginForm != null && !_loginForm.IsDisposed)
-                    _loginForm.Close();
+                _loginForm.Close();
             }
-
-            //close all other open forms when the main window is closed
-            foreach (Form form in Application.OpenForms.Cast<Form>().ToList())
-            {
-                if (form != this)
-                    form.Close();
-            }
-
-            // dispose of the database context
-            if (OneFiDiRoad != null)
-                OneFiDiRoad.Dispose();
         }
 
         private void LB_Home_Click(object sender, EventArgs e)
@@ -239,7 +278,27 @@ namespace OneFiDiRoad_Fleet_System
 
         private void LB_LogOut_Click(object sender, EventArgs e)
         {
+            // CONFIRM LOGOUT
 
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to log out?",
+                "Confirm Logout",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question,
+                MessageBoxDefaultButton.Button2);
+
+            if (result != DialogResult.Yes)
+            {
+                return;
+            }
+
+            // IDENTIFY LOGOUT REQUEST
+
+            isLoggingOut = true;
+
+            // CLOSE CURRENT MAIN WINDOW
+
+            this.Close();
         }
         //======================================================================================================================================================
         //helper method to show a new screen in the main content panel
