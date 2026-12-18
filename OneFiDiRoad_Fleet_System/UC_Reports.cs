@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ClosedXML.Excel;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -88,7 +89,7 @@ namespace OneFiDiRoad_Fleet_System
 
         private void BTN_Export_Click(object sender, EventArgs e)
         {
-
+            ExportToExcel();
         }
 
         // ====================================================================
@@ -954,6 +955,58 @@ namespace OneFiDiRoad_Fleet_System
 
         }
 
+        private void ExportToExcel()
+        {
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+
+            saveFileDialog.Filter =
+                "Excel Workbook (*.xlsx)|*.xlsx";
+
+            saveFileDialog.FileName =
+                "Fleet_Report.xlsx";
+
+            if (saveFileDialog.ShowDialog() != DialogResult.OK)
+                return;
+
+            XLWorkbook workbook = new XLWorkbook();
+            
+                var worksheet =
+                    workbook.Worksheets.Add("Report");
+
+                // Headers
+                for (int i = 0;
+                     i < DGV_Reports.Columns.Count;
+                     i++)
+                {
+                    worksheet.Cell(1, i + 1).Value =
+                        DGV_Reports.Columns[i].HeaderText;
+                }
+
+                // Data
+                for (int row = 0;
+                     row < DGV_Reports.Rows.Count;
+                     row++)
+                {
+                    for (int col = 0;
+                         col < DGV_Reports.Columns.Count;
+                         col++)
+                    {
+                        worksheet.Cell(row + 2, col + 1).Value =
+                            DGV_Reports.Rows[row]
+                            .Cells[col]
+                            .Value?.ToString();
+                    }
+                }
+
+                worksheet.Columns().AdjustToContents();
+
+                workbook.SaveAs(
+                    saveFileDialog.FileName);
+            
+
+            MessageBox.Show(
+                "Report exported successfully!");
+        }
         private void PanelBorderStyle()
         {
             Theme.StylePanelBorders(PL_DataGridViewer);
