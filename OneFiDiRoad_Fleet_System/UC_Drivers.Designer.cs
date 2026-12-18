@@ -113,7 +113,7 @@
             this.panel4.Controls.Add(this.TB_Search);
             this.panel4.Location = new System.Drawing.Point(39, 1015);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(940, 252);
+            this.panel4.Size = new System.Drawing.Size(940, 373);
             this.panel4.TabIndex = 32;
             // 
             // LB_DriverRecords
@@ -130,7 +130,7 @@
             this.LB_DriverCount.AutoSize = true;
             this.LB_DriverCount.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.LB_DriverCount.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.LB_DriverCount.Location = new System.Drawing.Point(14, 230);
+            this.LB_DriverCount.Location = new System.Drawing.Point(14, 342);
             this.LB_DriverCount.Name = "LB_DriverCount";
             this.LB_DriverCount.Size = new System.Drawing.Size(102, 17);
             this.LB_DriverCount.TabIndex = 3;
@@ -139,7 +139,7 @@
             // LB_Search
             // 
             this.LB_Search.AutoSize = true;
-            this.LB_Search.Location = new System.Drawing.Point(777, 9);
+            this.LB_Search.Location = new System.Drawing.Point(849, 10);
             this.LB_Search.Name = "LB_Search";
             this.LB_Search.Size = new System.Drawing.Size(77, 13);
             this.LB_Search.TabIndex = 2;
@@ -160,16 +160,16 @@
             this.DGV_Drivers.ReadOnly = true;
             this.DGV_Drivers.RowHeadersVisible = false;
             this.DGV_Drivers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DGV_Drivers.Size = new System.Drawing.Size(835, 195);
+            this.DGV_Drivers.Size = new System.Drawing.Size(907, 307);
             this.DGV_Drivers.TabIndex = 1;
             this.DGV_Drivers.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGV_Drivers_CellClick);
             this.DGV_Drivers.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.DGV_Drivers_CellFormatting);
             // 
             // TB_Search
             // 
-            this.TB_Search.Location = new System.Drawing.Point(719, 6);
+            this.TB_Search.Location = new System.Drawing.Point(701, 7);
             this.TB_Search.Name = "TB_Search";
-            this.TB_Search.Size = new System.Drawing.Size(136, 20);
+            this.TB_Search.Size = new System.Drawing.Size(226, 20);
             this.TB_Search.TabIndex = 0;
             this.TB_Search.TextChanged += new System.EventHandler(this.TB_Search_TextChanged);
             // 
@@ -589,7 +589,7 @@
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_Drivers";
-            this.Size = new System.Drawing.Size(1025, 1300);
+            this.Size = new System.Drawing.Size(1025, 1436);
             this.Load += new System.EventHandler(this.UC_Drivers_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();

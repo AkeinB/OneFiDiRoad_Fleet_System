@@ -23,6 +23,8 @@ namespace OneFiDiRoad_Fleet_System
             PanelBorderStyle();
 
             this.BackColor = Theme.ColorTheme.SecondaryBackground2;
+
+            CB_ReportType.SelectedIndexChanged += (e, s) => UpdateFilterStates();
         }
 
         // FORM LOADER
@@ -1007,6 +1009,49 @@ namespace OneFiDiRoad_Fleet_System
             MessageBox.Show(
                 "Report exported successfully!");
         }
+        private void UpdateFilterStates()
+        {
+            // Reset both filters
+            CB_Driver.Enabled = true;
+            CB_Vehicle.Enabled = true;
+
+            switch (CB_ReportType.Text)
+            {
+                case "Vehicles":
+                    CB_Driver.Enabled = false;
+                    break;
+
+                case "Drivers":
+                    CB_Vehicle.Enabled = false;
+                    break;
+
+                case "Maintenance":
+                    CB_Driver.Enabled = false;
+                    break;
+
+                case "Trips":
+                case "Fuel":
+                case "Incidents":
+                    // Both filters remain enabled
+                    break;
+
+                default:
+                    // Both filters remain enabled
+                    break;
+            }
+
+            // Clear selections from disabled filters
+            if (!CB_Driver.Enabled)
+            {
+                CB_Driver.SelectedIndex = -1;
+            }
+
+            if (!CB_Vehicle.Enabled)
+            {
+                CB_Vehicle.SelectedIndex = -1;
+            }
+        }
+
         private void PanelBorderStyle()
         {
             Theme.StylePanelBorders(PL_DataGridViewer);
