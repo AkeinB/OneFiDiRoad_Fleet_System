@@ -59,6 +59,10 @@ namespace OneFiDiRoad_Fleet_System
                         GenerateMaintenanceReport();
                         break;
 
+                    case "Incidents":
+                        GenerateIncidentsReport();
+                        break;
+
                     default:
                         MessageBox.Show(
                         "No Service type selected!",
@@ -202,6 +206,18 @@ namespace OneFiDiRoad_Fleet_System
                     return;
                 }
 
+                if (CB_Driver.SelectedIndex >= 0)
+                {
+                    string selectedName = CB_Driver.Text.Trim();
+
+                    var driverID = OneFiDiRoad.Drivers
+                        .Where(d => (d.FirstName + " " + d.LastName) == selectedName)
+                        .Select(d => d.DriverID)
+                        .ToList();
+
+                    query = query.Where(f => driverID.Contains(f.DriverID));
+                }
+
 
                 var drivers = query 
                     .OrderByDescending(d => d.DriverID)
@@ -343,12 +359,12 @@ namespace OneFiDiRoad_Fleet_System
                     {
                         string selectedName = CB_Driver.Text.Trim();
 
-                        int driverID = OneFiDiRoad.Drivers
+                        var driverID = OneFiDiRoad.Drivers
                             .Where(d => (d.FirstName + " " + d.LastName) == selectedName)
                             .Select(d => d.DriverID)
-                            .FirstOrDefault();
+                            .ToList();
 
-                        query = query.Where(f => f.DriverID == driverID);
+                        query = query.Where(f => driverID.Contains(f.DriverID));
                     }
 
                     // FILTER BY VEHICLE
@@ -356,13 +372,16 @@ namespace OneFiDiRoad_Fleet_System
                     {
                         string selectedModel = CB_Vehicle.Text.Trim();
 
-                        int vehicleID = OneFiDiRoad.Vehicles
-                            .Where(v => v.Model == selectedModel)
-                            .Select(v => v.VehicleID)
-                            .FirstOrDefault();
+                    // Get ALL vehicle IDs matching the selected model
+                    var vehicleIDs = OneFiDiRoad.Vehicles
+                        .Where(v => v.Model == selectedModel)
+                        .Select(v => v.VehicleID)
+                        .ToList();
 
-                        query = query.Where(f => f.VehicleID == vehicleID);
-                    }
+                    // Filter fuel records using ALL matching vehicle IDs
+                    query = query.Where(f =>
+                        vehicleIDs.Contains(f.VehicleID));
+                }
 
                     // GET FILTERED RESULTS
                     var fuel = query
@@ -370,9 +389,9 @@ namespace OneFiDiRoad_Fleet_System
                         .Select(f => new
                         {
                             f.FuelRecordID,
-                            RegistrationNumber = f.Vehicle.RegistrationNumber,
-                            Make = f.Vehicle.Make,
-                            Model = f.Vehicle.Model,
+                            registrationNumber = f.Vehicle.RegistrationNumber,
+                            make = f.Vehicle.Make,
+                            model = f.Vehicle.Model,
                             DriverName = f.Driver.FirstName + " " + f.Driver.LastName,
                             f.FuelDate,
                             f.FuelStation,
@@ -391,9 +410,12 @@ namespace OneFiDiRoad_Fleet_System
 
                     LB_RecordsFoundAmount.Text = fuel.Count.ToString();
 
-                    // FRIENDLY COLUMN HEADINGS
+                // FRIENDLY COLUMN HEADINGS
 
-                    DGV_Reports.Columns["RegistrationNumber"]
+                // Hide primary key
+                DGV_Reports.Columns["FuelRecordID"].Visible = false;
+
+                DGV_Reports.Columns["RegistrationNumber"]
                          .HeaderText = "Registration";
 
                     DGV_Reports.Columns["make"]
@@ -506,7 +528,119 @@ namespace OneFiDiRoad_Fleet_System
         {
             try
             {
-                
+                var query = OneFiDiRoad.Trips.AsQueryable();
+
+                // FILTER BY DATE
+                if (DTP_DateFrom.Checked && DTP_DateTo.Checked)
+                {
+                    DateTime dateFrom = DTP_DateFrom.Value.Date;
+                    DateTime dateTo = DTP_DateTo.Value.Date;
+
+                    if (dateFrom > dateTo)
+                    {
+                        MessageBox.Show(
+                            "Start date cannot be after end date.");
+                        return;
+                    }
+
+                    DateTime endExclusive = dateTo.AddDays(1);
+
+                    query = query.Where(f =>
+                        f.TripDate >= dateFrom &&
+                        f.TripDate < endExclusive);
+                }
+                else if (DTP_DateFrom.Checked || DTP_DateTo.Checked)
+                {
+                    MessageBox.Show(
+                        "Please enable both dates to filter by date range.");
+                    return;
+                }
+
+                // FILTER BY DRIVER
+                if (CB_Driver.SelectedIndex >= 0)
+                {
+                    string selectedName = CB_Driver.Text.Trim();
+
+                    var driverID = OneFiDiRoad.Drivers
+                        .Where(d => (d.FirstName + " " + d.LastName) == selectedName)
+                        .Select(d => d.DriverID)
+                        .ToList();
+
+                    query = query.Where(f => driverID.Contains(f.DriverID));
+                }
+
+                // FILTER BY VEHICLE
+                if (CB_Vehicle.SelectedIndex >= 0)
+                {
+                    string selectedModel = CB_Vehicle.Text.Trim();
+
+                    // Get ALL vehicle IDs matching the selected model
+                    var vehicleIDs = OneFiDiRoad.Vehicles
+                        .Where(v => v.Model == selectedModel)
+                        .Select(v => v.VehicleID)
+                        .ToList();
+
+                    // Filter fuel records using ALL matching vehicle IDs
+                    query = query.Where(f =>
+                        vehicleIDs.Contains(f.VehicleID));
+                }
+
+                // GET FILTERED RESULTS
+                var trips = query
+                    .OrderByDescending(f => f.TripID)
+                    .Select(f => new
+                    {
+                        f.TripID,
+                        registrationNumber = f.Vehicle.RegistrationNumber,
+                        make = f.Vehicle.Make,
+                        model = f.Vehicle.Model,
+                        DriverName = f.Driver.FirstName + " " + f.Driver.LastName,
+                        f.TripDate,
+                        f.Destination,
+                        f.Purpose,
+                        f.StartOdometerKm,
+                        f.EndOdometerKm,
+                        f.DistanceKm
+                    })
+                    .ToList();
+
+                DGV_Reports.DataSource = trips;
+
+                LB_RecordsFoundAmount.Text = trips.Count.ToString();
+
+                // Hide primary key
+                DGV_Reports.Columns["TripID"].Visible = false;
+
+                DGV_Reports.Columns["RegistrationNumber"]
+                     .HeaderText = "Registration";
+
+                DGV_Reports.Columns["make"]
+                     .HeaderText = "Make";
+
+                DGV_Reports.Columns["model"]
+                     .HeaderText = "Model";
+
+
+                DGV_Reports.Columns["TripDate"]
+                     .HeaderText = "Trip Date";
+
+                DGV_Reports.Columns["Destination"]
+                     .HeaderText = "Destination";
+
+                DGV_Reports.Columns["Purpose"]
+                     .HeaderText = "Purpose";
+
+                DGV_Reports.Columns["StartOdometerKm"]
+                     .HeaderText = "Start Odometer (Km)";
+
+                DGV_Reports.Columns["EndOdometerKm"]
+                     .HeaderText = "End Odometer (km)";
+
+                DGV_Reports.Columns["DistanceKm"]
+                     .HeaderText = "Distance (km)";
+
+                DGV_Reports.Columns["TripID"]
+                    .HeaderText = "Distance (km)";
             }
             catch (Exception)
             {
@@ -519,6 +653,132 @@ namespace OneFiDiRoad_Fleet_System
         {
             try
             {
+                var query = OneFiDiRoad.Maintenances.AsQueryable();
+
+                // FILTER BY DATE
+                if (DTP_DateFrom.Checked && DTP_DateTo.Checked)
+                {
+                    DateTime dateFrom = DTP_DateFrom.Value.Date;
+                    DateTime dateTo = DTP_DateTo.Value.Date;
+
+                    if (dateFrom > dateTo)
+                    {
+                        MessageBox.Show(
+                            "Start date cannot be after end date.");
+                        return;
+                    }
+
+                    DateTime endExclusive = dateTo.AddDays(1);
+
+                    query = query.Where(f =>
+                        f.ServiceDate >= dateFrom &&
+                        f.ServiceDate < endExclusive);
+                }
+                else if (DTP_DateFrom.Checked || DTP_DateTo.Checked)
+                {
+                    MessageBox.Show(
+                        "Please enable both dates to filter by date range.");
+                    return;
+                }
+
+          
+
+                // FILTER BY VEHICLE
+                if (CB_Vehicle.SelectedIndex >= 0)
+                {
+                    string selectedModel = CB_Vehicle.Text.Trim();
+                    // Get ALL vehicle IDs matching the selected model
+                    var vehicleIDs = OneFiDiRoad.Vehicles
+                        .Where(v => v.Model == selectedModel)
+                        .Select(v => v.VehicleID)
+                        .ToList();
+
+                    // Filter fuel records using ALL matching vehicle IDs
+                    query = query.Where(f =>
+                        vehicleIDs.Contains(f.VehicleID));
+                }
+
+                // GET FILTERED RESULTS
+                var maintenance = query
+                    .OrderByDescending(f => f.MaintenanceID)
+                    .Select(f => new
+                    {
+                        f.MaintenanceID,
+                        registrationNumber = f.Vehicle.RegistrationNumber,
+                        make = f.Vehicle.Make,
+                        model = f.Vehicle.Model,
+                        f.ServiceDate,
+                        f.ServiceType,
+                        f.Description,
+                        f.OdometerKm,
+                        f.CostJMD,
+                        f.ServiceProvider
+                    })
+                    .ToList();
+
+                DGV_Reports.DataSource = maintenance;
+;
+
+                LB_RecordsFoundAmount.Text = maintenance.Count.ToString();
+
+                // FRIENDLY COLUMN HEADINGS
+
+                // Hide primary key
+                DGV_Reports.Columns["MaintenanceID"].Visible = false;
+
+                DGV_Reports.Columns["RegistrationNumber"]
+                     .HeaderText = "Registration";
+
+                DGV_Reports.Columns["make"]
+                     .HeaderText = "Make";
+
+                DGV_Reports.Columns["model"]
+                     .HeaderText = "Model";
+
+                DGV_Reports.Columns["ServiceProvider"]
+                     .HeaderText = "Service Provider";
+
+                DGV_Reports.Columns["Description"]
+                     .HeaderText = "Description";
+
+                DGV_Reports.Columns["OdometerKm"]
+                     .HeaderText = "Odometer (km)";
+
+                DGV_Reports.Columns["CostJMD"]
+                     .HeaderText = "Cost (JMD)";
+
+
+                // DATE FORMATTING
+
+                DGV_Reports.Columns["ServiceDate"]
+                     .DefaultCellStyle.Format = "dd/MM/yyyy";
+
+
+                // NUMERIC FORMATTING
+
+                DGV_Reports.Columns["OdometerKm"]
+                     .DefaultCellStyle.Format = "N2";
+
+
+                // CURRENCY FORMATTING
+
+                DGV_Reports.Columns["CostJMD"]
+                     .DefaultCellStyle.Format = "'J$'#,##0.00";
+
+               
+                // ALIGN NUMERIC VALUES
+
+
+                DGV_Reports.Columns["CostJMD"]
+                     .DefaultCellStyle.Alignment =
+                     DataGridViewContentAlignment.MiddleRight;
+
+                
+
+                DGV_Reports.Columns["OdometerKm"]
+                     .DefaultCellStyle.Alignment =
+                     DataGridViewContentAlignment.MiddleRight;
+
 
             }
             catch (Exception)
@@ -527,6 +787,118 @@ namespace OneFiDiRoad_Fleet_System
                 throw;
             }
         }
+
+        private void GenerateIncidentsReport()
+        {
+            try
+            {
+                var query = OneFiDiRoad.Incidents.AsQueryable();
+
+                // FILTER BY DATE
+                if (DTP_DateFrom.Checked && DTP_DateTo.Checked)
+                {
+                    DateTime dateFrom = DTP_DateFrom.Value.Date;
+                    DateTime dateTo = DTP_DateTo.Value.Date;
+
+                    if (dateFrom > dateTo)
+                    {
+                        MessageBox.Show(
+                            "Start date cannot be after end date.");
+                        return;
+                    }
+
+                    DateTime endExclusive = dateTo.AddDays(1);
+
+                    query = query.Where(f =>
+                        f.IncidentDate >= dateFrom &&
+                        f.IncidentDate < endExclusive);
+                }
+                else if (DTP_DateFrom.Checked || DTP_DateTo.Checked)
+                {
+                    MessageBox.Show(
+                        "Please enable both dates to filter by date range.");
+                    return;
+                }
+
+                // FILTER BY DRIVER
+                if (CB_Driver.SelectedIndex >= 0)
+                {
+                    string selectedName = CB_Driver.Text.Trim();
+
+                    var driverID = OneFiDiRoad.Drivers
+                        .Where(d => (d.FirstName + " " + d.LastName) == selectedName)
+                        .Select(d => d.DriverID)
+                        .ToList();
+
+                    query = query.Where(f => driverID.Contains(f.DriverID));
+                }
+
+                // FILTER BY VEHICLE
+                if (CB_Vehicle.SelectedIndex >= 0)
+                {
+                    string selectedModel = CB_Vehicle.Text.Trim();
+
+                    // Get ALL vehicle IDs matching the selected model
+                    var vehicleIDs = OneFiDiRoad.Vehicles
+                        .Where(v => v.Model == selectedModel)
+                        .Select(v => v.VehicleID)
+                        .ToList();
+
+                    // Filter fuel records using ALL matching vehicle IDs
+                    query = query.Where(f =>
+                        vehicleIDs.Contains(f.VehicleID));
+                }
+
+
+                // GET FILTERED RESULTS
+                var incidents = query
+                    .OrderByDescending(f => f.IncidentID)
+                    .Select(u => new
+                {
+                    u.IncidentID,
+                    Make = u.Vehicle.Model,
+                    driver = u.Driver.FirstName + " " + u.Driver.LastName,
+                    u.IncidentDate,
+                    u.Location,
+                    u.Description,
+                    u.DamageCost,
+                    u.PoliceReportNumber,
+                    u.Status,
+                }).ToList();
+
+                DGV_Reports.DataSource = incidents;
+                DGV_Reports.Columns["IncidentID"].HeaderText = "Incident ID";
+                DGV_Reports.Columns["Make"].HeaderText = "Vehicle";
+                DGV_Reports.Columns["driver"].HeaderText = "Driver";
+                DGV_Reports.Columns["IncidentDate"].HeaderText = "Incident Date";
+                DGV_Reports.Columns["Location"].HeaderText = "Location";
+                DGV_Reports.Columns["Description"].HeaderText = "Description";
+                DGV_Reports.Columns["DamageCost"].HeaderText = "Damage Cost";
+                DGV_Reports.Columns["PoliceReportNumber"].HeaderText = "Police Report Number";
+                DGV_Reports.Columns["Status"].HeaderText = "Status";
+                DGV_Reports.Columns["IncidentID"].Visible = false; // Hide the IncidentID column
+
+
+                    DGV_Reports.DataSource = incidents;
+
+                    LB_RecordsFoundAmount.Text = incidents.Count.ToString();
+
+                    // CURRENCY FORMATTING
+
+                    DGV_Reports.Columns["DamageCost"]
+                         .DefaultCellStyle.Format = "'J$'#,##0.00";
+
+
+                
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
+
+
         private void LoadComboBoxInforomation()
         {
             try
@@ -537,6 +909,7 @@ namespace OneFiDiRoad_Fleet_System
                 CB_ReportType.Items.Add("Fuel");
                 CB_ReportType.Items.Add("Trips");
                 CB_ReportType.Items.Add("Maintenance");
+                CB_ReportType.Items.Add("Incidents");
 
                 
                 CB_Driver.DataSource = OneFiDiRoad.Drivers.Select(d => d.FirstName + " " + d.LastName).ToList();
@@ -569,8 +942,11 @@ namespace OneFiDiRoad_Fleet_System
             CB_Driver.SelectedIndex = -1;
             CB_Vehicle.SelectedIndex = -1;
 
+            DTP_DateFrom.Value = DateTime.Today;
+            DTP_DateTo.Value = DateTime.Today;
             DTP_DateFrom.Checked = false;
             DTP_DateTo.Checked = false;
+           
 
             DGV_Reports.DataSource = null;
 

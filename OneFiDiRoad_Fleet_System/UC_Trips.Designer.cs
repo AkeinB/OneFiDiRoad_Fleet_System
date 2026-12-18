@@ -380,7 +380,7 @@
             this.panel6.Controls.Add(this.TB_Search);
             this.panel6.Location = new System.Drawing.Point(45, 833);
             this.panel6.Name = "panel6";
-            this.panel6.Size = new System.Drawing.Size(946, 298);
+            this.panel6.Size = new System.Drawing.Size(946, 383);
             this.panel6.TabIndex = 32;
             // 
             // LB_Records
@@ -395,7 +395,7 @@
             // LB_Search
             // 
             this.LB_Search.AutoSize = true;
-            this.LB_Search.Location = new System.Drawing.Point(882, 5);
+            this.LB_Search.Location = new System.Drawing.Point(884, 13);
             this.LB_Search.Name = "LB_Search";
             this.LB_Search.Size = new System.Drawing.Size(41, 13);
             this.LB_Search.TabIndex = 2;
@@ -410,19 +410,19 @@
             this.DGV_Trips.BackgroundColor = System.Drawing.Color.White;
             this.DGV_Trips.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.DGV_Trips.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.DGV_Trips.Location = new System.Drawing.Point(18, 32);
+            this.DGV_Trips.Location = new System.Drawing.Point(18, 56);
             this.DGV_Trips.MultiSelect = false;
             this.DGV_Trips.Name = "DGV_Trips";
             this.DGV_Trips.ReadOnly = true;
             this.DGV_Trips.RowHeadersVisible = false;
             this.DGV_Trips.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.DGV_Trips.Size = new System.Drawing.Size(907, 263);
+            this.DGV_Trips.Size = new System.Drawing.Size(907, 305);
             this.DGV_Trips.TabIndex = 1;
             this.DGV_Trips.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.DGV_Trips_CellClick);
             // 
             // TB_Search
             // 
-            this.TB_Search.Location = new System.Drawing.Point(730, 5);
+            this.TB_Search.Location = new System.Drawing.Point(732, 13);
             this.TB_Search.Name = "TB_Search";
             this.TB_Search.Size = new System.Drawing.Size(195, 20);
             this.TB_Search.TabIndex = 0;
@@ -461,7 +461,7 @@
             this.Controls.Add(this.panel4);
             this.Controls.Add(this.PL_UserBar);
             this.Name = "UC_Trips";
-            this.Size = new System.Drawing.Size(1025, 1154);
+            this.Size = new System.Drawing.Size(1025, 1248);
             this.Load += new System.EventHandler(this.UC_Trips_Load);
             this.PL_UserBar.ResumeLayout(false);
             this.PL_UserBar.PerformLayout();
