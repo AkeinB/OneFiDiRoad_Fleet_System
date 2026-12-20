@@ -1,18 +1,24 @@
 ﻿using DocumentFormat.OpenXml.Vml;
+using MailKit;
+using MailKit.Net.Smtp;
+using MailKit.Security;
+using MimeKit;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Net.Mail;
+using System.Security.Policy;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
+using System.Windows;
+
 
 namespace OneFiDiRoad_Fleet_System
 {
     internal class EmailSender
     {
-        public static void SendEmail()
+        public static async Task SendEmail(string userName, string emailAddress)
         {
 			try
 			{
@@ -21,46 +27,94 @@ namespace OneFiDiRoad_Fleet_System
                 var emailSettings = config.EmailSettings;
 
 
-                //var message = new MimeMessage();
+                var message = new MimeMessage();
 
-                //var from = new MailboxAddress("One Fi Di Road", emailSettings.SenderEmail);
-                //message.From.Add(from);
+                var from = new MailboxAddress("One Fi Di Road", emailSettings.SenderEmail);
+                message.From.Add(from);
 
-                //var to = new MailboxAddress("User", "onefidiroad67@gmail.com");
-                //message.To.Add(to);
+                var to = new MailboxAddress(userName, emailAddress);
+                message.To.Add(to);
 
-                //message.Subject = "we are attempting to send emails for our app";
-                //message.Body = new TextPart(MimeKit.Text.TextFormat.Plain)
-                //{
+                message.Subject = EmailTemplates.Subject.newUserSubject;
+                message.Body = EmailTemplates.MessageBody.AccountCreatedEmail(userName);
 
-                //};
+                var smtp = new SmtpClient();
+                
 
-                //var smtp = new SmtpClient();
-                //Console.WriteLine("Connecting...");
+                // Use SslOnConnect if port is 465, or StartTls if port is 587
+                var securityOption = emailSettings.SmtpPort == 465
+                     ? SecureSocketOptions.SslOnConnect
+                    : SecureSocketOptions.StartTls;
 
-                //// Use SslOnConnect if port is 465, or StartTls if port is 587
-                //var securityOption = emailSettings.SmtpPort == 465
-                //     ? SecureSocketOptions.SslOnConnect
-                //    : SecureSocketOptions.StartTls;
+                await smtp.ConnectAsync(emailSettings.SmtpHost, emailSettings.SmtpPort, securityOption);
+                
 
-                //await smtp.ConnectAsync(emailSettings.SmtpHost, emailSettings.SmtpPort, securityOption);
-                //Console.WriteLine("Connected!");
+                await smtp.AuthenticateAsync(emailSettings.SenderEmail, emailSettings.AppPassword);
+                
 
-                //await smtp.AuthenticateAsync(emailSettings.SenderEmail, emailSettings.AppPassword);
-                //Console.WriteLine("Authenticated!");
-
-                //await smtp.SendAsync(message);
-                //await smtp.DisconnectAsync(true);
+                await smtp.SendAsync(message);
+                await smtp.DisconnectAsync(true);
 
             }
-            catch (Exception)
+            catch (Exception ex)
 			{
 
-				throw;
-			}
+               MessageBox.Show("Error: " + ex.Message);
+            }
         }
     }
 
+    public class EmailTemplates
+    {
+        public class Subject
+        {
+            public static string newUserSubject = "Welcome to One Fi dI Road – Your Account Has Been Created";
+            public static string newTripAssignment = " ";
+        }
+        public class MessageBody
+        {
+            public static TextPart AccountCreatedEmail(string userName)
+            {
+
+                TextPart Body = new TextPart(MimeKit.Text.TextFormat.Plain)
+                {
+                    Text =
+                   "Hello " + userName + "\n" +
+                   "Welcome to One Fi dI Road! \n" +
+                   "\n" +
+                   "Your One Fi dI Road fleet user account as been created. \n" +
+                   "\n" +
+                   "To get started, please contact Management for your login instructions and any additional \n" +
+                   "information needed to access the system.\n" +
+                   "\n" +
+                   "We look forward to having you on board!\n" +
+                   "\n" +
+                   "kind regards, \n" +
+                   "\n" +
+                   "Management Team\n" +
+                   "One Fi Di Road"
+
+                };
+
+                return Body;
+            }
+
+            public static TextPart NewTripAssignment(string user)
+            {
+
+                TextPart Body = new TextPart(MimeKit.Text.TextFormat.Plain)
+                {
+                    Text = ""
+                };
+
+
+                return Body;
+            }
+        }
+       
+
+        
+    }
     public class EmailSettings
     {
         public string SmtpHost { get; set; }

@@ -87,6 +87,7 @@ namespace OneFiDiRoad_Fleet_System
                 PopulateDataGrid();
                 ClearUserFields();
                 UpdatestatisticsCard();
+                Task sendEmail = EmailSender.SendEmail(user.UserName.ToString(), user.Email.ToString());
             }
             catch (Exception)
             {
@@ -415,7 +416,7 @@ namespace OneFiDiRoad_Fleet_System
            BTN_DeactivateUser.Enabled =
                 userSelected && isActive;
 
-            BTN_ReactivateUser.Enabled =
+            BTN_ActivateUser.Enabled =
                 userSelected && !isActive;
 
 
