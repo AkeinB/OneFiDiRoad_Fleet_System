@@ -197,6 +197,7 @@
     <Compile Include="Driver.cs">
       <DependentUpon>OneFiDiRoad_Fleet_SystemDB.tt</DependentUpon>
     </Compile>
+    <Compile Include="EmailSender.cs" />
     <Compile Include="Fuel.cs">
       <DependentUpon>OneFiDiRoad_Fleet_SystemDB.tt</DependentUpon>
     </Compile>
@@ -389,6 +390,9 @@
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>OneFiDiRoad_Fleet_SystemDB.Designer.cs</LastGenOutput>
     </EntityDeploy>
+    <None Include="appsettings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="OneFiDiRoad_Fleet_SystemDB.edmx.diagram">
       <DependentUpon>OneFiDiRoad_Fleet_SystemDB.edmx</DependentUpon>
     </None>

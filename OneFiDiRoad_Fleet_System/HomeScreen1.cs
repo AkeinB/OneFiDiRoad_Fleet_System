@@ -17,7 +17,7 @@ namespace OneFiDiRoad_Fleet_System
     {
         private readonly ONE_FI_DI_ROAD_DBEntities OneFiDiRoad;
         private readonly MainWindow _mainWindow;
-        private UserControl currentScreen;
+        
         public HomeScreen1(MainWindow mainWindow)
         {
             InitializeComponent();

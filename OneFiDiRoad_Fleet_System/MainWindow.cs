@@ -33,11 +33,14 @@ namespace OneFiDiRoad_Fleet_System
             this.FormClosing += new FormClosingEventHandler(MainWindow_FormClosing);
             this.FormClosed += MainWindow_FormClosed;
             OneFiDiRoad = new ONE_FI_DI_ROAD_DBEntities();
-            ShowScreen(new HomeScreen1(this), LB_Home);
-            Theme.ApplyTheme(this);
-            Theme.EnableDarkTitleBar(this);
             _loginForm = loginForm;
             _userinfo = userinfo;
+
+
+            ShowScreen(new HomeScreen1(this), LB_Home);
+
+            Theme.ApplyTheme(this);
+            Theme.EnableDarkTitleBar(this);
             
 
             
@@ -116,19 +119,51 @@ namespace OneFiDiRoad_Fleet_System
             LB_DisplayUserName.Text = _userinfo.FirstName + " " + _userinfo.LastName;
             LB_DisplayUserRoles.Text = _userinfo.Role;
 
-            //LB_AccountInfo.Visible = false;
-            //TLP_Navigation.RowStyles[10].SizeType = SizeType.Absolute;
-            //TLP_Navigation.RowStyles[10].Height = 0;
-
+            //=======================================
+            // checks User Role for role restrictions
             if (_userinfo.Role == "Staff")
             {
                 LB_ManageUsers.Visible = false;
-                
+                LB_Reports.Visible = false;
+
+
+                LB_Drivers.Visible = false;
+                TLP_Navigation.RowStyles[2].SizeType = SizeType.Absolute;
+                TLP_Navigation.RowStyles[2].Height = 0;
+
+
+                LB_Vehicles.Visible = false;
+                TLP_Navigation.RowStyles[3].SizeType = SizeType.Absolute;
+                TLP_Navigation.RowStyles[3].Height = 0;
+
+
+                LB_Maintenance.Visible = false;
+                TLP_Navigation.RowStyles[7].SizeType = SizeType.Absolute;
+                TLP_Navigation.RowStyles[7].Height = 0;
+
+
+                LB_ServiceSchedule.Visible = false;
+                TLP_Navigation.RowStyles[8].SizeType = SizeType.Absolute;
+                TLP_Navigation.RowStyles[8].Height = 0;
+
+                LB_Incidents.Visible = false;
+                TLP_Navigation.RowStyles[9].SizeType = SizeType.Absolute;
+                TLP_Navigation.RowStyles[9].Height = 0;
+
             }
 
             if (_userinfo.Role == "Manager")
             {
                LB_ManageUsers.Visible = false;
+            }
+
+            if (_userinfo.PasswordHash == Utils.DefaultHashPassword())
+            {
+                DialogResult result = MessageBox.Show("You are using a Defualt Password, Please Update your password",
+                    "Update Password",
+                    MessageBoxButtons.OK);
+
+                ShowScreen(new UC_AccountInformation(_userinfo), LB_AccountInfo);
             }
 
             // Set the background color of the Home label to indicate it's the active screen
@@ -260,8 +295,9 @@ namespace OneFiDiRoad_Fleet_System
 
         private void LB_Incidents_Click(object sender, EventArgs e)
         {
+          
             ShowScreen(new DUD_DamageCost(), LB_Incidents);
-            
+             
         }
         private void LB_AccountInfo_Click(object sender, EventArgs e)
         {
