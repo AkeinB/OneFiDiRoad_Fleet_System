@@ -337,8 +337,10 @@ namespace OneFiDiRoad_Fleet_System
                 new object[]
                 {
                     "Cash",
-                    "Card",
-                    "Bank Transfer"
+                    "Debit Card",
+                    "Credit Card",
+                    "Company Account",
+                    "Other"
                 });
 
             CB_PaymentMethod.SelectedIndex = -1;

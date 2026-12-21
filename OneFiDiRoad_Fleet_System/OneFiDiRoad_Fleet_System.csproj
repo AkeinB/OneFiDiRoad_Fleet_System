@@ -397,7 +397,7 @@
       <LastGenOutput>OneFiDiRoad_Fleet_SystemDB.Designer.cs</LastGenOutput>
     </EntityDeploy>
     <None Include="appsettings.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Include="OneFiDiRoad_Fleet_SystemDB.edmx.diagram">
       <DependentUpon>OneFiDiRoad_Fleet_SystemDB.edmx</DependentUpon>

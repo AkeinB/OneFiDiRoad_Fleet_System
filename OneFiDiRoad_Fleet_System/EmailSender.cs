@@ -12,6 +12,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 
 namespace OneFiDiRoad_Fleet_System
@@ -99,14 +100,59 @@ namespace OneFiDiRoad_Fleet_System
                 return Body;
             }
 
-            public static TextPart NewTripAssignment(string user)
+            public static TextPart NewTripAssignmentEmail(string driverName)
             {
 
                 TextPart Body = new TextPart(MimeKit.Text.TextFormat.Plain)
                 {
-                    Text = ""
+                    Text =
+                    $"Hello" + driverName +",\n" +
+                    "\n" +
+                    "You have been assigned a new trip \n" +
+                    "One Fi dI Road Fleet Management System.\n\n" +
+                    "Please log in to the application to review your " +
+                    "trip details\n" +
+                    "\n" +
+                    "Kindly ensure that you review all trip information " +
+                    "before proceeding.\n" +
+                    "\n" +
+                    "Thank you, and drive safely!\n" +
+                    "\n" +
+                    "Kind regards,\n" +
+                    "\n" +
+                    "Management Team\n" +
+                    "One Fi dI Road"
                 };
 
+
+                return Body;
+            }
+
+            public static TextPart PasswordResetEmail(string userName)
+            {
+                TextPart Body = new TextPart(MimeKit.Text.TextFormat.Plain)
+                {
+                    Text =
+                    "Hello" + userName + "\n" +
+                    "\n" +
+                    "Your One Fi dI Road account password has been " +
+                    "reset successfully by Management.\n" +
+                    "\n" +
+                    "Please contact Management to obtain your updated " +
+                    "login credentials and any additional instructions " +
+                    "required to access your account.\n" +
+                    "\n" +
+                    "If you did not request this password reset, " +
+                    "please contact Management immediately.\n" +
+                    "\n" +
+                    "Thank you for your cooperation.\n" +
+                    "\n" +
+                    "Kind regards," +
+                    "\n" +
+                    "\n" +
+                    "Management Team\n" +
+                    "One Fi dI Road"
+                };
 
                 return Body;
             }
