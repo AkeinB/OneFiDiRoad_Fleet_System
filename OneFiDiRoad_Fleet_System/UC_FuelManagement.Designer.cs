@@ -73,7 +73,7 @@
             this.LB_TotalFuelRecords = new System.Windows.Forms.Label();
             this.LB_TotalLitres = new System.Windows.Forms.Label();
             this.LB_TotalFuelCost = new System.Windows.Forms.Label();
-            this.PL_InactiveUsers = new System.Windows.Forms.Panel();
+            this.PL_TotalFuelRecords = new System.Windows.Forms.Panel();
             this.label1 = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
             this.label2 = new System.Windows.Forms.Label();
@@ -88,7 +88,7 @@
             ((System.ComponentModel.ISupportInitialize)(this.NUD_OdometerKm)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.NUD_Litres)).BeginInit();
             this.PL_FuelHead.SuspendLayout();
-            this.PL_InactiveUsers.SuspendLayout();
+            this.PL_TotalFuelRecords.SuspendLayout();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.SuspendLayout();
@@ -554,14 +554,14 @@
             this.LB_TotalFuelCost.TabIndex = 2;
             this.LB_TotalFuelCost.Text = "0";
             // 
-            // PL_InactiveUsers
+            // PL_TotalFuelRecords
             // 
-            this.PL_InactiveUsers.Controls.Add(this.label1);
-            this.PL_InactiveUsers.Controls.Add(this.LB_TotalFuelRecords);
-            this.PL_InactiveUsers.Location = new System.Drawing.Point(38, 233);
-            this.PL_InactiveUsers.Name = "PL_InactiveUsers";
-            this.PL_InactiveUsers.Size = new System.Drawing.Size(305, 66);
-            this.PL_InactiveUsers.TabIndex = 58;
+            this.PL_TotalFuelRecords.Controls.Add(this.label1);
+            this.PL_TotalFuelRecords.Controls.Add(this.LB_TotalFuelRecords);
+            this.PL_TotalFuelRecords.Location = new System.Drawing.Point(38, 233);
+            this.PL_TotalFuelRecords.Name = "PL_TotalFuelRecords";
+            this.PL_TotalFuelRecords.Size = new System.Drawing.Size(305, 66);
+            this.PL_TotalFuelRecords.TabIndex = 58;
             // 
             // label1
             // 
@@ -614,7 +614,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
-            this.Controls.Add(this.PL_InactiveUsers);
+            this.Controls.Add(this.PL_TotalFuelRecords);
             this.Controls.Add(this.PL_FuelHead);
             this.Controls.Add(this.panel6);
             this.Controls.Add(this.BTN_UpdateFuel);
@@ -641,8 +641,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.NUD_Litres)).EndInit();
             this.PL_FuelHead.ResumeLayout(false);
             this.PL_FuelHead.PerformLayout();
-            this.PL_InactiveUsers.ResumeLayout(false);
-            this.PL_InactiveUsers.PerformLayout();
+            this.PL_TotalFuelRecords.ResumeLayout(false);
+            this.PL_TotalFuelRecords.PerformLayout();
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             this.panel2.ResumeLayout(false);
@@ -698,7 +698,7 @@
         private System.Windows.Forms.Label LB_TotalFuelRecords;
         private System.Windows.Forms.Label LB_TotalLitres;
         private System.Windows.Forms.Label LB_TotalFuelCost;
-        private System.Windows.Forms.Panel PL_InactiveUsers;
+        private System.Windows.Forms.Panel PL_TotalFuelRecords;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Label label2;

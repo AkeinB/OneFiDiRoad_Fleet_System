@@ -224,6 +224,8 @@ namespace OneFiDiRoad_Fleet_System
             // INITIALIZE COST PER LITRE
 
             CalculateCostPerLitre();
+
+            PanelBorderStyle();
         }
 
         //================================================================
@@ -335,8 +337,10 @@ namespace OneFiDiRoad_Fleet_System
                 new object[]
                 {
                     "Cash",
-                    "Card",
-                    "Bank Transfer"
+                    "Debit Card",
+                    "Credit Card",
+                    "Company Account",
+                    "Other"
                 });
 
             CB_PaymentMethod.SelectedIndex = -1;
@@ -3184,6 +3188,18 @@ namespace OneFiDiRoad_Fleet_System
                     e.FormattingApplied = true;
                 }
             }
+
+        }
+        private void PanelBorderStyle()
+        {
+            Theme.StylePanelBorders(panel1);
+            Theme.StylePanelBorders(panel2);
+            Theme.StylePanelBorders(panel6);
+            Theme.StylePanelBorders(PL_FuelHead);
+            Theme.StylePanelBorders(PL_FuelInformation);
+            Theme.StylePanelBorders(PL_PaymentInformation);
+            Theme.StylePanelBorders(PL_TotalFuelRecords);
+
         }
     }
 }

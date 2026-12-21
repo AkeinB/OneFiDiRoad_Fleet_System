@@ -56,7 +56,7 @@
             this.CB_AccountStatus = new System.Windows.Forms.ComboBox();
             this.PL_AccessPermissons = new System.Windows.Forms.Panel();
             this.BTN_AddUser = new System.Windows.Forms.Button();
-            this.BTN_ReactivateUser = new System.Windows.Forms.Button();
+            this.BTN_ActivateUser = new System.Windows.Forms.Button();
             this.BTN_UpdateUser = new System.Windows.Forms.Button();
             this.BTN_DeactivateUser = new System.Windows.Forms.Button();
             this.BTN_RefreshUser = new System.Windows.Forms.Button();
@@ -337,17 +337,17 @@
             this.BTN_AddUser.UseVisualStyleBackColor = true;
             this.BTN_AddUser.Click += new System.EventHandler(this.BTN_AddUser_Click);
             // 
-            // BTN_ReactivateUser
+            // BTN_ActivateUser
             // 
-            this.BTN_ReactivateUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.BTN_ReactivateUser.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.BTN_ReactivateUser.Location = new System.Drawing.Point(372, 840);
-            this.BTN_ReactivateUser.Name = "BTN_ReactivateUser";
-            this.BTN_ReactivateUser.Size = new System.Drawing.Size(273, 38);
-            this.BTN_ReactivateUser.TabIndex = 20;
-            this.BTN_ReactivateUser.Text = "Activate User";
-            this.BTN_ReactivateUser.UseVisualStyleBackColor = true;
-            this.BTN_ReactivateUser.Click += new System.EventHandler(this.BTN_ReactivateUser_Click);
+            this.BTN_ActivateUser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.BTN_ActivateUser.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.BTN_ActivateUser.Location = new System.Drawing.Point(372, 840);
+            this.BTN_ActivateUser.Name = "BTN_ActivateUser";
+            this.BTN_ActivateUser.Size = new System.Drawing.Size(273, 38);
+            this.BTN_ActivateUser.TabIndex = 20;
+            this.BTN_ActivateUser.Text = "Activate User";
+            this.BTN_ActivateUser.UseVisualStyleBackColor = true;
+            this.BTN_ActivateUser.Click += new System.EventHandler(this.BTN_ReactivateUser_Click);
             // 
             // BTN_UpdateUser
             // 
@@ -474,7 +474,7 @@
             this.Controls.Add(this.BTN_RefreshUser);
             this.Controls.Add(this.BTN_DeactivateUser);
             this.Controls.Add(this.BTN_UpdateUser);
-            this.Controls.Add(this.BTN_ReactivateUser);
+            this.Controls.Add(this.BTN_ActivateUser);
             this.Controls.Add(this.BTN_AddUser);
             this.Controls.Add(this.PL_AccessPermissons);
             this.Controls.Add(this.PL_AccountInformation);
@@ -536,7 +536,7 @@
         private System.Windows.Forms.ComboBox CB_AccountStatus;
         private System.Windows.Forms.Panel PL_AccessPermissons;
         private System.Windows.Forms.Button BTN_AddUser;
-        private System.Windows.Forms.Button BTN_ReactivateUser;
+        private System.Windows.Forms.Button BTN_ActivateUser;
         private System.Windows.Forms.Button BTN_UpdateUser;
         private System.Windows.Forms.Button BTN_DeactivateUser;
         private System.Windows.Forms.Button BTN_RefreshUser;

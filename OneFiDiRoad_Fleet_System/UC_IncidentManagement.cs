@@ -14,6 +14,7 @@ namespace OneFiDiRoad_Fleet_System
     public partial class DUD_DamageCost : UserControl
     {
         private readonly ONE_FI_DI_ROAD_DBEntities OneFiDiRoad;
+       
         private int SelectedIncidentsID = 0;
         public DUD_DamageCost()
         {
@@ -26,6 +27,7 @@ namespace OneFiDiRoad_Fleet_System
             this.BackColor = Theme.ColorTheme.SecondaryBackground2;
         }
 
+       
         // LOAD FORM
         private void DUD_DamageCost_Load(object sender, EventArgs e)
         {
@@ -390,7 +392,7 @@ namespace OneFiDiRoad_Fleet_System
         {
             // vehicles
             CB_IncidentVehicle.Items.Clear();
-            CB_IncidentVehicle.DataSource = OneFiDiRoad.Vehicles.Select(v => v.Model).ToList();
+            CB_IncidentVehicle.DataSource = OneFiDiRoad.Vehicles.Select(v => v.RegistrationNumber +" "+ v.Model).ToList();
 
             // Drivers
             CB_Driver.Items.Clear();
@@ -474,12 +476,13 @@ namespace OneFiDiRoad_Fleet_System
 
         private void UpdatestatisticsCard()
         {
-           
+            
             LB_TotalIncidentsAmount.Text = OneFiDiRoad.Incidents.Count().ToString();
 
             LB_ResolvedAmount.Text = OneFiDiRoad.Incidents.Count(i => i.Status == "Resolved").ToString();
 
             LB_ReportedIncidentsAmounts.Text = OneFiDiRoad.Incidents.Count(i => i.Status == "Reported").ToString();
+         
         }
 
         private void PanelBorderStyle()
