@@ -265,8 +265,19 @@ namespace OneFiDiRoad_Fleet_System
 
         private void LB_Assingments_Click(object sender, EventArgs e)
         {
-            ShowScreen(new UC_Assignments(), LB_Assignments);
-            
+            // CREATE ASSIGNMENTS SCREEN
+
+            UC_Assignments assignments = new UC_Assignments();
+
+            // PASS LOGGED-IN USER INFORMATION
+
+            assignments.SetCurrentUser(
+                _userinfo.UserID,
+                _userinfo.UserName);
+
+            // DISPLAY ASSIGNMENTS SCREEN
+
+            ShowScreen(assignments, LB_Assignments);
         }
 
         private void LB_Trips_Click(object sender, EventArgs e)
@@ -277,8 +288,19 @@ namespace OneFiDiRoad_Fleet_System
 
         private void LB_Fuel_Click(object sender, EventArgs e)
         {
-            ShowScreen(new UC_FuelManagement(), LB_Fuel);
-            
+            // CREATE FUEL MANAGEMENT SCREEN
+
+            UC_FuelManagement fuel = new UC_FuelManagement();
+
+            // PASS LOGGED-IN USER INFORMATION
+
+            fuel.SetCurrentUser(
+                _userinfo.UserID,
+                _userinfo.UserName);
+
+            // DISPLAY FUEL MANAGEMENT SCREEN
+
+            ShowScreen(fuel, LB_Fuel);
         }
 
         private void LB_Maintenance_Click(object sender, EventArgs e)
