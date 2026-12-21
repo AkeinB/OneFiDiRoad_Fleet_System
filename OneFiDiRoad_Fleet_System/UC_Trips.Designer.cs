@@ -246,10 +246,10 @@
             // TB_DistanceKm
             // 
             this.TB_DistanceKm.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.TB_DistanceKm.Location = new System.Drawing.Point(109, 127);
+            this.TB_DistanceKm.Location = new System.Drawing.Point(94, 127);
             this.TB_DistanceKm.Name = "TB_DistanceKm";
             this.TB_DistanceKm.ReadOnly = true;
-            this.TB_DistanceKm.Size = new System.Drawing.Size(303, 25);
+            this.TB_DistanceKm.Size = new System.Drawing.Size(305, 25);
             this.TB_DistanceKm.TabIndex = 17;
             this.TB_DistanceKm.TabStop = false;
             this.TB_DistanceKm.Text = "0.00";
@@ -258,7 +258,7 @@
             // LB_EndOdometer
             // 
             this.LB_EndOdometer.AutoSize = true;
-            this.LB_EndOdometer.Location = new System.Drawing.Point(547, 41);
+            this.LB_EndOdometer.Location = new System.Drawing.Point(534, 41);
             this.LB_EndOdometer.Name = "LB_EndOdometer";
             this.LB_EndOdometer.Size = new System.Drawing.Size(98, 13);
             this.LB_EndOdometer.TabIndex = 16;
@@ -267,7 +267,7 @@
             // NUD_EndOdometerKm
             // 
             this.NUD_EndOdometerKm.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.NUD_EndOdometerKm.Location = new System.Drawing.Point(550, 57);
+            this.NUD_EndOdometerKm.Location = new System.Drawing.Point(537, 57);
             this.NUD_EndOdometerKm.Name = "NUD_EndOdometerKm";
             this.NUD_EndOdometerKm.Size = new System.Drawing.Size(305, 25);
             this.NUD_EndOdometerKm.TabIndex = 15;
@@ -276,7 +276,7 @@
             // LB_Distance
             // 
             this.LB_Distance.AutoSize = true;
-            this.LB_Distance.Location = new System.Drawing.Point(104, 111);
+            this.LB_Distance.Location = new System.Drawing.Point(91, 111);
             this.LB_Distance.Name = "LB_Distance";
             this.LB_Distance.Size = new System.Drawing.Size(72, 13);
             this.LB_Distance.TabIndex = 14;
@@ -285,16 +285,16 @@
             // NUD_StartOdometerKm
             // 
             this.NUD_StartOdometerKm.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.NUD_StartOdometerKm.Location = new System.Drawing.Point(109, 57);
+            this.NUD_StartOdometerKm.Location = new System.Drawing.Point(94, 57);
             this.NUD_StartOdometerKm.Name = "NUD_StartOdometerKm";
-            this.NUD_StartOdometerKm.Size = new System.Drawing.Size(303, 25);
+            this.NUD_StartOdometerKm.Size = new System.Drawing.Size(305, 25);
             this.NUD_StartOdometerKm.TabIndex = 13;
             this.NUD_StartOdometerKm.ValueChanged += new System.EventHandler(this.NUD_StartOdometerKm_ValueChanged);
             // 
             // LB_StartOdometer
             // 
             this.LB_StartOdometer.AutoSize = true;
-            this.LB_StartOdometer.Location = new System.Drawing.Point(104, 41);
+            this.LB_StartOdometer.Location = new System.Drawing.Point(91, 41);
             this.LB_StartOdometer.Name = "LB_StartOdometer";
             this.LB_StartOdometer.Size = new System.Drawing.Size(101, 13);
             this.LB_StartOdometer.TabIndex = 12;

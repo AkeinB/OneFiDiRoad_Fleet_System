@@ -281,7 +281,7 @@
             // LB_Role
             // 
             this.LB_Role.AutoSize = true;
-            this.LB_Role.Location = new System.Drawing.Point(106, 62);
+            this.LB_Role.Location = new System.Drawing.Point(99, 63);
             this.LB_Role.Name = "LB_Role";
             this.LB_Role.Size = new System.Drawing.Size(29, 13);
             this.LB_Role.TabIndex = 1;
@@ -290,7 +290,7 @@
             // LB_AccountActive
             // 
             this.LB_AccountActive.AutoSize = true;
-            this.LB_AccountActive.Location = new System.Drawing.Point(547, 63);
+            this.LB_AccountActive.Location = new System.Drawing.Point(521, 63);
             this.LB_AccountActive.Name = "LB_AccountActive";
             this.LB_AccountActive.Size = new System.Drawing.Size(80, 13);
             this.LB_AccountActive.TabIndex = 2;
@@ -299,7 +299,7 @@
             // CB_Role
             // 
             this.CB_Role.FormattingEnabled = true;
-            this.CB_Role.Location = new System.Drawing.Point(109, 86);
+            this.CB_Role.Location = new System.Drawing.Point(99, 87);
             this.CB_Role.Name = "CB_Role";
             this.CB_Role.Size = new System.Drawing.Size(340, 21);
             this.CB_Role.TabIndex = 3;
@@ -308,7 +308,7 @@
             // CB_AccountStatus
             // 
             this.CB_AccountStatus.FormattingEnabled = true;
-            this.CB_AccountStatus.Location = new System.Drawing.Point(547, 87);
+            this.CB_AccountStatus.Location = new System.Drawing.Point(524, 87);
             this.CB_AccountStatus.Name = "CB_AccountStatus";
             this.CB_AccountStatus.Size = new System.Drawing.Size(340, 21);
             this.CB_AccountStatus.TabIndex = 4;

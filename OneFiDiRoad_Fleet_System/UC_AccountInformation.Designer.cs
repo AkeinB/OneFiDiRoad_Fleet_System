@@ -223,7 +223,7 @@
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(535, 14);
+            this.label1.Location = new System.Drawing.Point(521, 14);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(78, 13);
             this.label1.TabIndex = 16;
@@ -231,7 +231,7 @@
             // 
             // TB_NewPassword
             // 
-            this.TB_NewPassword.Location = new System.Drawing.Point(535, 30);
+            this.TB_NewPassword.Location = new System.Drawing.Point(524, 30);
             this.TB_NewPassword.Name = "TB_NewPassword";
             this.TB_NewPassword.Size = new System.Drawing.Size(340, 20);
             this.TB_NewPassword.TabIndex = 15;
@@ -239,7 +239,7 @@
             // LB_OldPassword
             // 
             this.LB_OldPassword.AutoSize = true;
-            this.LB_OldPassword.Location = new System.Drawing.Point(67, 14);
+            this.LB_OldPassword.Location = new System.Drawing.Point(55, 14);
             this.LB_OldPassword.Name = "LB_OldPassword";
             this.LB_OldPassword.Size = new System.Drawing.Size(72, 13);
             this.LB_OldPassword.TabIndex = 14;
@@ -248,7 +248,7 @@
             // LB_ConfirmPassword
             // 
             this.LB_ConfirmPassword.AutoSize = true;
-            this.LB_ConfirmPassword.Location = new System.Drawing.Point(532, 83);
+            this.LB_ConfirmPassword.Location = new System.Drawing.Point(521, 83);
             this.LB_ConfirmPassword.Name = "LB_ConfirmPassword";
             this.LB_ConfirmPassword.Size = new System.Drawing.Size(116, 13);
             this.LB_ConfirmPassword.TabIndex = 13;
@@ -256,17 +256,18 @@
             // 
             // TB_ConfirmNewPassword
             // 
-            this.TB_ConfirmNewPassword.Location = new System.Drawing.Point(535, 99);
+            this.TB_ConfirmNewPassword.Location = new System.Drawing.Point(524, 99);
             this.TB_ConfirmNewPassword.Name = "TB_ConfirmNewPassword";
             this.TB_ConfirmNewPassword.Size = new System.Drawing.Size(340, 20);
             this.TB_ConfirmNewPassword.TabIndex = 12;
             // 
             // TB_OldPassword
             // 
-            this.TB_OldPassword.Location = new System.Drawing.Point(67, 30);
+            this.TB_OldPassword.Location = new System.Drawing.Point(61, 30);
             this.TB_OldPassword.Name = "TB_OldPassword";
-            this.TB_OldPassword.Size = new System.Drawing.Size(340, 20);
+            this.TB_OldPassword.Size = new System.Drawing.Size(337, 20);
             this.TB_OldPassword.TabIndex = 11;
+            this.TB_OldPassword.TextChanged += new System.EventHandler(this.TB_OldPassword_TextChanged);
             // 
             // BTN_ChangePassword
             // 
