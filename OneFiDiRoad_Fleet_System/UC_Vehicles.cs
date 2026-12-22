@@ -51,7 +51,7 @@ namespace OneFiDiRoad_Fleet_System
                 string.IsNullOrWhiteSpace(TB_RegistrationNumber.Text) ||
                 string.IsNullOrWhiteSpace(TB_Make.Text) ||
                 string.IsNullOrWhiteSpace(TB_Model.Text) ||
-                CB_Status.SelectedIndex == 0 ||
+                CB_Status.SelectedIndex == -1 ||
                 CB_FuelType.SelectedIndex == -1 ||
                 CB_VehicleCategory.SelectedIndex == -1 ||
                 NUD_OpeningOdometerKm.Value == 0)

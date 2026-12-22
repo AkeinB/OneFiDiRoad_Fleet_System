@@ -56,11 +56,21 @@ namespace OneFiDiRoad_Fleet_System
 
                     return;
                 }
+
                 // Check if the vehicle exists in the database
-                var vehicleID = OneFiDiRoad.Vehicles
-                    .Where(v => v.RegistrationNumber == TB_RegistrationNumber.Text.Trim())
-                    .Select(v => v.VehicleID)
-                    .FirstOrDefault();
+                if (CB_SelectVehicle.SelectedIndex == -1 ||
+                    CB_SelectVehicle.SelectedValue == null)
+                {
+                    MessageBox.Show(
+                        "Please select a vehicle.",
+                        "Vehicle Required",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    return;
+                }
+
+                int vehicleID = Convert.ToInt32(CB_SelectVehicle.SelectedValue);
 
                 // Validate required fields
                 Maintenance maintenance = new Maintenance
@@ -71,7 +81,7 @@ namespace OneFiDiRoad_Fleet_System
                     Description = TB_Description.Text.Trim(),
                     CostJMD = NUD_Cost.Value,
                     OdometerKm = NUD_Odometer.Value,
-                    ServiceDate = DTP_ServiceDate.Value
+                    ServiceDate = DTP_ServiceDate.Value.Date
                 };
                 OneFiDiRoad.Maintenances.Add(maintenance);
                 OneFiDiRoad.SaveChanges();
@@ -98,7 +108,6 @@ namespace OneFiDiRoad_Fleet_System
 
         private void BTN_UpdateRecord_Click(object sender, EventArgs e)
         {
-            // Check if a vehicle is selected
             if (SelectedMaintenanceID == 0)
             {
                 MessageBox.Show(
@@ -113,19 +122,31 @@ namespace OneFiDiRoad_Fleet_System
             // Validate required fields
             if (string.IsNullOrWhiteSpace(TB_ServiceProvider.Text) ||
                 string.IsNullOrWhiteSpace(TB_Description.Text) ||
-                string.IsNullOrWhiteSpace(TB_RegistrationNumber.Text) ||
+                CB_SelectVehicle.SelectedIndex == -1 ||
                 CB_ServiceType.SelectedIndex == -1 ||
-                NUD_Cost.Value == 0 ||
-                NUD_Odometer.Value == 0)
+                NUD_Cost.Value <= 0 ||
+                NUD_Odometer.Value <= 0)
             {
                 MessageBox.Show(
                     "Please complete all required fields.",
-                    "Validation Error");
+                    "Validation Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
 
                 return;
             }
 
-            // Confirm update
+            if (CB_SelectVehicle.SelectedValue == null)
+            {
+                MessageBox.Show(
+                    "Please select a valid vehicle.",
+                    "Invalid Vehicle",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
             DialogResult result = MessageBox.Show(
                 "Are you sure you want to update this maintenance record?",
                 "Confirm Update",
@@ -133,13 +154,14 @@ namespace OneFiDiRoad_Fleet_System
                 MessageBoxIcon.Question);
 
             if (result != DialogResult.Yes)
-            {
                 return;
-            }
 
             try
             {
-                // Find the maintenance record in the database
+                // Retrieve the selected VehicleID directly from the ComboBox
+                int vehicleID = Convert.ToInt32(CB_SelectVehicle.SelectedValue);
+
+                // Find the maintenance record
                 Maintenance maintenance = OneFiDiRoad.Maintenances
                     .FirstOrDefault(m =>
                         m.MaintenanceID == SelectedMaintenanceID);
@@ -148,14 +170,31 @@ namespace OneFiDiRoad_Fleet_System
                 {
                     MessageBox.Show(
                         "The selected maintenance record could not be found.",
-                        "Maintenance Record Not Found",
+                        "Record Not Found",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
 
                     return;
                 }
 
-                // Update properties
+                // Confirm that the vehicle still exists
+                bool vehicleExists = OneFiDiRoad.Vehicles
+                    .Any(v => v.VehicleID == vehicleID);
+
+                if (!vehicleExists)
+                {
+                    MessageBox.Show(
+                        "The selected vehicle could not be found.",
+                        "Vehicle Not Found",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    return;
+                }
+
+                // Update maintenance information
+                maintenance.VehicleID = vehicleID;
+
                 maintenance.ServiceType =
                     CB_ServiceType.SelectedItem.ToString();
 
@@ -171,18 +210,9 @@ namespace OneFiDiRoad_Fleet_System
                 maintenance.OdometerKm =
                     NUD_Odometer.Value;
 
-                var vehicleID = OneFiDiRoad.Vehicles
-                    .Where(v => v.RegistrationNumber == TB_RegistrationNumber.Text.Trim())
-                    .Select(v => v.VehicleID)
-                    .FirstOrDefault();
-
-                maintenance.VehicleID =
-                    vehicleID;
-
                 maintenance.ServiceDate =
                     DTP_ServiceDate.Value.Date;
 
-                // Save changes to database
                 OneFiDiRoad.SaveChanges();
 
                 MessageBox.Show(
@@ -216,30 +246,20 @@ namespace OneFiDiRoad_Fleet_System
         //EVENT HANDLERS
         private void DGV_Maintenance_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            // Ignore clicks on column headers
             if (e.RowIndex < 0)
-            {
                 return;
-            }
 
             DataGridViewRow row = DGV_Maintenance.Rows[e.RowIndex];
 
-            // Store the selected MaintenanceID
-            SelectedMaintenanceID = Convert.ToInt32(
-                row.Cells["MaintenanceID"].Value);
+            SelectedMaintenanceID =
+                Convert.ToInt32(row.Cells["MaintenanceID"].Value);
 
-            // Populate text fields
-            Maintenance maintenance =
-                            OneFiDiRoad.Maintenances
-                            .FirstOrDefault(m =>
-                                m.MaintenanceID == SelectedMaintenanceID);
+            // Retrieve the actual VehicleID from the grid
+            int vehicleID =
+                Convert.ToInt32(row.Cells["VehicleID"].Value);
 
-                                if (maintenance != null)
-                                {
-                                    TB_RegistrationNumber.Text =
-                                        maintenance.Vehicle.RegistrationNumber;
-                                }
-
+            // Select the matching vehicle in the ComboBox
+            CB_SelectVehicle.SelectedValue = vehicleID;
 
             TB_Description.Text =
                 Convert.ToString(row.Cells["Description"].Value);
@@ -247,19 +267,29 @@ namespace OneFiDiRoad_Fleet_System
             TB_ServiceProvider.Text =
                 Convert.ToString(row.Cells["ServiceProvider"].Value);
 
-            CB_ServiceType.Text =
+            CB_ServiceType.SelectedItem =
                 Convert.ToString(row.Cells["ServiceType"].Value);
 
-            TB_Description.Text =
-                Convert.ToString(row.Cells["Description"].Value);
+            object serviceDateValue = row.Cells["ServiceDate"].Value;
 
-            // Populate odemeter and cost numeric up-down controls
+            if (serviceDateValue != null &&
+                serviceDateValue != DBNull.Value &&
+                DateTime.TryParse(
+                    Convert.ToString(serviceDateValue),
+                    out DateTime serviceDate))
+            {
+                DTP_ServiceDate.Value = serviceDate;
+            }
+            else
+            {
+                DTP_ServiceDate.Value = DateTime.Today;
+            }
+
             NUD_Odometer.Value =
                 Convert.ToDecimal(row.Cells["OdometerKm"].Value);
 
             NUD_Cost.Value =
                 Convert.ToDecimal(row.Cells["CostJMD"].Value);
-
 
             UpdateButtonStates();
         }
@@ -274,7 +304,8 @@ namespace OneFiDiRoad_Fleet_System
                 var maintenance = OneFiDiRoad.Maintenances.Select(u => new
                 {
                     u.MaintenanceID,
-                    Make = u.Vehicle.Model,
+                    u.VehicleID,
+                    Vehicle = u.Vehicle.RegistrationNumber,
                     u.ServiceDate,
                     u.ServiceType,
                     u.Description,
@@ -285,7 +316,7 @@ namespace OneFiDiRoad_Fleet_System
 
                 DGV_Maintenance.DataSource = maintenance;
                 DGV_Maintenance.Columns["MaintenanceID"].HeaderText = "Maintenance ID";
-                DGV_Maintenance.Columns["Make"].HeaderText = "Vehicle";
+                DGV_Maintenance.Columns["vehicle"].HeaderText = "Vehicle";
                 DGV_Maintenance.Columns["ServiceDate"].HeaderText = "Service Date";
                 DGV_Maintenance.Columns["ServiceType"].HeaderText = "Service Type";
                 DGV_Maintenance.Columns["Description"].HeaderText = "Description";
@@ -293,6 +324,7 @@ namespace OneFiDiRoad_Fleet_System
                 DGV_Maintenance.Columns["CostJMD"].HeaderText = "Cost (JMD)";
                 DGV_Maintenance.Columns["ServiceProvider"].HeaderText = "Service Provider";
                 DGV_Maintenance.Columns["MaintenanceID"].Visible = false; // Hide the MaintenanceID column
+                DGV_Maintenance.Columns["VehicleID"].Visible = false;
 
             }
             catch (Exception)
@@ -317,7 +349,6 @@ namespace OneFiDiRoad_Fleet_System
         // Initialize vehicle input controls
         private void InitializeMaintenanceControls()
         {
-            // Service types
             CB_ServiceType.Items.Clear();
 
             CB_ServiceType.Items.AddRange(new object[]
@@ -334,12 +365,25 @@ namespace OneFiDiRoad_Fleet_System
                 "Wheel Alignment"
             });
 
-            // Default selections
-            LB_Vehicle.Text = "Enter Vehicle Registration Number";
-            
+            var vehicles = OneFiDiRoad.Vehicles
+                .Select(v => new
+                {
+                    v.VehicleID,
+                    DisplayText = v.RegistrationNumber + " - " +
+                                  v.Make + " " + v.Model
+                })
+                .ToList();
 
-            // Default cost and odometer
+            CB_SelectVehicle.DataSource = null;
+            CB_SelectVehicle.DisplayMember = "DisplayText";
+            CB_SelectVehicle.ValueMember = "VehicleID";
+            CB_SelectVehicle.DataSource = vehicles;
+
+            CB_SelectVehicle.SelectedIndex = -1;
             CB_ServiceType.SelectedIndex = -1;
+
+            //LB_Vehicle.Text = "Enter Vehicle Registration Number";
+
             NUD_Odometer.Value = 0;
             NUD_Cost.Value = 0;
         }
@@ -363,22 +407,19 @@ namespace OneFiDiRoad_Fleet_System
         {
             SelectedMaintenanceID = 0;
 
-            CB_ServiceType.SelectedItem = -1;
+            CB_ServiceType.SelectedIndex = -1;
+            CB_SelectVehicle.SelectedIndex = -1;
+
             TB_ServiceProvider.Clear();
             TB_Description.Clear();
-            TB_RegistrationNumber.Clear();
 
             NUD_Odometer.Value = 0;
             NUD_Cost.Value = 0;
-
-            
-            TB_RegistrationNumber.Text = null;
 
             DTP_ServiceDate.Value = DateTime.Today;
             DTP_ServiceDate.Checked = false;
 
             DGV_Maintenance.ClearSelection();
-
 
             UpdateButtonStates();
         }

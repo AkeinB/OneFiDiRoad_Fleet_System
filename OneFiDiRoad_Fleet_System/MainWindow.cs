@@ -37,7 +37,8 @@ namespace OneFiDiRoad_Fleet_System
             _userinfo = userinfo;
 
 
-            ShowScreen(new HomeScreen1(this), LB_Home);
+            DecideHomeScreen();
+
 
             Theme.ApplyTheme(this);
             Theme.EnableDarkTitleBar(this);
@@ -150,12 +151,16 @@ namespace OneFiDiRoad_Fleet_System
                 TLP_Navigation.RowStyles[9].SizeType = SizeType.Absolute;
                 TLP_Navigation.RowStyles[9].Height = 0;
 
+                LB_Fuel.Visible = false;
+                TLP_Navigation.RowStyles[6].SizeType = SizeType.Absolute;
+                TLP_Navigation.RowStyles[6].Height = 0;
             }
 
             if (_userinfo.Role == "Manager")
             {
                LB_ManageUsers.Visible = false;
             }
+
 
             if (_userinfo.PasswordHash == Utils.DefaultHashPassword())
             {
@@ -246,8 +251,9 @@ namespace OneFiDiRoad_Fleet_System
 
         private void LB_Home_Click(object sender, EventArgs e)
         {
-            ShowScreen(new HomeScreen1(this), LB_Home);
-            
+            DecideHomeScreen();
+
+
         }
 
         
@@ -273,7 +279,10 @@ namespace OneFiDiRoad_Fleet_System
 
             assignments.SetCurrentUser(
                 _userinfo.UserID,
-                _userinfo.UserName);
+                _userinfo.UserName,
+                _userinfo.Role,
+                _userinfo.FirstName,
+                _userinfo.LastName);
 
             // DISPLAY ASSIGNMENTS SCREEN
 
@@ -282,7 +291,21 @@ namespace OneFiDiRoad_Fleet_System
 
         private void LB_Trips_Click(object sender, EventArgs e)
         {
-            ShowScreen(new UC_Trips(), LB_Trips);
+            // CREATE TRIPS SCREEN
+
+            UC_Trips trips = new UC_Trips();
+
+            // PASS LOGGED-IN USER INFORMATION
+
+            trips.SetCurrentUser(
+                _userinfo.UserID,
+                _userinfo.UserName,
+                _userinfo.Role,
+                _userinfo.FirstName,
+                _userinfo.LastName);
+
+            // DISPLAY ASSIGNMENTS SCREEN
+            ShowScreen(trips, LB_Trips);
             
         }
 
@@ -394,9 +417,29 @@ namespace OneFiDiRoad_Fleet_System
                 throw;
             }
             
-
+           
         }
 
-       
+        public void DecideHomeScreen()
+        {
+            string role = _userinfo.Role?.Trim();
+
+            if (string.Equals(
+                role,
+                "Staff",
+                StringComparison.OrdinalIgnoreCase))
+            {
+                ShowScreen(
+                    new HomeScreenStaff(_userinfo),
+                    LB_Home);
+            }
+            else
+            {
+                ShowScreen(
+                    new HomeScreen1(this),
+                    LB_Home);
+            }
+        }
+
     }
 }

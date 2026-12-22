@@ -19,7 +19,7 @@ namespace OneFiDiRoad_Fleet_System
 {
     internal class EmailSender
     {
-        public static async Task SendEmail(string userName, string emailAddress)
+        public static async Task SendEmail(string userName, string emailAddress, string locationFrom)
         {
 			try
 			{
@@ -36,8 +36,28 @@ namespace OneFiDiRoad_Fleet_System
                 var to = new MailboxAddress(userName, emailAddress);
                 message.To.Add(to);
 
-                message.Subject = EmailTemplates.Subject.newUserSubject;
-                message.Body = EmailTemplates.MessageBody.AccountCreatedEmail(userName);
+               switch(locationFrom)
+                {
+                    case "ManagerUser":
+                        message.Subject = EmailTemplates.Subject.newUserSubject;
+                        message.Body = EmailTemplates.MessageBody.AccountCreatedEmail(userName);
+                        break;
+
+                    case "Trips":
+                        message.Subject = EmailTemplates.Subject.newTripAssignmentSubject;
+                        message.Body = EmailTemplates.MessageBody.NewTripAssignmentEmail(userName);
+                        break;
+
+                    case "Assignments":
+                        message.Subject = EmailTemplates.Subject.newAssignmentSubject;
+                        message.Body = EmailTemplates.MessageBody.NewAssignmentEmail(userName);
+                        break;
+
+                    default:
+                        break;
+                }
+
+                
 
                 var smtp = new SmtpClient();
                 
@@ -70,17 +90,19 @@ namespace OneFiDiRoad_Fleet_System
         public class Subject
         {
             public static string newUserSubject = "Welcome to One Fi dI Road – Your Account Has Been Created";
-            public static string newTripAssignment = " ";
+            public static string newTripAssignmentSubject = "You have been assigned a new trip";
+
+            public static string newAssignmentSubject = " ";
         }
         public class MessageBody
         {
-            public static TextPart AccountCreatedEmail(string userName)
+            public static TextPart AccountCreatedEmail(string driversName)
             {
 
                 TextPart Body = new TextPart(MimeKit.Text.TextFormat.Plain)
                 {
                     Text =
-                   "Hello " + userName + "\n" +
+                   "Hello " + driversName + "\n" +
                    "Welcome to One Fi dI Road! \n" +
                    "\n" +
                    "Your One Fi dI Road fleet user account as been created. \n" +
@@ -106,10 +128,11 @@ namespace OneFiDiRoad_Fleet_System
                 TextPart Body = new TextPart(MimeKit.Text.TextFormat.Plain)
                 {
                     Text =
-                    $"Hello" + driverName +",\n" +
+                    $"Hello " + driverName +",\n" +
                     "\n" +
                     "You have been assigned a new trip \n" +
-                    "One Fi dI Road Fleet Management System.\n\n" +
+                    "One Fi dI Road Fleet Management System.\n" +
+                    "\n" +
                     "Please log in to the application to review your " +
                     "trip details\n" +
                     "\n" +
@@ -123,6 +146,34 @@ namespace OneFiDiRoad_Fleet_System
                     "Management Team\n" +
                     "One Fi dI Road"
                 };
+
+
+                return Body;
+            }
+
+            public static TextPart NewAssignmentEmail(string driverName)
+            {
+                TextPart Body = new TextPart(MimeKit.Text.TextFormat.Plain)
+                {
+                     Text =
+                    $"Hello " + driverName + "\n" +
+                    "\n" +
+                    "You have been assigned a new vehicle through the\n" +
+                    "One Fi dI Road Fleet Management System.\n" +
+                    "\n" +
+                    "Please log in to the application to review your " +
+                    "assignment details.\n" +
+                    "\n" +
+                    "Kindly ensure that you review all assignment " +
+                    "information before proceeding.\n" +
+                    "\n" +
+                    "Thank you, and drive safely!\n" +
+                    "\n" +
+                    "Kind regards,\n" +
+                    "\n" +
+                    "Management Team\n" +
+                    "One Fi dI Road"
+                                };
 
 
                 return Body;

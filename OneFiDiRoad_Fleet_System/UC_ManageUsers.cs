@@ -57,11 +57,20 @@ namespace OneFiDiRoad_Fleet_System
                 }
                 // Check if the user name exists in the database
                 bool userExists = OneFiDiRoad.Users.Any(u => u.UserName == TB_Username.Text.Trim());
+                bool userEmailExist = OneFiDiRoad.Users.Any(u => u.Email == TB_Email.Text.Trim());
 
                 if (userExists)
                 {
                     MessageBox.Show("A user with the same username already exists.",
                         "Duplicate User");
+
+                    return;
+                }
+
+                if (userEmailExist)
+                {
+                    MessageBox.Show("A user with the same Email already exists.",
+                        "Duplicate Email");
 
                     return;
                 }
@@ -87,7 +96,10 @@ namespace OneFiDiRoad_Fleet_System
                 PopulateDataGrid();
                 ClearUserFields();
                 UpdatestatisticsCard();
-                Task sendEmail = EmailSender.SendEmail(user.UserName.ToString(), user.Email.ToString());
+
+
+                string addNewUser = "ManageUser";
+                Task sendEmail = EmailSender.SendEmail(user.UserName.ToString(), user.Email.ToString(), addNewUser);
             }
             catch (Exception)
             {

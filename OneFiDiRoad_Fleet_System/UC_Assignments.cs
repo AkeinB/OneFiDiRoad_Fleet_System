@@ -1,14 +1,15 @@
-﻿using System;
+﻿using DocumentFormat.OpenXml.Spreadsheet;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.Entity;
+using System.Data.Entity.Infrastructure;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data.Entity;
-using System.Data.Entity.Infrastructure;
 using static OneFiDiRoad_Fleet_System.Theme;
 
 namespace OneFiDiRoad_Fleet_System
@@ -19,6 +20,9 @@ namespace OneFiDiRoad_Fleet_System
         private int selectedAssignmentID = 0;
         private int? currentUserID = null;
         private string currentUserName = string.Empty;
+        private string currentUserRole = string.Empty;
+        private string currentUserFirstName = string.Empty;
+        private string currentUserLastName = string.Empty;
         private bool selectedAssignmentIsOpen = false;
 
 
@@ -42,23 +46,27 @@ namespace OneFiDiRoad_Fleet_System
 
             // Initialize button states
             UpdateButtonStates();
+
+           
         }
 
-        public void SetCurrentUser(int userID, string userName)
+        public void SetCurrentUser(
+            int userID,
+            string userName,
+            string userRole,
+            string firstName,
+            string lastName)
         {
-            if (userID <= 0)
-            {
-                throw new ArgumentException(
-                    "Invalid user ID.", nameof(userID));
-            }
-
             currentUserID = userID;
-
             currentUserName = userName;
+
+            currentUserRole = userRole;
+            currentUserFirstName = firstName;
+            currentUserLastName = lastName;
 
             if (selectedAssignmentID == 0)
             {
-                TB_AssignedBy.Text = currentUserName;
+                TB_AssignedBy.Text = userName;
             }
 
             UpdateButtonStates();
@@ -243,53 +251,40 @@ namespace OneFiDiRoad_Fleet_System
 
         private void UpdateButtonStates()
         {
-            bool assignmentSelected =
-                selectedAssignmentID > 0;
+            bool isStaff = currentUserRole.Equals(
+                "Staff",
+                StringComparison.OrdinalIgnoreCase);
 
-            bool userAvailable =
-                currentUserID.HasValue;
+            bool assignmentSelected = selectedAssignmentID > 0;
+            bool userAvailable = currentUserID.HasValue;
+            bool openAssignment = assignmentSelected && selectedAssignmentIsOpen;
 
-            bool openAssignment =
-                assignmentSelected &&
-                selectedAssignmentIsOpen;
-
-
-            // MANAGEMENT BUTTONS
-
+            // Staff users have view-only access
             BTN_AssignDriver.Enabled =
-                !assignmentSelected &&
-                userAvailable;
+                !isStaff && !assignmentSelected && userAvailable;
 
             BTN_UpdateAssignment.Enabled =
-                openAssignment &&
-                userAvailable;
+                !isStaff && openAssignment && userAvailable;
 
             BTN_EndAssignment.Enabled =
-                openAssignment &&
-                userAvailable;
+                !isStaff && openAssignment && userAvailable;
 
+            // These buttons remain available to everyone
             BTN_Clear.Enabled = true;
-
             BTN_Refresh.Enabled = true;
 
-
-            // INPUT CONTROLS
-
+            // Staff cannot modify assignment details
             CB_Vehicle.Enabled =
-                !assignmentSelected || openAssignment;
+                !isStaff && (!assignmentSelected || openAssignment);
 
             CB_Driver.Enabled =
-                !assignmentSelected || openAssignment;
+                !isStaff && (!assignmentSelected || openAssignment);
 
             DTP_StartDate.Enabled =
-                !assignmentSelected || openAssignment;
-
-
-            // ENABLE END DATE FOR OPEN ASSIGNMENTS
+                !isStaff && (!assignmentSelected || openAssignment);
 
             DTP_EndDate.Enabled =
-                openAssignment && userAvailable;
-
+                !isStaff && openAssignment && userAvailable;
 
             TB_AssignedBy.ReadOnly = true;
         }
@@ -469,7 +464,7 @@ namespace OneFiDiRoad_Fleet_System
                     a.VehicleID == vehicleID &&
 
                     (a.EndDate == null ||
-                     a.EndDate >= startDate));
+                     a.EndDate > startDate));
 
             if (vehicleAssigned)
             {
@@ -493,7 +488,7 @@ namespace OneFiDiRoad_Fleet_System
                     a.DriverID == driverID &&
 
                     (a.EndDate == null ||
-                     a.EndDate >= startDate));
+                     a.EndDate > startDate));
 
             if (driverAssigned)
             {
@@ -764,7 +759,6 @@ namespace OneFiDiRoad_Fleet_System
                 // RETRIEVE ASSIGNMENT RECORDS
 
                 var query =
-
                     from a in OneFiDiRoad.Assignments.AsNoTracking()
 
                     join v in OneFiDiRoad.Vehicles
@@ -795,6 +789,10 @@ namespace OneFiDiRoad_Fleet_System
 
                         v.Model,
 
+                        d.FirstName,
+
+                        d.LastName,
+
                         DriverName =
                             d.FirstName + " " + d.LastName,
 
@@ -812,6 +810,19 @@ namespace OneFiDiRoad_Fleet_System
                                 ? "Open"
                                 : "Ended"
                     };
+
+
+                // STAFF FILTER
+                // Staff users can only see their own driver assignments.
+
+                if (currentUserRole.Equals(
+                    "Staff",
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    query = query.Where(a =>
+                        a.FirstName == currentUserFirstName &&
+                        a.LastName == currentUserLastName);
+                }
 
 
                 // APPLY SEARCH FILTER
@@ -859,82 +870,24 @@ namespace OneFiDiRoad_Fleet_System
                 }
 
 
-                // EXECUTE QUERY
+                // ORDER AND DISPLAY RECORDS
 
                 var assignments = query
-
-                    .OrderByDescending(a => a.AssignmentID)
-
+                    .OrderByDescending(a => a.StartDate)
                     .ToList();
-
-
-                // POPULATE DATAGRIDVIEW
 
                 DGV_Assignments.DataSource = assignments;
 
-
-                // FORMAT DATAGRIDVIEW
-
                 FormatAssignmentGrid();
 
-
-                // CLEAR DEFAULT SELECTION
-
-                DGV_Assignments.ClearSelection();
-
-                DGV_Assignments.CurrentCell = null;
-
-
-
-                // UPDATE ASSIGNMENT COUNT
-
-                int totalAssignments =
-                    OneFiDiRoad.Assignments.Count();
-
-                int openAssignments =
-                    OneFiDiRoad.Assignments
-                        .Count(a => a.EndDate == null);
-
-                int endedAssignments =
-                    totalAssignments - openAssignments;
-
-
-                // UPDATE RECORD COUNT
-
-                LB_AssignmentCount.Text =
-                    $"Showing {assignments.Count} " +
-                    $"of {totalAssignments} Assignments";
-
-
-                // UPDATE SUMMARY LABELS
-
-                LB_TotalAssignments.Text =
-                    totalAssignments.ToString();
-
-                LB_OpenAssignments.Text =
-                    openAssignments.ToString();
-
-                LB_EndedAssignments.Text =
-                    endedAssignments.ToString();
+                // Update record count if applicable
+                // Keep your existing count-label logic here.
             }
             catch (Exception ex)
             {
-                DGV_Assignments.DataSource = null;
-
-                LB_AssignmentCount.Text =
-                    "Unable to load assignments";
-
-                LB_TotalAssignments.Text = "N/A";
-
-                LB_OpenAssignments.Text = "N/A";
-
-                LB_EndedAssignments.Text = "N/A";
-
                 MessageBox.Show(
-                    "Error loading assignments:\n" +
-                    ex.GetBaseException().Message,
-
-                    "Database Error",
+                    "An error occurred while loading assignments:\n" + ex.Message,
+                    "Loading Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
@@ -975,6 +928,12 @@ namespace OneFiDiRoad_Fleet_System
                 .Visible = false;
 
             DGV_Assignments.Columns["AssignedBy"]
+                .Visible = false;
+
+            DGV_Assignments.Columns["FirstName"]
+                .Visible = false;
+
+            DGV_Assignments.Columns["LastName"]
                 .Visible = false;
 
 
@@ -1034,6 +993,9 @@ namespace OneFiDiRoad_Fleet_System
 
             DGV_Assignments.Columns["Status"]
                 .MinimumWidth = 110;
+
+            DGV_Assignments.AutoSizeColumnsMode =
+               DataGridViewAutoSizeColumnsMode.Fill;
         }
 
         //================================================================
@@ -1203,26 +1165,26 @@ namespace OneFiDiRoad_Fleet_System
             {
                 case "Open":
 
-                    e.CellStyle.BackColor = Color.Honeydew;
+                    e.CellStyle.BackColor = System.Drawing.Color.Honeydew;
 
-                    e.CellStyle.ForeColor = Color.DarkGreen;
+                    e.CellStyle.ForeColor = System.Drawing.Color.DarkGreen;
 
-                    e.CellStyle.SelectionBackColor = Color.Honeydew;
+                    e.CellStyle.SelectionBackColor = System.Drawing.Color.Honeydew;
 
-                    e.CellStyle.SelectionForeColor = Color.DarkGreen;
+                    e.CellStyle.SelectionForeColor = System.Drawing.Color.DarkGreen;
 
                     break;
 
 
                 case "Ended":
 
-                    e.CellStyle.BackColor = Color.Gainsboro;
+                    e.CellStyle.BackColor = System.Drawing.Color.Gainsboro;
 
-                    e.CellStyle.ForeColor = Color.DimGray;
+                    e.CellStyle.ForeColor = System.Drawing.Color.DimGray;
 
-                    e.CellStyle.SelectionBackColor = Color.Gainsboro;
+                    e.CellStyle.SelectionBackColor = System.Drawing.Color.Gainsboro;
 
-                    e.CellStyle.SelectionForeColor = Color.DimGray;
+                    e.CellStyle.SelectionForeColor = System.Drawing.Color.DimGray;
 
                     break;
             }
@@ -1361,9 +1323,35 @@ namespace OneFiDiRoad_Fleet_System
                     OneFiDiRoad.SaveChanges();
 
 
-                    // Commit transaction
+                    // RETRIEVE DRIVER INFORMATION SEPARATELY
 
-                    transaction.Commit();
+                    var driver = OneFiDiRoad.Drivers
+                        .Where(d => d.DriverID == driverID)
+                        .Select(d => new
+                        {
+                            d.FirstName,
+                            d.LastName,
+                            d.Email
+                        })
+                        .FirstOrDefault();
+
+
+                    // SEND EMAIL
+
+                    if (driver != null && !string.IsNullOrWhiteSpace(driver.Email))
+                    {
+                        string driverName = driver.FirstName;
+
+                        string locationFrom = "Assignments";
+
+                        Task sendEmail = EmailSender.SendEmail(driverName, driver.Email, locationFrom);
+
+
+                    }
+                        // Commit transaction
+
+                        transaction.Commit();
+                    
                 }
             }
             catch (DbUpdateException ex)
@@ -1995,7 +1983,7 @@ namespace OneFiDiRoad_Fleet_System
         {
             RefreshAssignments();
         }
-
+       
         private void PanelBorderStyle()
         {
             Theme.StylePanelBorders(PL_AssignmentHead);

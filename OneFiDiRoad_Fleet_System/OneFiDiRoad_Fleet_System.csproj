@@ -327,11 +327,11 @@
     <Compile Include="User.cs">
       <DependentUpon>OneFiDiRoad_Fleet_SystemDB.tt</DependentUpon>
     </Compile>
-    <Compile Include="HomeScreen.cs">
+    <Compile Include="HomeScreenStaff.cs">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="HomeScreen.Designer.cs">
-      <DependentUpon>HomeScreen.cs</DependentUpon>
+    <Compile Include="HomeScreenStaff.Designer.cs">
+      <DependentUpon>HomeScreenStaff.cs</DependentUpon>
     </Compile>
     <Compile Include="Utils.cs" />
     <Compile Include="Vehicle.cs">
@@ -356,8 +356,8 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="HomeScreen.resx">
-      <DependentUpon>HomeScreen.cs</DependentUpon>
+    <EmbeddedResource Include="HomeScreenStaff.resx">
+      <DependentUpon>HomeScreenStaff.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UC_AccountInformation.resx">
       <DependentUpon>UC_AccountInformation.cs</DependentUpon>

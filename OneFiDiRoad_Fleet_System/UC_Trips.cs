@@ -25,10 +25,14 @@ namespace OneFiDiRoad_Fleet_System
         private bool tripControlsReady = false;
 
         private bool isLoadingTripOptions = false;
+        private int? currentUserID = null;
+        private string currentUserName = string.Empty;
+        private string currentUserRole = string.Empty;
+        private string currentUserFirstName = string.Empty;
+        private string currentUserLastName = string.Empty;
 
 
         // CONSTRUCTOR
-
         public UC_Trips()
         {
             InitializeComponent();
@@ -59,7 +63,6 @@ namespace OneFiDiRoad_Fleet_System
             Theme.StyleDataGridView(DGV_Trips);
             PanelBorderStyle();
 
-            PanelBorderStyle();
 
             this.BackColor =
                 Theme.ColorTheme.SecondaryBackground2;
@@ -74,6 +77,30 @@ namespace OneFiDiRoad_Fleet_System
 
             
         }
+
+        public void SetCurrentUser(
+        int userID,
+        string userName,
+        string userRole,
+        string firstName,
+        string lastName)
+        {
+            currentUserID = userID;
+            currentUserName = userName;
+
+            currentUserRole = userRole;
+            currentUserFirstName = firstName;
+            currentUserLastName = lastName;
+
+            UpdateButtonStates();
+
+            if (OneFiDiRoad != null && tripControlsReady)
+            {
+                PopulateDataGrid(TB_Search.Text);
+            }
+
+        }
+
 
         //================================================================
         // INITIALIZE TRIP CONTROLS
@@ -208,38 +235,42 @@ namespace OneFiDiRoad_Fleet_System
 
         private void UpdateButtonStates()
         {
-            bool tripSelected = selectedTripID > 0;
+            bool isStaff = string.Equals(
+                currentUserRole,
+                "Staff",
+                StringComparison.OrdinalIgnoreCase);
 
+            bool tripSelected = selectedTripID > 0;
 
             // MANAGEMENT BUTTONS
 
-            BTN_AddTrip.Enabled = !tripSelected;
+            BTN_AddTrip.Enabled =
+                !isStaff && !tripSelected;
 
-            BTN_UpdateTrip.Enabled = tripSelected;
+            BTN_UpdateTrip.Enabled =
+                !isStaff && tripSelected;
 
             BTN_Clear.Enabled = true;
 
             BTN_Refresh.Enabled = true;
 
-
             // INPUT CONTROLS
 
-            CB_Vehicle.Enabled = true;
+            CB_Vehicle.Enabled = !isStaff && !tripSelected;
 
             CB_Driver.Enabled = false;
 
-            DTP_TripDate.Enabled = true;
+            DTP_TripDate.Enabled = !isStaff && !tripSelected;
 
-            TB_Destination.Enabled = true;
+            TB_Destination.Enabled = !isStaff;
 
-            TB_Purpose.Enabled = true;
+            TB_Purpose.Enabled = !isStaff;
 
-            NUD_StartOdometerKm.Enabled = true;
+            NUD_StartOdometerKm.Enabled = !isStaff;
 
-            NUD_EndOdometerKm.Enabled = true;
+            NUD_EndOdometerKm.Enabled = !isStaff;
 
-
-            // DISTANCE IS READ-ONLY
+            // DISTANCE REMAINS READ-ONLY
 
             TB_DistanceKm.ReadOnly = true;
         }
@@ -250,73 +281,50 @@ namespace OneFiDiRoad_Fleet_System
         // COMBOBOX DATA LOADING
         //================================================================
 
-        private void LoadAvailableVehicles(
-            int? includedVehicleID = null)
-        {
-            bool previousLoadingState =
-             isLoadingTripOptions;
 
+        private void LoadAvailableVehicles(int? includedVehicleID = null)
+        {
+            bool previousLoadingState = isLoadingTripOptions;
             isLoadingTripOptions = true;
 
             try
             {
                 DateTime tripDate = DTP_TripDate.Value.Date;
 
-
-                // RETRIEVE VEHICLES WITH VALID ASSIGNMENTS
-
+                // Retrieve vehicles with valid assignments
                 var vehicles = OneFiDiRoad.Vehicles
-
                     .AsNoTracking()
-
                     .Where(v =>
-
-                        v.VehicleID == includedVehicleID ||
+                        (includedVehicleID.HasValue &&
+                         v.VehicleID == includedVehicleID.Value) ||
 
                         OneFiDiRoad.Assignments.Any(a =>
-
                             a.VehicleID == v.VehicleID &&
-
                             a.StartDate <= tripDate &&
-
-                            (a.EndDate == null ||
-                             a.EndDate >= tripDate)))
-
+                            (a.EndDate == null || a.EndDate >= tripDate)))
                     .OrderBy(v => v.RegistrationNumber)
-
                     .Select(v => new
                     {
                         v.VehicleID,
-
-                        DisplayName =
-                            v.RegistrationNumber + " - " +
-                            v.Make + " " +
-                            v.Model
+                        DisplayName = v.RegistrationNumber + " - " +
+                                      v.Make + " " +
+                                      v.Model
                     })
-
                     .ToList();
 
-
-                // CONFIGURE VEHICLE COMBOBOX
-
+                // Reset ComboBox
                 CB_Vehicle.DataSource = null;
-
                 CB_Vehicle.DisplayMember = "DisplayName";
-
                 CB_Vehicle.ValueMember = "VehicleID";
 
-                List<string> vehicleModel = OneFiDiRoad.Vehicles.Select(v => v.Model).Distinct().ToList();
-                CB_Vehicle.DataSource = vehicleModel;
-
+                // Bind the actual vehicle records
+                CB_Vehicle.DataSource = vehicles;
                 CB_Vehicle.SelectedIndex = -1;
 
-
-                // RESTORE EXISTING VEHICLE IF REQUIRED
-
+                // Restore vehicle when editing an existing trip
                 if (includedVehicleID.HasValue)
                 {
-                    CB_Vehicle.SelectedValue =
-                        includedVehicleID.Value;
+                    CB_Vehicle.SelectedValue = includedVehicleID.Value;
                 }
             }
             catch (Exception ex)
@@ -326,22 +334,19 @@ namespace OneFiDiRoad_Fleet_System
                 MessageBox.Show(
                     "Error loading vehicles:\n" +
                     ex.GetBaseException().Message,
-
                     "Database Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
             finally
             {
-                isLoadingTripOptions =
-                   previousLoadingState;
+                isLoadingTripOptions = previousLoadingState;
             }
 
-
-            // LOAD CORRESPONDING DRIVER
-
+            // Load the driver after vehicle binding is complete
             LoadAssignedDrivers();
         }
+
 
         //================================================================
         // LOAD ASSIGNED DRIVER
@@ -349,69 +354,52 @@ namespace OneFiDiRoad_Fleet_System
 
         private void LoadAssignedDrivers()
         {
-            // RESET DRIVER COMBOBOX
-
             CB_Driver.DataSource = null;
-
             CB_Driver.SelectedIndex = -1;
-
             CB_Driver.Enabled = false;
 
-
-            // VERIFY VEHICLE SELECTION
-
-            if (CB_Vehicle.SelectedIndex == -1 ||
-                CB_Vehicle.SelectedValue == null)
+            if (CB_Vehicle.SelectedIndex < 0 ||
+                CB_Vehicle.SelectedValue == null ||
+                CB_Vehicle.SelectedValue is DataRowView)
             {
                 return;
             }
 
             try
             {
-                int vehicleID =
-                    Convert.ToInt32(CB_Vehicle.SelectedValue);
+                int vehicleID;
 
-                DateTime tripDate =
-                    DTP_TripDate.Value.Date;
+                if (!int.TryParse(
+                    Convert.ToString(CB_Vehicle.SelectedValue),
+                    out vehicleID))
+                {
+                    return;
+                }
 
-
-                // RETRIEVE DRIVER ASSIGNMENTS
+                DateTime tripDate = DTP_TripDate.Value.Date;
 
                 var drivers =
-
                     (from a in OneFiDiRoad.Assignments.AsNoTracking()
-
-                     join d in OneFiDiRoad.Drivers
+                     join d in OneFiDiRoad.Drivers.AsNoTracking()
                          on a.DriverID equals d.DriverID
-
                      where a.VehicleID == vehicleID &&
-
                            a.StartDate <= tripDate &&
-
-                           (a.EndDate == null ||
-                            a.EndDate >= tripDate)
-
+                           (a.EndDate == null || a.EndDate >= tripDate)
                      select new
                      {
                          d.DriverID,
-
-                         DisplayName =
-                             d.FirstName + " " +
-                             d.LastName + " - " +
-                             d.LicenceNumber
+                         DisplayName = d.FirstName + " " +
+                                       d.LastName + " - " +
+                                       d.LicenceNumber
                      })
-
-                     .ToList();
-
-
-                // VERIFY ASSIGNMENT EXISTS
+                    .Distinct()
+                    .ToList();
 
                 if (drivers.Count == 0)
                 {
                     MessageBox.Show(
-                        "No driver was assigned to this vehicle " +
+                        "No driver assignment was found for this vehicle " +
                         "on the selected trip date.",
-
                         "No Driver Assignment",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
@@ -419,16 +407,11 @@ namespace OneFiDiRoad_Fleet_System
                     return;
                 }
 
-
-                // PREVENT CONFLICTING ASSIGNMENTS
-
                 if (drivers.Count > 1)
                 {
                     MessageBox.Show(
-                        "Multiple assignments were found for " +
-                        "this vehicle on the selected date.\n\n" +
-                        "Please review the assignment records.",
-
+                        "Multiple drivers were found for this vehicle " +
+                        "on the selected date. Please review your assignments.",
                         "Assignment Conflict",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
@@ -436,38 +419,27 @@ namespace OneFiDiRoad_Fleet_System
                     return;
                 }
 
-
-                // CONFIGURE DRIVER COMBOBOX
-
                 CB_Driver.DisplayMember = "DisplayName";
-
                 CB_Driver.ValueMember = "DriverID";
-
                 CB_Driver.DataSource = drivers;
-
-
-                // AUTOMATICALLY SELECT ASSIGNED DRIVER
-
                 CB_Driver.SelectedIndex = 0;
-
-
-                // PREVENT MANUAL DRIVER CHANGES
-
                 CB_Driver.Enabled = false;
             }
             catch (Exception ex)
             {
                 CB_Driver.DataSource = null;
+                CB_Driver.Enabled = false;
 
                 MessageBox.Show(
                     "Error loading assigned driver:\n" +
                     ex.GetBaseException().Message,
-
                     "Database Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
         }
+
+
 
 
         //================================================================
@@ -478,137 +450,128 @@ namespace OneFiDiRoad_Fleet_System
         {
             try
             {
-                // PREPARE SEARCH TEXT
-
-                searchText = (searchText ?? "")
+                searchText = (searchText ?? string.Empty)
                     .Trim()
                     .ToLower();
 
-
                 // RETRIEVE TRIP RECORDS
 
-                var trips =
+                var query =
+                    from t in OneFiDiRoad.Trips.AsNoTracking()
 
-                    (from t in OneFiDiRoad.Trips.AsNoTracking()
+                    join v in OneFiDiRoad.Vehicles
+                        on t.VehicleID equals v.VehicleID
 
-                     join v in OneFiDiRoad.Vehicles
-                         on t.VehicleID equals v.VehicleID
+                    join d in OneFiDiRoad.Drivers
+                        on t.DriverID equals d.DriverID
 
-                     join d in OneFiDiRoad.Drivers
-                         on t.DriverID equals d.DriverID
+                    select new
+                    {
+                        t.TripID,
+                        t.VehicleID,
+                        t.DriverID,
 
+                        v.RegistrationNumber,
+                        v.Make,
+                        v.Model,
 
-                     // APPLY SEARCH FILTER
+                        d.FirstName,
+                        d.LastName,
 
-                     where searchText == "" ||
+                        DriverName =
+                            d.FirstName + " " + d.LastName,
 
-                         v.RegistrationNumber.ToLower()
-                             .Contains(searchText) ||
-
-                         v.Make.ToLower()
-                             .Contains(searchText) ||
-
-                         v.Model.ToLower()
-                             .Contains(searchText) ||
-
-                         d.FirstName.ToLower()
-                             .Contains(searchText) ||
-
-                         d.LastName.ToLower()
-                             .Contains(searchText) ||
-
-                         (d.FirstName + " " + d.LastName)
-                             .ToLower()
-                             .Contains(searchText) ||
-
-                         t.Destination.ToLower()
-                             .Contains(searchText) ||
-
-                         t.Purpose.ToLower()
-                             .Contains(searchText)
+                        t.TripDate,
+                        t.Destination,
+                        t.Purpose,
+                        t.StartOdometerKm,
+                        t.EndOdometerKm,
+                        t.DistanceKm
+                    };
 
 
-                     // SORT TRIP RECORDS
+                // STAFF FILTER
+                // Staff users can only see their own trips.
 
-                     orderby t.TripDate descending,
-                             t.TripID descending
+                if (string.Equals(
+                    currentUserRole,
+                    "Staff",
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    string firstName = currentUserFirstName.Trim();
+                    string lastName = currentUserLastName.Trim();
 
-
-                     // SELECT DISPLAY INFORMATION
-
-                     select new
-                     {
-                         t.TripID,
-
-                         t.VehicleID,
-
-                         t.DriverID,
-
-                         v.RegistrationNumber,
-
-                         v.Make,
-
-                         v.Model,
-
-                         DriverName =
-                             d.FirstName + " " + d.LastName,
-
-                         t.TripDate,
-
-                         t.Destination,
-
-                         t.Purpose,
-
-                         t.StartOdometerKm,
-
-                         t.EndOdometerKm,
-
-                         t.DistanceKm
-                     })
-
-                     .ToList();
+                    query = query.Where(t =>
+                        t.FirstName == firstName &&
+                        t.LastName == lastName);
+                }
 
 
-                // BIND RECORDS TO DATAGRIDVIEW
+                // APPLY SEARCH FILTER
+
+                if (!string.IsNullOrWhiteSpace(searchText))
+                {
+                    query = query.Where(t =>
+
+                        t.RegistrationNumber.ToLower()
+                            .Contains(searchText) ||
+
+                        t.Make.ToLower()
+                            .Contains(searchText) ||
+
+                        t.Model.ToLower()
+                            .Contains(searchText) ||
+
+                        t.FirstName.ToLower()
+                            .Contains(searchText) ||
+
+                        t.LastName.ToLower()
+                            .Contains(searchText) ||
+
+                        t.DriverName.ToLower()
+                            .Contains(searchText) ||
+
+                        t.Destination.ToLower()
+                            .Contains(searchText) ||
+
+                        t.Purpose.ToLower()
+                            .Contains(searchText));
+                }
+
+
+                // ORDER RECORDS
+
+                var trips = query
+                    .OrderByDescending(t => t.TripDate)
+                    .ThenByDescending(t => t.TripID)
+                    .ToList();
+
+
+                // BIND TO DATAGRIDVIEW
 
                 DGV_Trips.DataSource = trips;
 
-
-                // FORMAT DATAGRIDVIEW
+                // FORMAT GRID
 
                 FormatTripGrid();
 
+                // HIDE INTERNAL NAME COLUMNS
 
-                // CLEAR AUTOMATIC ROW SELECTION
+                DGV_Trips.Columns["FirstName"].Visible = false;
+                DGV_Trips.Columns["LastName"].Visible = false;
+
+                // CLEAR AUTOMATIC SELECTION
 
                 DGV_Trips.ClearSelection();
-
                 DGV_Trips.CurrentCell = null;
-
-
-                // UPDATE TRIP COUNT
-
-                //if (string.IsNullOrEmpty(searchText))
-                //{
-                //    LB_TripCount.Text =
-                //        $"Total Trips: {trips.Count}";
-                //}
-                //else
-                //{
-                //    LB_TripCount.Text =
-                //        $"Showing {trips.Count} Trip(s)";
-                //}
             }
             catch (Exception ex)
             {
                 DGV_Trips.DataSource = null;
 
-                //LB_TripCount.Text = "Unable to load trips";
-
                 MessageBox.Show(
                     "Error loading trips:\n" +
                     ex.GetBaseException().Message,
-
                     "Database Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
@@ -942,7 +905,7 @@ namespace OneFiDiRoad_Fleet_System
                      a.EndDate >= tripDate))
 
                 .Select(a => a.DriverID)
-
+                .Distinct()
                 .ToList();
 
 
@@ -1560,6 +1523,21 @@ private void NUD_EndOdometerKm_ValueChanged(
         private void BTN_AddTrip_Click(
             object sender, EventArgs e)
         {
+            if (string.Equals(
+           currentUserRole,
+           "Staff",
+           StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show(
+                    "You do not have permission to modify trip records. " +
+                    "Please contact Management.",
+                    "Access Denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
             // PREVENT ADDING WHILE EDITING
 
             if (selectedTripID > 0)
@@ -1929,6 +1907,21 @@ private void NUD_EndOdometerKm_ValueChanged(
         private void BTN_UpdateTrip_Click(
             object sender, EventArgs e)
         {
+            if (string.Equals(
+            currentUserRole,
+            "Staff",
+            StringComparison.OrdinalIgnoreCase))
+            {
+                MessageBox.Show(
+                    "You do not have permission to modify trip records. " +
+                    "Please contact Management.",
+                    "Access Denied",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
+
+                return;
+            }
+
             // VERIFY TRIP IS SELECTED
 
             if (selectedTripID <= 0)
