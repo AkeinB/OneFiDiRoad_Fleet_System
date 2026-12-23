@@ -56,13 +56,13 @@ BEGIN TRY
     INSERT dbo.Users
         (UserName, Email, PasswordHash, FirstName, LastName, Role, IsActive, CreatedAt)
     VALUES
-        ('admin', 'admin@onefidiroad.com', '3eb3fe66b31e3b4d10fa70b5cad49c7112294af6ae4e476a1c405155d45aa121', 'Omar', 'Daily', 'Administrator', 1, '2026-01-11T09:00:00'),
-        ('manager', 'Manager@onefidiroad.com', 'ff7bd97b1a7789ddd2775122fd6817f3173672da9f802ceec57f284325bf589f', 'Maxine', 'Rose', 'Manager', 1, '2026-07-01T09:00:00'),
-        ('staff01', 'andre.brown@onefidiroad.com', 'ff7bd97b1a7789ddd2775122fd6817f3173672da9f802ceec57f284325bf589f', 'Andre', 'Brown', 'Staff', 1, '2026-04-23T09:00:00'),
-        ('staff02', 'keisha.campbell@onefidiroad.com', 'ff7bd97b1a7789ddd2775122fd6817f3173672da9f802ceec57f284325bf589f', 'Keisha', 'Campbell', 'Staff', 1, '2026-09-17T09:00:00'),
-        ('staff03', 'dwayne.williams@onefidiroad.com', 'ff7bd97b1a7789ddd2775122fd6817f3173672da9f802ceec57f284325bf589f', 'Dwayne', 'Williams', 'Staff', 1, '2026-11-21T09:00:00'),
-        ('staff04', 'simone.johnson@onefidiroad.com', 'ff7bd97b1a7789ddd2775122fd6817f3173672da9f802ceec57f284325bf589f', 'Simone', 'Johnson', 'Staff', 1, '2026-12-01T09:00:00'),
-        ('staff05', 'marcus.thompson@onefidiroad.com', 'ff7bd97b1a7789ddd2775122fd6817f3173672da9f802ceec57f284325bf589f', 'Marcus', 'Thompson', 'Staff', 1, '2026-12-05T09:00:00');
+        ('admin', 'admin@onefidiroad.com', '3eb3fe66b31e3b4d10fa70b5cad49c7112294af6ae4e476a1c405155d45aa121', 'Omar', 'Daily', 'Administrator', 1, '2026-01-11T09:00:00'), --Password: Admin123!
+        ('manager', 'Manager@onefidiroad.com', 'ff7bd97b1a7789ddd2775122fd6817f3173672da9f802ceec57f284325bf589f', 'Maxine', 'Rose', 'Manager', 1, '2026-07-01T09:00:00'), --Password: Password@123
+        ('staff01', 'andre.brown@onefidiroad.com', 'ff7bd97b1a7789ddd2775122fd6817f3173672da9f802ceec57f284325bf589f', 'Andre', 'Brown', 'Staff', 1, '2026-04-23T09:00:00'), --Password: Password@123
+        ('staff02', 'keisha.campbell@onefidiroad.com', 'ff7bd97b1a7789ddd2775122fd6817f3173672da9f802ceec57f284325bf589f', 'Keisha', 'Campbell', 'Staff', 1, '2026-09-17T09:00:00'), --Password: Password@123
+        ('staff03', 'dwayne.williams@onefidiroad.com', 'ff7bd97b1a7789ddd2775122fd6817f3173672da9f802ceec57f284325bf589f', 'Dwayne', 'Williams', 'Staff', 1, '2026-11-21T09:00:00'), --Password: Password@123
+        ('staff04', 'simone.johnson@onefidiroad.com', 'ff7bd97b1a7789ddd2775122fd6817f3173672da9f802ceec57f284325bf589f', 'Simone', 'Johnson', 'Staff', 1, '2026-12-01T09:00:00'), --Password: Password@123
+        ('staff05', 'marcus.thompson@onefidiroad.com', 'ff7bd97b1a7789ddd2775122fd6817f3173672da9f802ceec57f284325bf589f', 'Marcus', 'Thompson', 'Staff', 1, '2026-12-05T09:00:00'); --Password: Password@123
 
     -- Resolve generated identity keys using unique demo identifiers.
     DECLARE @VehicleMap TABLE (N int PRIMARY KEY, VehicleID int NOT NULL);
