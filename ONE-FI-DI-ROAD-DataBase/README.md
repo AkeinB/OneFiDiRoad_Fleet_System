@@ -17,7 +17,7 @@ The SQL Server database supports vehicles, drivers, user accounts, assignments, 
 4. Check that database `ONE_FI_DI_ROAD_DB` does **not** already exist. The script is intended for a fresh database and is not idempotent.
 5. Execute the schema script. It creates the database and objects, **without data**.
 6. Run `Database/DatabaseTests.sql` to inspect the schema and constraints.
-7. Optionally execute `Database/SampleData.sql` **only on a fresh, empty development database**. It inserts fictional sample records, including disabled non-login test users.
+7. Execute `Database/ONE_FI_DI_ROAD_Populate DB_Records_` **only on a fresh, empty development database**. It inserts fictional sample records.
 8. Use `Documentation/Database_Documentation.md` and `Documentation/Data_Dictionary.csv` for development.
 
 **Database name:** `ONE_FI_DI_ROAD_DB` in the exported portable script. Earlier development examples used `ONE_FI_DI_ROAD`; do not mix names in connection strings. Agree on a single name before integrating the app.
