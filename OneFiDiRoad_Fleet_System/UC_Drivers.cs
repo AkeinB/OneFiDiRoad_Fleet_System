@@ -695,6 +695,8 @@ namespace OneFiDiRoad_Fleet_System
                 string email =
                     TB_Email.Text.Trim();
 
+                string phoneNumber = TB_PhoneNumber.Text.Trim();
+
                 // Check for duplicate licence number
                 bool licenceExists = OneFiDiRoad.Drivers
                     .Any(d => d.LicenceNumber == licenceNumber);
@@ -720,6 +722,24 @@ namespace OneFiDiRoad_Fleet_System
                     {
                         MessageBox.Show(
                             "This email address already exists.",
+                            "Duplicate Email",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning);
+
+                        return;
+                    }
+                }
+
+                // Check for duplicate phone number
+                if (!string.IsNullOrWhiteSpace(phoneNumber))
+                {
+                    bool phoneNumberExists = OneFiDiRoad.Drivers
+                        .Any(d => d.PhoneNumber == phoneNumber);
+
+                    if (phoneNumberExists)
+                    {
+                        MessageBox.Show(
+                            "This phone number already exists.",
                             "Duplicate Email",
                             MessageBoxButtons.OK,
                             MessageBoxIcon.Warning);
