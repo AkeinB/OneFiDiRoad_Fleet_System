@@ -46,54 +46,92 @@ namespace OneFiDiRoad_Fleet_System
         {
             try
             {
-                // Validate required fields
+                // VALIDATION
                 if (string.IsNullOrWhiteSpace(TB_IncidentDescription.Text) ||
                     string.IsNullOrWhiteSpace(TB_Location.Text) ||
-                    CB_Driver.SelectedIndex == -1 ||
-                    CB_IncidentVehicle.SelectedIndex == -1 ||
+                    CB_Driver.SelectedValue == null ||
+                    CB_IncidentVehicle.SelectedValue == null ||
                     CB_IncidentStatus.SelectedIndex == -1)
                 {
                     MessageBox.Show(
                         "Please complete all required fields.",
-                        "Validation Error");
+                        "Validation Error",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
 
                     return;
                 }
-                // Check if the vehicle exists in the database
-                var vehicleID = OneFiDiRoad.Vehicles
-                    .Where(v => v.Model == CB_IncidentVehicle.Text.Trim())
-                    .Select(v => v.VehicleID)
-                    .FirstOrDefault();
 
-                var driverID = OneFiDiRoad.Drivers
-                    .Where(d => d.FirstName + " " + d.LastName == CB_Driver.Text.Trim())
-                    .Select(d => d.DriverID)
-                    .FirstOrDefault();
+                // RETRIEVE SELECTED IDs
+                int vehicleID = Convert.ToInt32(
+                    CB_IncidentVehicle.SelectedValue);
 
-                // Validate required fields
+                int driverID = Convert.ToInt32(
+                    CB_Driver.SelectedValue);
+
+                // VERIFY DATABASE RECORDS
+                bool vehicleExists = OneFiDiRoad.Vehicles
+                    .Any(v => v.VehicleID == vehicleID);
+
+                bool driverExists = OneFiDiRoad.Drivers
+                    .Any(d => d.DriverID == driverID);
+
+                if (!vehicleExists || !driverExists)
+                {
+                    MessageBox.Show(
+                        "The selected vehicle or driver could not be found.",
+                        "Record Not Found",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning);
+
+                    return;
+                }
+
+                // CREATE INCIDENT
                 Incident incident = new Incident
                 {
                     VehicleID = vehicleID,
                     DriverID = driverID,
+
                     Status = CB_IncidentStatus.Text.Trim(),
+
                     Description = TB_IncidentDescription.Text.Trim(),
+
                     Location = TB_Location.Text.Trim(),
+
                     DamageCost = NUD_DamageCost.Value,
+
                     IncidentDate = DTP_IncidentDate.Value.Date,
-                    PoliceReportNumber = TB_PoliceReportNumber.Text.Trim()
+
+                    PoliceReportNumber =
+                        TB_PoliceReportNumber.Text.Trim()
                 };
+
+                // SAVE TO DATABASE
                 OneFiDiRoad.Incidents.Add(incident);
+
                 OneFiDiRoad.SaveChanges();
 
+                MessageBox.Show(
+                    "Incident record added successfully!",
+                    "Success",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
                 PopulateDataGrid();
+
                 ClearIncidentFields();
+
                 UpdatestatisticsCard();
+
+                UpdateButtonStates();
             }
             catch (Exception ex)
             {
-
-                MessageBox.Show("An error occurred while adding " + ex.Message +
-                    "the maintenance record.", "Error",
+                MessageBox.Show(
+                    "An error occurred while adding the incident record:\n\n" +
+                    ex.GetBaseException().Message,
+                    "Database Error",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
@@ -168,21 +206,14 @@ namespace OneFiDiRoad_Fleet_System
 
                 incident.Status =
                     CB_IncidentStatus.SelectedItem.ToString();
-                var driverID = OneFiDiRoad.Drivers
-                    .Where(d => d.FirstName + " " + d.LastName == CB_Driver.Text.Trim())
-                    .Select(d => d.DriverID)
-                    .FirstOrDefault();
 
-                incident.DriverID = 
-                    driverID;
+                int driverID = Convert.ToInt32(CB_Driver.SelectedValue);
 
-                var vehicleID = OneFiDiRoad.Vehicles
-                    .Where(v => v.Model == CB_IncidentVehicle.Text.Trim())
-                    .Select(v => v.VehicleID)
-                    .FirstOrDefault();
+                int vehicleID = Convert.ToInt32(CB_IncidentVehicle.SelectedValue);
 
-                incident.VehicleID =
-                    vehicleID;
+                incident.DriverID = driverID;
+
+                incident.VehicleID = vehicleID;
 
                 incident.IncidentDate =
                     DTP_IncidentDate.Value.Date;
@@ -225,11 +256,10 @@ namespace OneFiDiRoad_Fleet_System
         {
             try
             {
-                // Check if a vehicle is selected
                 if (SelectedIncidentsID == 0)
                 {
                     MessageBox.Show(
-                        "Please select an incident to update.",
+                        "Please select an incident to close.",
                         "No Record Selected",
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
@@ -237,7 +267,6 @@ namespace OneFiDiRoad_Fleet_System
                     return;
                 }
 
-                // Find the incident in the database
                 Incident incident = OneFiDiRoad.Incidents
                     .FirstOrDefault(i =>
                         i.IncidentID == SelectedIncidentsID);
@@ -253,18 +282,41 @@ namespace OneFiDiRoad_Fleet_System
                     return;
                 }
 
+                DialogResult result = MessageBox.Show(
+                    "Are you sure you want to close this incident?",
+                    "Confirm Closure",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (result != DialogResult.Yes)
+                    return;
+
                 incident.Status = "Closed";
 
                 OneFiDiRoad.SaveChanges();
+
+                MessageBox.Show(
+                    "Incident closed successfully!",
+                    "Success",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+
                 PopulateDataGrid();
-                UpdateButtonStates();
+
                 ClearIncidentFields();
 
-            }
-            catch (Exception)
-            {
+                UpdatestatisticsCard();
 
-                throw;
+                UpdateButtonStates();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Error closing incident:\n\n" +
+                    ex.GetBaseException().Message,
+                    "Database Error",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
 
@@ -300,14 +352,9 @@ namespace OneFiDiRoad_Fleet_System
 
             if (incident != null)
             {
-                CB_IncidentVehicle.Text =
-                    incident.Vehicle.Model;
-            }
+                CB_IncidentVehicle.SelectedValue = incident.VehicleID;
 
-            if (incident != null)
-            {
-                CB_Driver.Text =
-                    incident.Driver.FirstName + " " + incident.Driver.LastName;
+                CB_Driver.SelectedValue = incident.DriverID;
             }
 
             CB_IncidentStatus.Text =
@@ -390,19 +437,40 @@ namespace OneFiDiRoad_Fleet_System
         // Initialize vehicle input controls
         private void InitializeIncidentsControls()
         {
-            // vehicles
-            CB_IncidentVehicle.Items.Clear();
-            CB_IncidentVehicle.DataSource = OneFiDiRoad.Vehicles.Select(v => v.RegistrationNumber +" "+ v.Model).ToList();
+            // VEHICLE COMBOBOX
+            var vehicles = OneFiDiRoad.Vehicles
+                .Select(v => new
+                {
+                    v.VehicleID,
+                    DisplayText = v.RegistrationNumber + " - " + v.Model
+                })
+                .ToList();
 
-            // Drivers
-            CB_Driver.Items.Clear();
-            CB_Driver.DataSource = OneFiDiRoad.Drivers.Select(d => d.FirstName + " " + d.LastName).ToList();
+            CB_IncidentVehicle.DataSource = vehicles;
+            CB_IncidentVehicle.DisplayMember = "DisplayText";
+            CB_IncidentVehicle.ValueMember = "VehicleID";
+            CB_IncidentVehicle.SelectedIndex = -1;
 
 
-            // status
+            // DRIVER COMBOBOX
+            var drivers = OneFiDiRoad.Drivers
+                .Select(d => new
+                {
+                    d.DriverID,
+                    DisplayText = d.FirstName + " " + d.LastName
+                })
+                .ToList();
+
+            CB_Driver.DataSource = drivers;
+            CB_Driver.DisplayMember = "DisplayText";
+            CB_Driver.ValueMember = "DriverID";
+            CB_Driver.SelectedIndex = -1;
+
+
+            // INCIDENT STATUS
             CB_IncidentStatus.Items.Clear();
-            
-            CB_IncidentStatus.Items.AddRange( new object[]
+
+            CB_IncidentStatus.Items.AddRange(new object[]
             {
                 "Closed",
                 "Resolved",
@@ -410,18 +478,16 @@ namespace OneFiDiRoad_Fleet_System
                 "Reported"
             });
 
-
-            // Default selections
-            TB_Location.Text = null;
-            TB_IncidentDescription.Text = null;
-            TB_PoliceReportNumber.Text = null;
-
-
-            // Default 
-            CB_Driver.SelectedIndex = -1;
-            CB_IncidentVehicle.SelectedIndex = -1;
             CB_IncidentStatus.SelectedIndex = -1;
+
+
+            // DEFAULT VALUES
+            TB_Location.Clear();
+            TB_IncidentDescription.Clear();
+            TB_PoliceReportNumber.Clear();
+
             NUD_DamageCost.Value = 0;
+            DTP_IncidentDate.Value = DateTime.Today;
         }
 
         private void UpdateButtonStates()
@@ -456,20 +522,22 @@ namespace OneFiDiRoad_Fleet_System
             SelectedIncidentsID = 0;
 
             CB_Driver.SelectedIndex = -1;
-            CB_IncidentVehicle.SelectedIndex = -1;
-            CB_IncidentStatus.SelectedIndex = -1;
 
+            CB_IncidentVehicle.SelectedIndex = -1;
+
+            CB_IncidentStatus.SelectedIndex = -1;
 
             NUD_DamageCost.Value = 0;
 
-            TB_PoliceReportNumber.Text = null;
-            TB_IncidentDescription.Text = null;
+            TB_PoliceReportNumber.Clear();
+
+            TB_IncidentDescription.Clear();
+
+            TB_Location.Clear();
 
             DTP_IncidentDate.Value = DateTime.Today;
-            
 
             DGV_Incidents.ClearSelection();
-
 
             UpdateButtonStates();
         }
