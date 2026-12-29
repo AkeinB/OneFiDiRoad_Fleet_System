@@ -90,8 +90,8 @@ namespace OneFiDiRoad_Fleet_System
                 OneFiDiRoad.SaveChanges();
 
                 MessageBox.Show("User Added Succesfully");
-                MessageBox.Show("New User Accounts are set to Inactive by default," +
-                    "Active the account for it to be accessable ");
+                MessageBox.Show("New User Accounts are set to Inactive by default.\n " +
+                    "Activate the account for it to be accessable ");
 
                 PopulateDataGrid();
                 ClearUserFields();
@@ -183,7 +183,7 @@ namespace OneFiDiRoad_Fleet_System
                     TB_Username.Text.Trim();
 
                 user.Email =
-                    LB_Email.Text.Trim();
+                    TB_Email.Text.Trim();
 
                 user.Role =
                     CB_Role.SelectedItem.ToString();
