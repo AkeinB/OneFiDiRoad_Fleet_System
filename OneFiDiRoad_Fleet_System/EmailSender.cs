@@ -43,6 +43,11 @@ namespace OneFiDiRoad_Fleet_System
                         message.Body = EmailTemplates.MessageBody.AccountCreatedEmail(userName);
                         break;
 
+                    case "ManagerUserResetPassword":
+                        message.Subject = EmailTemplates.Subject.PasswordReset;
+                        message.Body = EmailTemplates.MessageBody.PasswordResetEmail(userName);
+                        break;
+
                     case "Trips":
                         message.Subject = EmailTemplates.Subject.newTripAssignmentSubject;
                         message.Body = EmailTemplates.MessageBody.NewTripAssignmentEmail(userName);
@@ -91,6 +96,7 @@ namespace OneFiDiRoad_Fleet_System
         {
             public static string newUserSubject = "Welcome to One Fi dI Road – Your Account Has Been Created";
             public static string newTripAssignmentSubject = "You have been assigned a new trip";
+            public static string PasswordReset = "Your Password has been Reset";
 
             public static string newAssignmentSubject = " ";
         }
@@ -184,7 +190,7 @@ namespace OneFiDiRoad_Fleet_System
                 TextPart Body = new TextPart(MimeKit.Text.TextFormat.Plain)
                 {
                     Text =
-                    "Hello" + userName + "\n" +
+                    "Hello " + userName + "\n" +
                     "\n" +
                     "Your One Fi dI Road account password has been " +
                     "reset successfully by Management.\n" +

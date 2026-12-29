@@ -285,6 +285,9 @@ namespace OneFiDiRoad_Fleet_System
                     "Success",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
+
+                string resetPW = "ManagerUserResetPassword";
+                Task sendEmail = EmailSender.SendEmail(user.UserName.ToString(), user.Email.ToString(), resetPW);
             }
         }
 
